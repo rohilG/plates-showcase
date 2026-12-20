@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Plates — Native iOS 26 Lift &amp; Macro Telemetry by Rohil Gupta</title>
+<meta name="description" content="Try the live interactive iPhone simulator for Plates: a native SwiftUI &amp; SceneKit iOS 26 app with a 360° 3D Vitruvian muscle atlas, iOS 26 SpeechAnalyzer voice logging, Hall-Forbes adaptive TDEE, and AES-GCM encrypted cloud backup." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0d' stroke='%23e0b248' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='36' font-weight='700' fill='%23e0b248'%3EP%3C/text%3E%3C/svg%3E" />
+<meta property="og:title" content="Plates — Native iOS 26 Lift &amp; Macro Telemetry" />
+<meta property="og:description" content="Spin the 360° 3D Vitruvian muscle atlas, inspect PRs, dictate a meal, and scrub EWMA trend weight live in your browser. Built solo in Swift by Rohil Gupta." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://rohilg.github.io/plates-showcase/" />
+<meta property="og:image" content="https://rohilg.github.io/plates-showcase/assets/og-preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Plates — Native iOS 26 Lift &amp; Macro Telemetry" />
+<meta name="twitter:description" content="Interactive browser simulator of Plates (SwiftUI, SceneKit, iOS 26 SpeechAnalyzer, SwiftData)." />
+<meta name="twitter:image" content="https://rohilg.github.io/plates-showcase/assets/og-preview.png" />
+<style>
+  :root {
+    --bg: #070709;
+    --bg-elev: #0e0e12;
+    --phone: #0b0b0d;
+    --card: #141418;
+    --hair: rgba(255,255,255,0.085);
+    --hair-strong: rgba(255,255,255,0.14);
+    --ink: #f3f0e8;
+    --dim: #8f8a80;
+    --faint: #5b5750;
+    --gold: #e0b248;
+    --gold-soft: rgba(224,178,72,0.13);
+    --gold-border: rgba(224,178,72,0.42);
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+  body {
+    background:
+      radial-gradient(880px 520px at 74% 16%, rgba(224,178,72,0.075), transparent 60%),
+      radial-gradient(620px 420px at 14% 10%, rgba(224,178,72,0.03), transparent 58%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Top Nav */
+  .topnav {
+    position: sticky; top: 0; z-index: 60;
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    background: rgba(7,7,9,0.82);
+    border-bottom: 1px solid var(--hair);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 11px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); min-width: 0; }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+    background: linear-gradient(145deg, #1b1914, #0f0f12);
+    border: 1px solid var(--gold-border);
+    display: grid; place-items: center; color: var(--gold); font-weight: 700; font-size: 13px;
+  }
+  .brand-name { font-size: 13.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .brand-sub { font-size: 12px; color: var(--dim); font-weight: 500; }
+  .nav-links { display: flex; align-items: center; gap: 18px; }
+  .nav-links a {
+    color: var(--dim); text-decoration: none; font-size: 12.5px; font-weight: 500;
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+    background: var(--gold-soft); border: 1px solid var(--gold-border); color: #f4d684;
+    cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+  }
+  .nav-cta:hover, .nav-cta.running { background: var(--gold); color: #0a0a0c; }
+  @media (max-width: 780px) { .brand-sub, .nav-links .hide-sm { display: none; } }
+
+  /* Hero Split — tuned so FULL iPhone + bottom tab bar fit above the fold on 14" MacBook */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+  .hero {
+    padding: 20px 0 48px;
+    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(330px, 380px);
+    gap: 44px; align-items: center;
+  }
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 20px 0 44px; }
+  }
+  .hero-left { min-width: 0; }
+
+  .eyebrow-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #ecd083; background: rgba(224,178,72,0.09); border: 1px solid rgba(224,178,72,0.26);
+    padding: 4px 11px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+  .hero h1 {
+    font-size: clamp(29px, 3.8vw, 46px); font-weight: 700; line-height: 1.07;
+    letter-spacing: -0.03em; margin-bottom: 14px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-lead {
+    font-size: 15px; line-height: 1.58; color: #b7b1a6; max-width: 550px; margin-bottom: 20px;
+  }
+  .hero-lead strong { color: var(--ink); font-weight: 600; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: var(--gold); color: #0a0a0c; border: none; border-radius: 999px;
+    padding: 11px 20px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-primary.running { background: #1e1b14; color: var(--gold); border: 1px solid var(--gold-border); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    background: var(--card); color: var(--ink); border: 1px solid var(--hair-strong);
+    border-radius: 999px; padding: 11px 18px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .btn-ghost:hover { border-color: var(--gold-border); background: #191815; }
+
+  .try-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 8px;
+  }
+  .quick-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
+  .q-chip {
+    background: rgba(255,255,255,0.035); border: 1px solid var(--hair);
+    color: #d7d1c5; font-size: 11.5px; font-weight: 500; padding: 6px 11px;
+    border-radius: 9px; cursor: pointer; transition: all 0.15s ease;
+  }
+  .q-chip:hover { border-color: var(--gold-border); color: var(--ink); background: var(--gold-soft); }
+
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    padding-top: 18px; border-top: 1px solid var(--hair);
+  }
+  @media (max-width: 640px) { .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+  .metric-box { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .metric-val {
+    font-size: 18.5px; font-weight: 700; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+  .metric-val span { color: var(--gold); font-size: 12px; font-weight: 600; }
+  .metric-lbl { font-size: 11px; color: var(--dim); line-height: 1.35; overflow-wrap: break-word; }
+
+  /* =========================================================
+     LIVE INTERACTIVE iPHONE 17 PRO SIMULATOR (682px tall -> fits 14" MacBook fold!)
+     ========================================================= */
+  .sim-col { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 100%; min-width: 0; }
+  .tour-banner {
+    width: 100%; max-width: 356px; min-height: 30px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 11px; border-radius: 11px;
+    background: rgba(20,20,24,0.92); border: 1px solid var(--hair);
+    font-size: 11px; color: var(--dim);
+  }
+  .tour-banner strong { color: var(--gold); font-weight: 600; }
+  .tour-status-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
+    box-shadow: 0 0 8px rgba(74,222,128,0.6); flex-shrink: 0;
+  }
+  .tour-status-dot.touring { background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  /* Proportional wrapper so 390px mobile scales cleanly with zero clipping or hitbox drift */
+  .iphone-stage-wrap {
+    width: 356px; height: 682px; position: relative;
+  }
+  @media (max-width: 410px) {
+    .iphone-stage-wrap {
+      width: 324px; height: 620px;
+    }
+    .iphone-bezel {
+      transform: scale(0.91); transform-origin: top left;
+    }
+  }
+
+  .iphone-bezel {
+    position: relative; width: 356px; height: 682px;
+    border-radius: 48px; padding: 10px;
+    background: linear-gradient(145deg, #35343b 0%, #16161a 46%, #2a292f 100%);
+    box-shadow:
+      0 30px 80px rgba(0,0,0,0.84),
+      0 0 0 1px rgba(255,255,255,0.14) inset,
+      0 0 60px rgba(224,178,72,0.08);
+    user-select: none; -webkit-user-select: none;
+  }
+  .iphone-screen {
+    position: relative; width: 100%; height: 100%; border-radius: 39px;
+    background: var(--phone); overflow: hidden; display: flex; flex-direction: column;
+  }
+
+  /* Native iOS 26 Status Bar + Dynamic Island */
+  .ios-status {
+    position: relative; z-index: 30; height: 38px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 22px 0; font-size: 11.5px; font-weight: 700; color: var(--ink);
+    background: var(--phone);
+  }
+  .dynamic-island {
+    position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
+    width: 96px; height: 24px; border-radius: 999px; background: #000;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .ios-sys-icons { display: flex; align-items: center; gap: 5px; }
+
+  /* Animated Fingertip Touch Cursor */
+  .sim-cursor {
+    position: absolute; z-index: 90; width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--gold); background: rgba(224,178,72,0.24);
+    box-shadow: 0 0 18px rgba(224,178,72,0.55);
+    pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(1);
+    transition: left 0.5s cubic-bezier(0.22,1,0.36,1), top 0.5s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease, transform 0.14s ease;
+  }
+  .sim-cursor.visible { opacity: 1; }
+  .sim-cursor.tap { transform: translate(-50%, -50%) scale(0.76); background: rgba(224,178,72,0.55); }
+
+  .sim-viewport { position: relative; flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  .tab-pane { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+  .tab-pane.active { display: flex; }
+
+  /* TODAY TAB */
+  .today-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 13px 3px; flex-shrink: 0;
+  }
+  .avatar-btn {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--card);
+    border: 1px solid var(--hair); color: var(--ink); font-size: 11.5px; font-weight: 700;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .lens-pill {
+    display: inline-flex; background: var(--card); border: 1px solid var(--gold-border);
+    border-radius: 999px; padding: 2.5px; gap: 2px;
+  }
+  .lens-pill button {
+    background: transparent; border: none; border-radius: 999px;
+    padding: 5px 10px; font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--dim); cursor: pointer; transition: all 0.16s ease;
+  }
+  .lens-pill button.active { background: var(--gold); color: #0b0b0d; }
+  .flip-circle {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--card);
+    border: 1px solid var(--hair); color: var(--ink); font-size: 13px;
+    display: grid; place-items: center; cursor: pointer; transition: all 0.16s ease;
+  }
+  .flip-circle.back { border-color: var(--gold-border); color: var(--gold); }
+
+  .today-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding-bottom: 14px; }
+  .today-scroll::-webkit-scrollbar { display: none; }
+
+  .hero-meta-row {
+    display: flex; justify-content: space-between; padding: 2px 15px 0;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.12em; color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 360° 3D Vitruvian Stage */
+  .atlas-stage {
+    position: relative; height: 298px; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: grab; touch-action: pan-y; overflow: hidden;
+  }
+  .atlas-stage:active { cursor: grabbing; }
+  .vit-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .atlas-img {
+    position: relative; z-index: 2; height: 290px; width: auto; object-fit: contain;
+    pointer-events: none; -webkit-user-drag: none;
+  }
+  .drag-pill {
+    position: absolute; bottom: 6px; right: 13px; z-index: 5;
+    font-size: 8px; font-weight: 700; letter-spacing: 0.1em; color: var(--dim);
+    background: rgba(11,11,13,0.78); border: 1px solid var(--hair);
+    padding: 3px 8px; border-radius: 999px; pointer-events: none;
+  }
+  .sex-mini {
+    position: absolute; bottom: 6px; left: 13px; z-index: 6;
+    display: inline-flex; background: rgba(18,18,22,0.88); border: 1px solid var(--hair);
+    border-radius: 999px; padding: 2px; gap: 2px;
+  }
+  .sex-mini button {
+    background: transparent; border: none; border-radius: 999px; padding: 2px 7px;
+    font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--dim); cursor: pointer;
+  }
+  .sex-mini button.active { background: rgba(224,178,72,0.22); color: var(--gold); }
+
+  /* Clickable Muscle Hotspots */
+  .hit-layer { position: absolute; inset: 0; z-index: 4; }
+  .m-hit {
+    position: absolute; background: transparent; border: none; cursor: pointer; border-radius: 12px;
+  }
+  .m-hit:hover::after, .m-hit:focus-visible::after {
+    content: attr(data-name);
+    position: absolute; left: 50%; top: -20px; transform: translateX(-50%);
+    background: rgba(16,15,12,0.94); border: 1px solid var(--gold-border);
+    color: #f4d684; font-size: 9px; font-weight: 700; letter-spacing: 0.06em;
+    padding: 2px 7px; border-radius: 999px; white-space: nowrap; pointer-events: none; z-index: 12;
+  }
+
+  /* Pattern A: Fixed 52px Zero-Jump Telemetry Dock (ZERO "..." truncation!) */
+  .dock {
+    height: 52px; margin: 2px 13px 9px; border-radius: 13px;
+    background: var(--card); border: 1px solid var(--hair);
+    padding: 0 11px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .dock.active { border-color: rgba(224,178,72,0.55); background: #171511; }
+  .dock-rest { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .dock-rest strong { font-size: 12px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .dock-rest span { font-size: 8.5px; font-weight: 700; letter-spacing: 0.11em; color: var(--gold); }
+  .dock-detail { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .dock-txt { min-width: 0; flex: 1; }
+  .dock-l1 { font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .dock-l1 .g { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .dock-l2 { font-size: 10px; color: var(--dim); white-space: nowrap; }
+  .dock-wk {
+    background: var(--gold); color: #0a0a0c; border: none; border-radius: 999px;
+    padding: 5px 9px; font-size: 8.5px; font-weight: 800; letter-spacing: 0.08em;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .dock-x {
+    width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.06);
+    border: none; color: var(--dim); font-size: 11px; cursor: pointer; flex-shrink: 0;
+  }
+
+  .horizon {
+    height: 1px; margin: 0 15px 12px;
+    background: linear-gradient(90deg, transparent, rgba(224,178,72,0.24), transparent);
+  }
+
+  /* Today Data Layer */
+  .today-data { padding: 0 15px; display: flex; flex-direction: column; gap: 14px; }
+  .fuel-head { display: flex; justify-content: space-between; align-items: flex-end; }
+  .caps { font-size: 9px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); }
+  .big-cal { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .big-cal small { font-size: 11.5px; color: var(--dim); font-weight: 500; }
+  .fuel-controls { display: flex; align-items: center; gap: 6px; }
+  .pace-tag {
+    font-size: 8px; font-weight: 700; letter-spacing: 0.1em; color: var(--dim);
+    border: 1px solid var(--hair); padding: 3px 7px; border-radius: 999px;
+  }
+  .pace-tag.gold { color: var(--gold); border-color: var(--gold-border); }
+  .slider-flip {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--phone);
+    border: 1px solid var(--hair); color: var(--gold); font-size: 11px;
+    display: grid; place-items: center; cursor: pointer; transition: all 0.18s ease;
+  }
+  .slider-flip.logged { border-color: var(--gold-border); color: var(--ink); transform: rotate(180deg); }
+  .bar-track { height: 4px; background: var(--hair); border-radius: 99px; overflow: hidden; margin: 7px 0 10px; }
+  .bar-fill { height: 100%; background: var(--ink); border-radius: 99px; transition: width 0.3s ease; }
+  .macro-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .m-box { display: flex; flex-direction: column; gap: 4px; }
+  .m-top { display: flex; justify-content: space-between; font-size: 9px; color: var(--dim); }
+  .m-top strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .m-top strong.over { color: var(--gold); }
+  .m-track { height: 3px; background: var(--hair); border-radius: 99px; overflow: hidden; }
+  .m-track div { height: 100%; background: rgba(243,240,232,0.85); border-radius: 99px; transition: width 0.3s ease; }
+  .m-track div.over { background: var(--gold); }
+  .hair-div { height: 1px; background: var(--hair); }
+
+  /* Calendar 1 Rings */
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+  .ring-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .day-ring-btn {
+    background: transparent; border: none; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--ink);
+  }
+  .ring-lbl { font-size: 8px; font-weight: 700; color: var(--dim); }
+  .ring-circle {
+    position: relative; width: 36px; height: 36px; border-radius: 50%;
+    border: 1.8px solid var(--hair); display: grid; place-items: center;
+    font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .ring-circle.hit { border-color: var(--gold); }
+  .ring-circle.today { background: rgba(255,255,255,0.08); border-color: rgba(243,240,232,0.7); }
+  .db-dot {
+    position: absolute; top: -3px; right: -2px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--phone); border: 1px solid var(--gold); color: var(--gold);
+    display: grid; place-items: center;
+  }
+
+  .today-wk-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-radius: 13px; background: var(--card); border: 1px solid var(--hair);
+    cursor: pointer;
+  }
+  .today-wk-row:hover { border-color: var(--gold-border); }
+
+  /* FUEL / TRAIN / TRENDS PANES */
+  .pane-head { padding: 4px 15px 6px; flex-shrink: 0; }
+  .pane-head h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .pane-head .sub { font-size: 11px; color: var(--dim); margin-top: 1px; }
+  .pane-scroll {
+    flex: 1; overflow-y: auto; scrollbar-width: none; padding: 5px 13px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .pane-scroll::-webkit-scrollbar { display: none; }
+
+  .app-card { background: var(--card); border: 1px solid var(--hair); border-radius: 15px; padding: 12px 13px; }
+  .voice-btn {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px;
+    background: var(--gold); color: #0a0a0c; border: none; border-radius: 11px;
+    padding: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .voice-transcript {
+    margin-top: 9px; padding: 9px 10px; border-radius: 10px;
+    background: var(--phone); border: 1px solid var(--gold-border);
+    font-size: 11.5px; color: var(--ink); display: none;
+  }
+  .voice-transcript.show { display: block; }
+  .meal-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 0; border-top: 1px solid var(--hair);
+  }
+  .meal-item:first-of-type { border-top: none; padding-top: 3px; }
+  .meal-name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .meal-mac { font-size: 10px; color: var(--dim); font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .meal-kcal { font-size: 12.5px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Interactive Train Sub-tabs */
+  .train-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    background: var(--card); border: 1px solid var(--gold-border);
+    border-radius: 999px; padding: 3px;
+  }
+  .train-tabs button {
+    background: transparent; border: none; border-radius: 999px;
+    padding: 5.5px 2px; font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--dim); cursor: pointer; transition: all 0.14s ease;
+  }
+  .train-tabs button.active { background: var(--hair); color: var(--gold); }
+
+  .week-nav { display: flex; justify-content: space-between; align-items: center; padding: 0 2px; }
+  .week-arrows { display: flex; gap: 5px; }
+  .week-arrows button {
+    background: var(--card); border: 1px solid var(--hair); color: var(--ink);
+    border-radius: 8px; padding: 3px 8px; font-size: 9.5px; font-weight: 700; cursor: pointer;
+  }
+  .week-arrows button.today-pill { border-color: var(--gold-border); color: var(--gold); }
+  .train-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .t-day {
+    background: transparent; border: 1px solid transparent; border-radius: 10px;
+    padding: 5px 2px; text-align: center; cursor: pointer; color: var(--ink);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .t-day.sel { background: var(--card); border-color: var(--gold-border); }
+  .t-day .dl { font-size: 8px; color: var(--dim); font-weight: 700; }
+  .t-day.sel .dl { color: var(--gold); }
+  .t-day .dn { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .t-day .db { font-size: 7.5px; font-weight: 700; color: var(--dim); letter-spacing: 0.03em; }
+  .t-day.sel .db { color: var(--gold); }
+  .pulse-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 9px; }
+  .p-stat { background: var(--phone); border: 1px solid var(--hair); border-radius: 10px; padding: 7px 8px; }
+  .p-stat .pl { font-size: 8px; font-weight: 700; letter-spacing: 0.1em; color: var(--dim); }
+  .p-stat .pv { font-size: 14px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  /* Trends Pane */
+  .trend-seg {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+    background: var(--card); border: 1px solid var(--gold-border); border-radius: 999px; padding: 3px;
+  }
+  .trend-seg button {
+    background: transparent; border: none; border-radius: 999px; padding: 5.5px 0;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.09em; color: var(--dim); cursor: pointer;
+  }
+  .trend-seg button.active { background: var(--hair); color: var(--gold); }
+  .chart-wrap { position: relative; margin-top: 8px; }
+  .chart-svg { width: 100%; height: 142px; display: block; cursor: crosshair; }
+
+  /* Bottom iOS Tab Bar + Authentic Home Indicator */
+  .ios-tabbar {
+    position: relative; height: 62px; flex-shrink: 0; border-top: 1px solid var(--hair);
+    background: rgba(14,14,17,0.96);
+    display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px 6px 16px;
+  }
+  .ios-tab {
+    background: transparent; border: none; color: var(--dim); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 9.5px; font-weight: 600;
+  }
+  .ios-tab.active { color: var(--gold); }
+  .ios-tab svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .home-indicator {
+    position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
+    width: 118px; height: 4px; border-radius: 999px; background: rgba(243,240,232,0.34);
+    pointer-events: none;
+  }
+
+  /* In-Phone Sheet */
+  .phone-sheet {
+    position: absolute; inset: 0; z-index: 50;
+    background: rgba(0,0,0,0.65); display: none; align-items: flex-end;
+  }
+  .phone-sheet.open { display: flex; }
+  .sheet-card {
+    width: 100%; max-height: 80%; background: #121216;
+    border-top: 1px solid var(--gold-border); border-radius: 22px 22px 0 0;
+    padding: 13px 15px 22px; overflow-y: auto;
+    animation: slideUp 0.2s cubic-bezier(0.2,0.9,0.3,1);
+  }
+  @keyframes slideUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .sheet-done {
+    background: transparent; border: none; color: var(--gold); font-size: 10.5px;
+    font-weight: 700; letter-spacing: 0.12em; cursor: pointer;
+  }
+  .ex-row {
+    padding: 8px 0; border-top: 1px solid var(--hair);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  }
+  .ex-name { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .ex-sets { font-size: 11px; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* =========================================================
+     BELOW-FOLD SECTIONS: DUAL 3D PROOF + REAL CODE INSPECTOR + ARCHITECTURE + CONTACT
+     ========================================================= */
+  .section { padding: 56px 0; border-top: 1px solid var(--hair); }
+  .sec-head { max-width: 700px; margin-bottom: 28px; }
+  .sec-head .kicker {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 7px;
+  }
+  .sec-head h2 { font-size: clamp(23px, 3vw, 32px); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 9px; }
+  .sec-head p { font-size: 14.5px; color: var(--dim); line-height: 1.6; }
+
+  .dual-proof {
+    display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 22px; align-items: center;
+    background: var(--bg-elev); border: 1px solid var(--hair); border-radius: 20px; padding: 24px;
+  }
+  @media (max-width: 860px) { .dual-proof { grid-template-columns: 1fr; padding: 18px; } }
+  .dual-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dual-frame {
+    background: #09090b; border: 1px solid var(--hair); border-radius: 15px;
+    padding: 14px 8px 11px; text-align: center;
+  }
+  .dual-frame img { height: 224px; max-width: 100%; width: auto; object-fit: contain; }
+  .dual-cap { font-size: 10.5px; font-weight: 600; color: var(--dim); margin-top: 7px; font-family: var(--mono); }
+
+  /* Real Read-Only Swift & XCTest Code Inspector (Private Repo Flex!) */
+  .code-shell {
+    background: #0c0c10; border: 1px solid var(--hair-strong); border-radius: 18px; overflow: hidden;
+  }
+  .code-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; background: #131318; border-bottom: 1px solid var(--hair);
+  }
+  .code-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .code-tab {
+    background: transparent; border: 1px solid transparent; color: var(--dim);
+    font-family: var(--mono); font-size: 11px; padding: 6px 11px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .code-tab:hover { color: var(--ink); background: rgba(255,255,255,0.04); }
+  .code-tab.active {
+    background: rgba(224,178,72,0.14); border-color: var(--gold-border); color: #f6df9d;
+  }
+  .code-bench {
+    font-family: var(--mono); font-size: 11px; color: var(--gold);
+  }
+  .code-body {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  }
+  @media (max-width: 860px) { .code-body { grid-template-columns: 1fr; } }
+  .code-pre {
+    padding: 18px 20px; overflow-x: auto; font-family: var(--mono);
+    font-size: 12px; line-height: 1.62; color: #ddd7ca;
+    border-right: 1px solid var(--hair);
+  }
+  @media (max-width: 860px) { .code-pre { border-right: none; border-bottom: 1px solid var(--hair); } }
+  .code-pre .kw { color: #e0b248; }
+  .code-pre .cm { color: #6e6a62; }
+  .code-pre .ty { color: #9ecbff; }
+  .code-pre .num { color: #f2c48d; }
+  .code-notes {
+    padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; justify-content: center;
+  }
+  .code-notes h4 { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .code-notes p { font-size: 13px; color: #aba59b; line-height: 1.56; }
+  .bench-pill {
+    font-family: var(--mono); font-size: 11.5px; color: var(--ink);
+    background: rgba(255,255,255,0.04); border: 1px solid var(--hair);
+    padding: 9px 11px; border-radius: 10px; line-height: 1.45;
+  }
+  .bench-pill strong { color: var(--gold); }
+
+  .arch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 780px) { .arch-grid { grid-template-columns: 1fr; } }
+  .arch-card {
+    background: var(--bg-elev); border: 1px solid var(--hair); border-radius: 16px; padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .arch-tag { font-family: var(--mono); font-size: 10.5px; color: var(--gold); letter-spacing: 0.04em; }
+  .arch-card h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; }
+  .arch-card p { font-size: 13.5px; color: #aba59b; line-height: 1.56; }
+  .arch-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+  .arch-list li {
+    font-family: var(--mono); font-size: 10.5px; color: #d4cec2;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--hair);
+    padding: 3.5px 8px; border-radius: 6px;
+  }
+
+  /* Hiring Manager & TestFlight Contact Card */
+  .tf-card {
+    background: linear-gradient(135deg, #16140f, #101014);
+    border: 1px solid var(--gold-border); border-radius: 20px; padding: 26px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .tf-card h2 { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .tf-card p { font-size: 13.5px; color: #b7b1a6; max-width: 560px; line-height: 1.55; }
+
+  footer {
+    border-top: 1px solid var(--hair); padding: 24px 0 40px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    font-size: 12.5px; color: var(--dim);
+  }
+  footer a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hair-strong); }
+  footer a:hover { color: var(--gold); border-color: var(--gold); }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark">P</span>
+      <span class="brand-name">Plates</span>
+      <span class="brand-sub">· Built by Rohil Gupta</span>
+    </a>
+    <div class="nav-links">
+      <a class="hide-sm" href="#simulator">Simulator</a>
+      <a class="hide-sm" href="#code">Code Proof</a>
+      <a class="hide-sm" href="#architecture">Architecture</a>
+      <a class="hide-sm" href="#contact">TestFlight &amp; Contact</a>
+      <button class="nav-cta" id="navTourBtn" onclick="toggleAutoTour()">▶ Guided Tour</button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- HERO + LIVE INTERACTIVE iPHONE 17 PRO SIMULATOR -->
+  <section class="hero" id="simulator">
+    <div class="hero-left">
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Native iOS 26 · SwiftUI · SceneKit · SwiftData</div>
+      <h1>A 3D Vitruvian muscle atlas &amp; adaptive macro engine — <span class="accent">built native in Swift.</span></h1>
+      <p class="hero-lead">
+        <strong>Plates</strong> is a local-first iOS training &amp; nutrition app built solo by <strong>Rohil Gupta</strong>.
+        Drag the real SceneKit-rendered 3D figure on the right, tap any muscle on Male or Female to inspect PRs and jump into its workout, dictate a meal, or scrub the EWMA trend weight curve.
+      </p>
+
+      <div class="cta-row">
+        <button class="btn-primary" id="heroTourBtn" onclick="toggleAutoTour()">
+          <span id="heroTourIcon">▶</span>
+          <span id="heroTourLabel">Watch 24s Guided Tour</span>
+        </button>
+        <a class="btn-ghost" href="#contact">Get TestFlight Beta / Contact</a>
+      </div>
+
+      <div class="try-label">Jump straight to an interactive flow →</div>
+      <div class="quick-actions">
+        <button class="q-chip" onclick="jumpDemo('spin')">↻ Full 360° Spin</button>
+        <button class="q-chip" onclick="jumpDemo('frontDelts')">Tap Front Delts PR</button>
+        <button class="q-chip" onclick="jumpDemo('lats')">Flip Back → Tap Lats</button>
+        <button class="q-chip" onclick="jumpDemo('voice')">Voice-Log a Meal</button>
+        <button class="q-chip" onclick="jumpDemo('train')">Swipe Train Weeks</button>
+        <button class="q-chip" onclick="jumpDemo('trends')">Scrub EWMA Weight</button>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-val">421k <span>tris</span></div>
+          <div class="metric-lbl">Male &amp; Female meshes, &lt;2.8% L/R Δ verified in XCTest</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">26 <span>muscles</span></div>
+          <div class="metric-lbl">3 deltoid heads, 9 leg groups, UV raycast tap picking</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">18 <span>ms</span></div>
+          <div class="metric-lbl">LZFSE binary buffer load vs ~340ms raw USDZ</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">0 <span>SDKs</span></div>
+          <div class="metric-lbl">Local SwiftData + optional AES-GCM encrypted sync</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE iPHONE 17 PRO SIMULATOR -->
+    <div class="sim-col">
+      <div class="tour-banner" id="tourBanner">
+        <span class="tour-status-dot" id="tourDot"></span>
+        <span id="tourText"><strong>Interactive mode</strong> · Drag 3D figure or click any tab</span>
+      </div>
+
+      <div class="iphone-stage-wrap">
+        <div class="iphone-bezel" id="iphoneBezel">
+          <div class="iphone-screen" id="iphoneScreen">
+            <div class="sim-cursor" id="simCursor"></div>
+
+            <!-- Native iOS 26 Status Bar -->
+            <div class="ios-status">
+              <span>9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="ios-sys-icons" aria-hidden="true">
+                <!-- Signal bars -->
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor">
+                  <rect x="0" y="7" width="2.3" height="3" rx="0.6"/>
+                  <rect x="3.5" y="5" width="2.3" height="5" rx="0.6"/>
+                  <rect x="7" y="2.5" width="2.3" height="7.5" rx="0.6"/>
+                  <rect x="10.5" y="0" width="2.3" height="10" rx="0.6"/>
+                </svg>
+                <!-- Wi-Fi -->
+                <svg width="13" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M1.5 4.2a9.5 9.5 0 0 1 13 0"/><path d="M4.2 7a5.8 5.8 0 0 1 7.6 0"/><circle cx="8" cy="10" r="1.1" fill="currentColor" stroke="none"/>
+                </svg>
+                <!-- Battery -->
+                <svg width="22" height="11" viewBox="0 0 24 12" fill="none">
+                  <rect x="0.8" y="1.2" width="19.5" height="9.6" rx="2.6" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+                  <rect x="2.6" y="2.8" width="15.8" height="6.4" rx="1.2" fill="currentColor"/>
+                  <rect x="21.4" y="4" width="1.6" height="4" rx="0.8" fill="currentColor" fill-opacity="0.55"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="sim-viewport">
+              <!-- TAB 1: TODAY -->
+              <div class="tab-pane active" id="pane-today">
+                <div class="today-header">
+                  <button class="avatar-btn" title="Profile &amp; Privacy" aria-label="Open Profile" onclick="openProfileSheet()">R</button>
+                  <div class="lens-pill">
+                    <button class="active" id="lensPR" onclick="setLens('pr')">ALL-TIME PRs</button>
+                    <button id="lensWeek" onclick="setLens('week')">THIS WEEK</button>
+                  </div>
+                  <button class="flip-circle" id="flipBtn" title="Flip Front / Back" aria-label="Flip Front and Back" onclick="flipAtlas()">↻</button>
+                </div>
+
+                <div class="today-scroll" id="todayScroll">
+                  <div class="hero-meta-row">
+                    <span id="heroSideLabel">SAT DEC 20 · FRONT</span>
+                    <span id="heroCountLabel">19/26 PRs</span>
+                  </div>
+
+                  <!-- 360° Real SceneKit 3D Vitruvian Stage -->
+                  <div class="atlas-stage" id="atlasStage">
+                    <svg viewBox="0 0 360 360" class="vit-backdrop" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="vitHalo" cx="50%" cy="50%" r="54%">
+                          <stop offset="0%" stop-color="#E6B84C" stop-opacity="0.07"/>
+                          <stop offset="100%" stop-color="#E6B84C" stop-opacity="0"/>
+                        </radialGradient>
+                      </defs>
+                      <circle cx="180" cy="180" r="150" fill="url(#vitHalo)"/>
+                      <circle cx="180" cy="180" r="144" fill="none" stroke="#E6B84C" stroke-opacity="0.28" stroke-width="0.9"/>
+                      <circle cx="180" cy="180" r="137" fill="none" stroke="#E6B84C" stroke-opacity="0.10" stroke-width="0.6" stroke-dasharray="3 5"/>
+                      <rect x="61" y="68" width="238" height="238" fill="none" stroke="#E6B84C" stroke-opacity="0.24" stroke-width="0.85"/>
+                      <line x1="180" y1="22" x2="180" y2="338" stroke="#E6B84C" stroke-opacity="0.11" stroke-width="0.6"/>
+                      <line x1="24" y1="180" x2="336" y2="180" stroke="#E6B84C" stroke-opacity="0.11" stroke-width="0.6"/>
+                    </svg>
+
+                    <img class="atlas-img" id="atlasImg" src="assets/male_turn_00.webp" alt="3D Vitruvian Muscle Atlas" />
+                    <div class="hit-layer" id="hitLayer"></div>
+
+                    <div class="sex-mini">
+                      <button class="active" id="sexM" aria-label="Male 3D Model" onclick="event.stopPropagation(); setSex('male')">M</button>
+                      <button id="sexF" aria-label="Female 3D Model" onclick="event.stopPropagation(); setSex('female')">F</button>
+                    </div>
+                    <div class="drag-pill" id="dragPill">DRAG 360°</div>
+                  </div>
+
+                  <!-- Pattern A: Fixed 52px Zero-Jump Telemetry Dock -->
+                  <div class="dock" id="muscleDock"></div>
+
+                  <div class="horizon"></div>
+
+                  <!-- Seamless Data Layer -->
+                  <div class="today-data">
+                    <div>
+                      <div class="fuel-head">
+                        <div>
+                          <div class="caps" id="calLabel">CALORIES LEFT</div>
+                          <div class="big-cal" id="calVal">880 <small>/ 2,400</small></div>
+                        </div>
+                        <div class="fuel-controls">
+                          <span class="pace-tag" id="paceTag">ON PACE</span>
+                          <button class="slider-flip" id="fuelFlipBtn" aria-label="Toggle Remaining or Logged" title="Toggle Remaining / Logged" onclick="toggleFuelMode()">⇄</button>
+                        </div>
+                      </div>
+                      <div class="bar-track"><div class="bar-fill" id="calBar" style="width:37%"></div></div>
+                      <div class="macro-row" id="macroRow"></div>
+                    </div>
+
+                    <div class="hair-div"></div>
+
+                    <div>
+                      <div class="cal-head">
+                        <span class="caps">THIS WEEK</span>
+                        <span class="caps" style="color:var(--gold);">TAP ANY DAY</span>
+                      </div>
+                      <div class="ring-row" id="todayRings"></div>
+                    </div>
+
+                    <div class="hair-div"></div>
+
+                    <div class="today-wk-row" onclick="openWorkoutSheet('upper_push')">
+                      <div>
+                        <div class="caps" style="color:var(--gold);">LATEST WORKOUT</div>
+                        <div style="font-size:13.5px;font-weight:700;margin-top:2px;">Upper Push</div>
+                        <div style="font-size:10.5px;color:var(--dim);">18 sets · 54 min · 24,180 lb</div>
+                      </div>
+                      <span style="color:var(--gold);font-size:13px;font-weight:700;">›</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: FUEL -->
+              <div class="tab-pane" id="pane-fuel">
+                <div class="pane-head">
+                  <h3>Fuel</h3>
+                  <div class="sub" id="fuelSub">1,520 kcal logged · 140g protein</div>
+                </div>
+                <div class="pane-scroll">
+                  <div class="app-card">
+                    <div class="caps" style="margin-bottom:7px;">iOS 26 SPEECH ANALYZER · BYOK AI</div>
+                    <button class="voice-btn" id="voiceLogBtn" onclick="runVoiceDictationDemo()">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg>
+                      <span id="voiceBtnLabel">Dictate a Meal (Live Demo)</span>
+                    </button>
+                    <div class="voice-transcript" id="voiceBox">
+                      <div style="font-size:9.5px;color:var(--gold);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;" id="voiceState">STREAMING ON-DEVICE</div>
+                      <div id="voiceText" style="line-height:1.42;"></div>
+                      <div id="voiceConfirmRow" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--hair);justify-content:space-between;align-items:center;">
+                        <span style="font-size:10.5px;color:var(--dim);">540 kcal · P 52g · C 64g · F 7g</span>
+                        <button class="dock-wk" id="voiceCommitBtn" onclick="commitDemoMeal()">LOG MEAL</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="app-card">
+                    <div class="caps" style="margin-bottom:5px;">TODAY'S LOG</div>
+                    <div id="fuelMealsList"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: TRAIN -->
+              <div class="tab-pane" id="pane-train">
+                <div class="pane-head">
+                  <h3>Train</h3>
+                  <div class="sub">3 this week · 48 total workouts</div>
+                </div>
+                <div class="pane-scroll">
+                  <div class="train-tabs" role="tablist">
+                    <button class="active" id="trSub-today" onclick="setTrainSub('today')">TODAY</button>
+                    <button id="trSub-schedule" onclick="setTrainSub('schedule')">SCHEDULE</button>
+                    <button id="trSub-routines" onclick="setTrainSub('routines')">ROUTINES</button>
+                    <button id="trSub-exercises" onclick="setTrainSub('exercises')">EXERCISES</button>
+                  </div>
+                  <div id="trainBody" style="display:flex;flex-direction:column;gap:10px;"></div>
+                </div>
+              </div>
+
+              <!-- TAB 4: TRENDS -->
+              <div class="tab-pane" id="pane-trends">
+                <div class="pane-head">
+                  <h3>Trends</h3>
+                  <div class="sub">Last 14 days · Adaptive EnergyModel</div>
+                </div>
+                <div class="pane-scroll">
+                  <div class="trend-seg">
+                    <button class="active" id="trWeightBtn" onclick="setTrendTab('weight')">WEIGHT</button>
+                    <button id="trFoodBtn" onclick="setTrendTab('food')">FOOD</button>
+                    <button id="trWorkBtn" onclick="setTrendTab('workouts')">WORKOUTS</button>
+                  </div>
+
+                  <div class="app-card" id="trendMainCard"></div>
+
+                  <div class="app-card">
+                    <div class="caps" style="margin-bottom:6px;">ADAPTIVE TDEE ENGINE</div>
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                      <span style="font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;">2,710 <small style="font-size:11.5px;color:var(--dim);">kcal / day</small></span>
+                      <span class="caps" style="color:var(--gold);">HALL-FORBES</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--dim);margin-top:5px;line-height:1.45;">
+                      Observed 28-day expenditure solved from EWMA trend weight delta &amp; complete calorie logs.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- IN-PHONE MODAL SHEET -->
+              <div class="phone-sheet" id="phoneSheet" onclick="closePhoneSheet()">
+                <div class="sheet-card" id="sheetCard" onclick="event.stopPropagation()"></div>
+              </div>
+            </div>
+
+            <!-- iOS TAB BAR + HOME INDICATOR -->
+            <div class="ios-tabbar">
+              <button class="ios-tab active" id="tab-today" onclick="switchTab('today')">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span>Today</span>
+              </button>
+              <button class="ios-tab" id="tab-fuel" onclick="switchTab('fuel')">
+                <svg viewBox="0 0 24 24"><path d="M7 3v7a3 3 0 0 0 6 0V3M10 3v18M17 3v18M17 3c2 2 2 6 0 9"/></svg>
+                <span>Fuel</span>
+              </button>
+              <button class="ios-tab" id="tab-train" onclick="switchTab('train')">
+                <svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>
+                <span>Train</span>
+              </button>
+              <button class="ios-tab" id="tab-trends" onclick="switchTab('trends')">
+                <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+                <span>Trends</span>
+              </button>
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DUAL-SEX 3D ANATOMY PROOF -->
+  <section class="section" id="anatomy">
+    <div class="sec-head">
+      <div class="kicker">3D GRAPHICS &amp; GEOMETRY VERIFICATION</div>
+      <h2>Two custom 3D sculptures. 52 muscles verified in CI.</h2>
+      <p>
+        Both Male (236,528 triangles) and Female (185,003 triangles) meshes are pre-baked into upright LZFSE binary vertex buffers and paired with 1024×1024 packed RGB UV maps (R = muscle ID 1…26, G = smear-free contour engraving, B = 6px rim proximity). CoreGraphics LUT synthesis uploads diffuse &amp; emission textures directly onto SceneKit's physically-based Metal renderer.
+      </p>
+    </div>
+
+    <div class="dual-proof">
+      <div class="dual-stage">
+        <div class="dual-frame">
+          <img src="assets/male_tap_front_delts.webp" alt="Male 3D Atlas with Front Delts illuminated" />
+          <div class="dual-cap">Male · 236,528 tris · 2.76% max L/R Δ</div>
+        </div>
+        <div class="dual-frame">
+          <img src="assets/female_tap_front_delts.webp" alt="Female 3D Atlas with Front Delts illuminated" />
+          <div class="dual-cap">Female · 185,003 tris · 26/26 CI verified</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:13px;">
+        <h3 style="font-size:19px;letter-spacing:-0.02em;">Zero runtime ModelIO stalls. Mathematical symmetry guarantees.</h3>
+        <p style="font-size:13.5px;color:#b2aca0;line-height:1.6;">
+          Loading raw USDZ meshes through ModelIO introduced ~340ms cold stalls and 64-byte vertex stride artifacts on physical iOS hardware. Pre-baking interleaved 32-byte LZFSE vertex buffers dropped mesh decode to ~18ms, while an automated XCTest suite iterates all 421,531 triangles across both sexes to enforce bilateral symmetry, sagittal centering, zero head/foot bleed, and strict anatomical Y-bounds.
+        </p>
+        <ul class="arch-list">
+          <li>SCNView @ 120fps</li>
+          <li>4× MSAA PBR</li>
+          <li>UV Raycast Picking</li>
+          <li>32-Byte LZFSE Buffers</li>
+          <li>52-Muscle XCTest Suite</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNDER THE HOOD: REAL READ-ONLY CODE & BENCHMARK INSPECTOR -->
+  <section class="section" id="code">
+    <div class="sec-head">
+      <div class="kicker">UNDER THE HOOD · READ-ONLY CODE EXCERPTS</div>
+      <h2>The source repo is private — inspect the engineering directly.</h2>
+      <p>Four representative excerpts from the production Swift codebase illustrating the actual systems problems solved.</p>
+    </div>
+
+    <div class="code-shell">
+      <div class="code-bar">
+        <div class="code-tabs" role="tablist">
+          <button class="code-tab active" id="ct-0" onclick="showCodeTab(0)">Vitruvian3D.swift</button>
+          <button class="code-tab" id="ct-1" onclick="showCodeTab(1)">MuscleAtlasTests.swift</button>
+          <button class="code-tab" id="ct-2" onclick="showCodeTab(2)">EnergyModel · TDEE</button>
+          <button class="code-tab" id="ct-3" onclick="showCodeTab(3)">SampleDataSeeder.swift</button>
+        </div>
+        <span class="code-bench" id="codeBench">~18ms decode · 0 ModelIO stalls</span>
+      </div>
+      <div class="code-body">
+        <pre class="code-pre" id="codePre"></pre>
+        <div class="code-notes" id="codeNotes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYSTEM ARCHITECTURE -->
+  <section class="section" id="architecture">
+    <div class="sec-head">
+      <div class="kicker">SYSTEM ARCHITECTURE</div>
+      <h2>Production iOS architecture, zero third-party telemetry.</h2>
+      <p>Clean separation between local-first SwiftData persistence, standalone tested Swift packages, and compile-time personal vs. public App Store targets.</p>
+    </div>
+
+    <div class="arch-grid">
+      <div class="arch-card">
+        <span class="arch-tag">01 / GRAPHICS · SCENEKIT + COREGRAPHICS</span>
+        <h3>LUT-Driven UV-Packed Texture Synthesis</h3>
+        <p>Precomputed sharpness and rim lookup tables synthesize 1024×1024 diffuse &amp; emission textures on tap/lens change and upload them to a 4× MSAA PBR <code>SCNMaterial</code> running at 120fps on ProMotion displays.</p>
+        <ul class="arch-list"><li>Swift 6</li><li>SceneKit</li><li>CoreGraphics LUTs</li><li>LZFSE</li></ul>
+      </div>
+
+      <div class="arch-card">
+        <span class="arch-tag">02 / AUDIO &amp; MULTIMODAL AI</span>
+        <h3>iOS 26 SpeechAnalyzer + BYOK Vision</h3>
+        <p>Pause-safe streaming voice dictation powered by Apple's iOS 26 <code>SpeechAnalyzer</code> &amp; <code>SpeechTranscriber</code>. Optional Bring-Your-Own-Key clients talk straight from Keychain to Anthropic Claude, OpenAI, or Google Gemini.</p>
+        <ul class="arch-list"><li>SpeechAnalyzer</li><li>Keychain</li><li>USDA SQLite</li><li>Vision Barcode</li></ul>
+      </div>
+
+      <div class="arch-card">
+        <span class="arch-tag">03 / PHYSIOLOGY · SWIFT PACKAGE</span>
+        <h3>Adaptive Energy Expenditure Engine</h3>
+        <p>Standalone unit-tested Swift Package (<code>EnergyModel</code>) pairing Mifflin-St Jeor / Katch-McArdle cold-start macros with Day-14+ live observed expenditure via EWMA trend weight and Hall-Forbes tissue density.</p>
+        <ul class="arch-list"><li>EnergyModel SPM</li><li>EWMA Trend</li><li>HealthKit Sync</li><li>WidgetKit</li></ul>
+      </div>
+
+      <div class="arch-card">
+        <span class="arch-tag">04 / PRIVACY · ZERO-KNOWLEDGE BACKUP</span>
+        <h3>Local-First SwiftData + Encrypted Restore</h3>
+        <p>All meals, lifts, and weigh-ins stay on-device in SwiftData. Optional Sign in with Apple enables client-side AES-GCM encrypted Firebase backup, full JSON export, and one-tap Guideline 5.1.1(v) account deletion.</p>
+        <ul class="arch-list"><li>SwiftData</li><li>Sign in with Apple</li><li>CryptoKit AES-GCM</li><li>Firebase Firestore</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTFLIGHT + DIRECT RECRUITER CONTACT -->
+  <section class="section" id="contact">
+    <div class="tf-card">
+      <div>
+        <div class="caps" style="color:var(--gold);margin-bottom:6px;">TRY ON HARDWARE · INTERVIEW WALKTHROUGH</div>
+        <h2>Test Plates on your iPhone — or walk through the Swift codebase live.</h2>
+        <p>
+          Plates Beta ships with a one-tap <strong>"Try with Sample Data"</strong> mode on launch (no sign-in required). Reach out directly for a TestFlight invite or a 15-minute live architecture &amp; code walkthrough.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <a class="btn-primary" href="mailto:rohilvg@gmail.com?subject=Plates%20iOS%20%E2%80%94%20TestFlight%20%2F%20Interview%20Walkthrough">Email Rohil (TestFlight)</a>
+        <button class="btn-ghost" id="copyEmailBtn" onclick="copyEmail()">Copy rohilvg@gmail.com</button>
+        <a class="btn-ghost" href="https://github.com/rohilG" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Built by <strong>Rohil Gupta</strong> · Plates 1.0 · Private iOS repo — full code available for live interview review</div>
+    <div style="display:flex;gap:18px;">
+      <a href="mailto:rohilvg@gmail.com">rohilvg@gmail.com</a>
+      <a href="https://github.com/rohilG" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://rohilg.github.io/plates-privacy/" target="_blank" rel="noopener">Privacy Policy</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+// ============================================================
+// DATA — 100% CONSISTENT WITH SampleDataSeeder & MuscleAtlasResolver
+// ============================================================
+const MUSCLES = {
+  front_delts: { name: "Front Delts", side: "front", pr: "195 × 5", detail: "Incline Bench · e1RM 226 lb", wkSets: 6, wkName: "Upper Push · Fri Dec 19", workout: "upper_push" },
+  upper_chest: { name: "Upper Chest", side: "front", pr: "195 × 5", detail: "Incline Bench · e1RM 226 lb", wkSets: 6, wkName: "Upper Push · Fri Dec 19", workout: "upper_push" },
+  biceps:      { name: "Biceps",      side: "front", pr: "95 × 8",  detail: "EZ-Bar Curl · e1RM 120 lb",   wkSets: 5, wkName: "Pull Hypertrophy · Mon Dec 15", workout: "pull_hypertrophy" },
+  abs:         { name: "Abs",         side: "front", pr: "85 × 14", detail: "Cable Crunch · e1RM 125 lb",  wkSets: 3, wkName: "Upper Push · Fri Dec 19", workout: "upper_push" },
+  quads:       { name: "Quads",       side: "front", pr: "275 × 5", detail: "Back Squat · e1RM 319 lb",    wkSets: 6, wkName: "Lower Strength · Wed Dec 17", workout: "lower_strength" },
+  traps:       { name: "Traps",       side: "back",  pr: "245 × 10",detail: "Barbell Shrug · e1RM 327 lb", wkSets: 3, wkName: "Pull Hypertrophy · Mon Dec 15", workout: "pull_hypertrophy" },
+  lats:        { name: "Lats",        side: "back",  pr: "+45 × 6", detail: "Weighted Pull-Up · 3 sets",   wkSets: 6, wkName: "Pull Hypertrophy · Mon Dec 15", workout: "pull_hypertrophy" },
+  glutes:      { name: "Glute Max",   side: "back",  pr: "295 × 8", detail: "Hip Thrust · e1RM 374 lb",    wkSets: 3, wkName: "Lower Strength · Wed Dec 17", workout: "lower_strength" },
+  hamstrings:  { name: "Hamstrings",  side: "back",  pr: "245 × 6", detail: "Barbell RDL · e1RM 294 lb",   wkSets: 3, wkName: "Lower Strength · Wed Dec 17", workout: "lower_strength" },
+  calves:      { name: "Calves",      side: "back",  pr: "180 × 12",detail: "Calf Raise · e1RM 252 lb",    wkSets: 3, wkName: "Lower Strength · Wed Dec 17", workout: "lower_strength" }
+};
+
+const WORKOUTS = {
+  upper_push: {
+    title: "Upper Push", meta: "Fri Dec 19 · 54 min · 18 sets · 24,180 lb", plannedMeta: "6 exercises · est. 54 min",
+    exercises: [
+      ["Barbell Incline Bench Press", "175×8 · 185×6 · 195×5"],
+      ["Flat Dumbbell Bench Press", "80×10 · 85×8 · 85×8"],
+      ["Seated DB Shoulder Press", "65×10 · 70×8 · 70×8"],
+      ["Dumbbell Lateral Raise", "25×15 · 30×12 · 30×12"],
+      ["Cable Tricep Pushdown", "70×12 · 80×10 · 80×10"],
+      ["Hanging Leg Raise", "15 · 14 · 12"]
+    ]
+  },
+  lower_strength: {
+    title: "Lower Strength", meta: "Wed Dec 17 · 58 min · 14 sets · 21,940 lb", plannedMeta: "5 exercises · est. 52 min",
+    exercises: [
+      ["Barbell Back Squat", "255×6 · 275×5 · 275×5"],
+      ["Barbell RDL", "225×8 · 245×6 · 245×6"],
+      ["Hip Thrust", "275×10 · 295×8 · 295×8"],
+      ["Standing Calf Raise", "160×15 · 180×12 · 180×12"],
+      ["Hip Adductor Machine", "130×12 · 140×12"]
+    ]
+  },
+  lower_hypertrophy: {
+    title: "Lower Hypertrophy", meta: "5 exercises · est. 48 min", plannedMeta: "5 exercises · est. 48 min",
+    exercises: [
+      ["Leg Press", "450×10 · 490×8 · 490×8"],
+      ["Seated Leg Curl", "135×12 · 145×10 · 145×10"],
+      ["Bulgarian Split Squat", "55×10 · 60×8 · 60×8"],
+      ["Seated Calf Raise", "115×15 · 125×12"],
+      ["Cable Crunch", "80×15 · 85×14"]
+    ]
+  },
+  pull_hypertrophy: {
+    title: "Pull Hypertrophy", meta: "Mon Dec 15 · 52 min · 17 sets · 18,080 lb", plannedMeta: "6 exercises · est. 50 min",
+    exercises: [
+      ["Weighted Pull-Up", "+35×8 · +45×6 · +45×6"],
+      ["Barbell Bent-Over Row", "185×8 · 195×8 · 195×8"],
+      ["Face Pull", "60×15 · 65×14 · 65×14"],
+      ["Barbell Shrug", "225×12 · 245×10 · 245×10"],
+      ["EZ-Bar Bicep Curl", "85×10 · 95×8 · 95×8"],
+      ["Hammer Curl", "40×12 · 45×10"]
+    ]
+  }
+};
+
+const FRONT_HITS = [
+  { id: "front_delts", name: "Front Delts", style: "left:30%;top:20%;width:12%;height:9%;" },
+  { id: "front_delts", name: "Front Delts", style: "left:58%;top:20%;width:12%;height:9%;" },
+  { id: "upper_chest", name: "Upper Chest", style: "left:41%;top:21%;width:18%;height:10%;" },
+  { id: "biceps",      name: "Biceps",      style: "left:27%;top:30%;width:10%;height:11%;" },
+  { id: "biceps",      name: "Biceps",      style: "left:63%;top:30%;width:10%;height:11%;" },
+  { id: "abs",         name: "Abs",         style: "left:43%;top:33%;width:14%;height:16%;" },
+  { id: "quads",       name: "Quads",       style: "left:37%;top:52%;width:26%;height:18%;" }
+];
+
+const BACK_HITS = [
+  { id: "traps",      name: "Traps",      style: "left:41%;top:18%;width:18%;height:11%;" },
+  { id: "lats",       name: "Lats",       style: "left:36%;top:29%;width:28%;height:15%;" },
+  { id: "glutes",     name: "Glute Max",  style: "left:38%;top:45%;width:24%;height:11%;" },
+  { id: "hamstrings", name: "Hamstrings", style: "left:38%;top:57%;width:24%;height:14%;" },
+  { id: "calves",     name: "Calves",     style: "left:38%;top:72%;width:24%;height:14%;" }
+];
+
+const state = {
+  tab: "today",
+  sex: "male",
+  lens: "pr",
+  frame: 0, // 0..35 (0 = front, 18 = back; Female maps frame/2 -> 0..17)
+  lastHitSide: null,
+  selectedMuscle: null,
+  showLeft: true,
+  meals: [
+    { name: "Greek yogurt, berries & granola", meal: "Breakfast", kcal: 460, p: 42, c: 52, f: 9, fib: 8 },
+    { name: "Grilled chicken & jasmine rice bowl", meal: "Lunch", kcal: 740, p: 64, c: 78, f: 18, fib: 9 },
+    { name: "Whey isolate & banana shake", meal: "Snack", kcal: 320, p: 34, c: 38, f: 3, fib: 4 }
+  ],
+  demoMealLogged: false,
+  voiceTimer: null,
+  spinTimer: null,
+  trainSub: "today",
+  trainWeekOffset: 0,
+  trainDayIdx: 5,
+  trendTab: "weight",
+  tourRunning: false,
+  tourTimers: []
+};
+
+const GOALS = { kcal: 2400, p: 185, c: 245, f: 72, fib: 30 };
+
+// Preload ALL 36 Male + 18 Female turntable frames AND all 20 tapped + 4 weekly WebP renders after first paint (zero tap flicker!)
+window.addEventListener("load", () => {
+  const urls = [];
+  for (let i = 1; i < 36; i++) urls.push(`assets/male_turn_${String(i).padStart(2, "0")}.webp`);
+  for (let i = 0; i < 18; i++) urls.push(`assets/female_turn_${String(i).padStart(2, "0")}.webp`);
+  Object.keys(MUSCLES).forEach(k => {
+    urls.push(`assets/male_tap_${k}.webp`, `assets/female_tap_${k}.webp`);
+  });
+  urls.push("assets/male_week_front.webp", "assets/male_week_back.webp", "assets/female_week_front.webp", "assets/female_week_back.webp");
+  urls.forEach(u => { const im = new Image(); im.src = u; });
+});
+
+// ============================================================
+// 360° REAL SCENEKIT TURNTABLE + DIRECT MUSCLE TAPS
+// ============================================================
+function isBackView() { return state.frame >= 10 && state.frame <= 26; }
+
+function renderAtlas() {
+  const img = document.getElementById("atlasImg");
+  const isBack = isBackView();
+  document.getElementById("flipBtn").classList.toggle("back", isBack);
+  document.getElementById("heroSideLabel").textContent = `SAT DEC 20 · ${isBack ? "BACK" : "FRONT"}`;
+  document.getElementById("heroCountLabel").textContent = state.lens === "pr" ? "19/26 PRs" : "14/26 THIS WEEK";
+
+  if (state.selectedMuscle && MUSCLES[state.selectedMuscle]) {
+    img.src = `assets/${state.sex}_tap_${state.selectedMuscle}.webp`;
+  } else if (state.lens === "week" && (state.frame === 0 || state.frame === 18)) {
+    img.src = `assets/${state.sex}_week_${state.frame === 18 ? "back" : "front"}.webp`;
+  } else if (state.sex === "female") {
+    const fIdx = Math.floor(state.frame / 2) % 18;
+    img.src = `assets/female_turn_${String(fIdx).padStart(2, "0")}.webp`;
+  } else {
+    img.src = `assets/male_turn_${String(state.frame).padStart(2, "0")}.webp`;
+  }
+
+  const deg = state.frame * 10;
+  document.getElementById("dragPill").textContent = state.selectedMuscle ? "TAP TO CLEAR" : (deg === 0 ? "DRAG 360°" : `${deg}°`);
+
+  // Only rebuild #hitLayer when crossing front <-> back (zero DOM thrashing while dragging!)
+  const sideKey = isBack ? "back" : "front";
+  if (state.lastHitSide !== sideKey) {
+    state.lastHitSide = sideKey;
+    const hits = isBack ? BACK_HITS : FRONT_HITS;
+    document.getElementById("hitLayer").innerHTML = hits.map(h =>
+      `<button class="m-hit" type="button" style="${h.style}" data-id="${h.id}" data-name="${h.name}" aria-label="Inspect ${h.name}" title="${h.name}"></button>`
+    ).join("");
+  }
+
+  renderDock();
+}
+
+function renderDock() {
+  const dock = document.getElementById("muscleDock");
+  if (!state.selectedMuscle) {
+    dock.classList.remove("active");
+    const txt = state.lens === "pr" ? "19 / 26 muscles logged" : "14 / 26 trained this week";
+    dock.innerHTML = `<div class="dock-rest"><strong>${txt}</strong><span>TAP ANY MUSCLE</span></div>`;
+    return;
+  }
+  const m = MUSCLES[state.selectedMuscle];
+  dock.classList.add("active");
+  const stat = state.lens === "pr" ? m.pr : `${m.wkSets} sets this week`;
+  const sub = state.lens === "pr" ? m.detail : m.wkName;
+  dock.innerHTML = `
+    <div class="dock-detail">
+      <div class="dock-txt">
+        <div class="dock-l1">${m.name} · <span class="g">${stat}</span></div>
+        <div class="dock-l2">${sub}</div>
+      </div>
+      <button class="dock-wk" onclick="openWorkoutSheet('${m.workout}')">WORKOUT ›</button>
+      <button class="dock-x" aria-label="Clear muscle" onclick="selectMuscle(null)">×</button>
+    </div>`;
+}
+
+function selectMuscle(id) {
+  if (id === state.selectedMuscle) { state.selectedMuscle = null; renderAtlas(); return; }
+  state.selectedMuscle = id;
+  if (id && MUSCLES[id]) {
+    state.frame = MUSCLES[id].side === "back" ? 18 : 0;
+  }
+  renderAtlas();
+}
+
+function setLens(lens) {
+  state.lens = lens;
+  document.getElementById("lensPR").classList.toggle("active", lens === "pr");
+  document.getElementById("lensWeek").classList.toggle("active", lens === "week");
+  renderAtlas();
+}
+
+function setSex(sex) {
+  state.sex = sex;
+  document.getElementById("sexM").classList.toggle("active", sex === "male");
+  document.getElementById("sexF").classList.toggle("active", sex === "female");
+  renderAtlas();
+}
+
+function flipAtlas() {
+  const target = isBackView() ? 0 : 18;
+  state.selectedMuscle = null;
+  animateSpinTo(target, 9);
+}
+
+function animateSpinTo(targetFrame, steps = 9) {
+  if (state.spinTimer) clearInterval(state.spinTimer);
+  let step = 0;
+  const start = state.frame;
+  const diff = ((targetFrame - start + 54) % 36) - 18;
+  state.spinTimer = setInterval(() => {
+    step++;
+    state.frame = ((Math.round(start + (diff * step) / steps)) % 36 + 36) % 36;
+    renderAtlas();
+    if (step >= steps) { clearInterval(state.spinTimer); state.spinTimer = null; state.frame = targetFrame; renderAtlas(); }
+  }, 22);
+}
+
+// True full 360° smooth rotation (all 36 frames around the circle!)
+function animateFull360() {
+  if (state.spinTimer) clearInterval(state.spinTimer);
+  state.selectedMuscle = null;
+  let count = 0;
+  const start = state.frame;
+  state.spinTimer = setInterval(() => {
+    count++;
+    state.frame = (start + count) % 36;
+    renderAtlas();
+    if (count >= 36) { clearInterval(state.spinTimer); state.spinTimer = null; }
+  }, 28);
+}
+
+// Fixed Pointer Handler: captures pointer ONLY after real drag (>6px), so direct muscle clicks ALWAYS fire cleanly!
+(function bindTurntableDrag() {
+  const stage = document.getElementById("atlasStage");
+  let down = false, captured = false, startX = 0, startFrame = 0, moved = false, downTarget = null;
+
+  stage.addEventListener("pointerdown", e => {
+    if (e.target.closest(".sex-mini")) return;
+    down = true; captured = false; moved = false;
+    startX = e.clientX; startFrame = state.frame;
+    downTarget = e.target.closest(".m-hit");
+  });
+
+  stage.addEventListener("pointermove", e => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) {
+      if (!captured) {
+        try { stage.setPointerCapture(e.pointerId); } catch {}
+        captured = true;
+      }
+      moved = true;
+      state.selectedMuscle = null;
+      const deltaFrames = Math.round(dx / 8);
+      state.frame = ((startFrame - deltaFrames) % 36 + 36) % 36;
+      renderAtlas();
+    }
+  });
+
+  stage.addEventListener("pointerup", e => {
+    if (!down) return;
+    down = false;
+    if (captured) {
+      try { stage.releasePointerCapture(e.pointerId); } catch {}
+      captured = false;
+    }
+    if (!moved) {
+      const hit = downTarget || e.target.closest(".m-hit");
+      if (hit && hit.dataset.id) selectMuscle(hit.dataset.id);
+      else if (state.selectedMuscle) { state.selectedMuscle = null; renderAtlas(); }
+    }
+    downTarget = null;
+  });
+
+  // Also support keyboard Enter/Space on accessible .m-hit buttons
+  stage.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("m-hit")) {
+      e.preventDefault();
+      selectMuscle(e.target.dataset.id);
+    }
+  });
+})();
+
+// ============================================================
+// TODAY MACROS, CALENDAR & FUEL LOGGER
+// ============================================================
+function getTotals() {
+  return state.meals.reduce((a, m) => ({
+    kcal: a.kcal + m.kcal, p: a.p + m.p, c: a.c + m.c, f: a.f + m.f, fib: a.fib + m.fib
+  }), { kcal: 0, p: 0, c: 0, f: 0, fib: 0 });
+}
+
+function renderMacros() {
+  const t = getTotals();
+  const left = state.showLeft;
+  document.getElementById("calLabel").textContent = left ? "CALORIES LEFT" : "CALORIES LOGGED";
+  const dispKcal = left ? Math.max(0, GOALS.kcal - t.kcal) : t.kcal;
+  document.getElementById("calVal").innerHTML = `${dispKcal.toLocaleString()} <small>/ ${GOALS.kcal.toLocaleString()}</small>`;
+  const paceEl = document.getElementById("paceTag");
+  const isTarget = GOALS.kcal - t.kcal <= 400 && t.kcal <= GOALS.kcal;
+  paceEl.textContent = t.kcal > GOALS.kcal ? "OVER" : (isTarget ? "ON TARGET" : "ON PACE");
+  paceEl.classList.toggle("gold", isTarget || t.kcal > GOALS.kcal);
+  const pct = left ? Math.max(4, Math.min(100, ((GOALS.kcal - t.kcal) / GOALS.kcal) * 100)) : Math.min(100, (t.kcal / GOALS.kcal) * 100);
+  document.getElementById("calBar").style.width = `${pct}%`;
+  document.getElementById("fuelFlipBtn").classList.toggle("logged", !left);
+
+  const items = [
+    ["PRO", t.p, GOALS.p], ["CARB", t.c, GOALS.c], ["FAT", t.f, GOALS.f], ["FIBER", t.fib, GOALS.fib]
+  ];
+  document.getElementById("macroRow").innerHTML = items.map(([lbl, val, g]) => {
+    const over = val > g;
+    const shown = left ? (over ? `+${val - g}g` : `${g - val}g`) : `${val}g`;
+    const w = left ? (over ? 100 : Math.max(6, ((g - val) / g) * 100)) : Math.min(100, (val / g) * 100);
+    return `<div class="m-box"><div class="m-top"><span>${lbl}</span><strong class="${over && left ? 'over' : ''}">${shown}</strong></div><div class="m-track"><div class="${over ? 'over' : ''}" style="width:${w}%"></div></div></div>`;
+  }).join("");
+
+  document.getElementById("fuelSub").textContent = `${t.kcal.toLocaleString()} kcal logged · ${t.p}g protein`;
+  document.getElementById("fuelMealsList").innerHTML = state.meals.map(m => `
+    <div class="meal-item">
+      <div>
+        <div class="meal-name">${m.name}</div>
+        <div class="meal-mac">${m.meal} · P ${m.p}g · C ${m.c}g · F ${m.f}g</div>
+      </div>
+      <div class="meal-kcal">${m.kcal} kcal</div>
+    </div>`).join("");
+}
+
+function toggleFuelMode() { state.showLeft = !state.showLeft; renderMacros(); }
+
+function renderTodayRings() {
+  const days = [
+    { l: "M", n: 15, hit: true, tr: true, kcal: 2340, wk: "Pull Hypertrophy" },
+    { l: "T", n: 16, hit: true, tr: false, kcal: 2380, wk: "Rest Day" },
+    { l: "W", n: 17, hit: true, tr: true, kcal: 2410, wk: "Lower Strength" },
+    { l: "T", n: 18, hit: true, tr: false, kcal: 2290, wk: "Rest Day" },
+    { l: "F", n: 19, hit: true, tr: true, kcal: 2360, wk: "Upper Push" },
+    { l: "S", n: 20, hit: false, tr: false, today: true, kcal: getTotals().kcal, wk: "Planned · Lower Hypertrophy" },
+    { l: "S", n: 21, hit: false, tr: false, kcal: 0, wk: "Rest Day" }
+  ];
+  const dbIcon = `<svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 7v10M18 7v10M6 12h12"/></svg>`;
+  document.getElementById("todayRings").innerHTML = days.map((d, i) => `
+    <button class="day-ring-btn" aria-label="Day ${d.n}" onclick="openDaySheet(${i})">
+      <span class="ring-lbl">${d.l}</span>
+      <span class="ring-circle ${d.hit ? "hit" : ""} ${d.today ? "today" : ""}">
+        ${d.n}
+        ${d.tr ? `<span class="db-dot">${dbIcon}</span>` : ''}
+      </span>
+    </button>`).join("");
+  window._weekDays = days;
+}
+
+function runVoiceDictationDemo() {
+  if (state.voiceTimer) { clearInterval(state.voiceTimer); state.voiceTimer = null; }
+  const box = document.getElementById("voiceBox");
+  const st = document.getElementById("voiceState");
+  const txt = document.getElementById("voiceText");
+  const row = document.getElementById("voiceConfirmRow");
+  const btn = document.getElementById("voiceCommitBtn");
+  box.classList.add("show");
+  row.style.display = "none";
+  st.textContent = "iOS 26 SPEECH ANALYZER · STREAMING";
+  txt.textContent = "";
+  const words = "Two scoops whey isolate, a banana, and a bowl of rolled oats with cinnamon.".split(" ");
+  let i = 0;
+  state.voiceTimer = setInterval(() => {
+    txt.textContent += (i > 0 ? " " : "") + words[i];
+    i++;
+    if (i >= words.length) {
+      clearInterval(state.voiceTimer); state.voiceTimer = null;
+      st.textContent = "PARSED · VERIFIED AGAINST USDA FOUNDATION";
+      btn.textContent = state.demoMealLogged ? "ALREADY LOGGED ✓" : "LOG MEAL";
+      row.style.display = "flex";
+    }
+  }, 75);
+}
+
+function commitDemoMeal() {
+  if (!state.demoMealLogged) {
+    state.demoMealLogged = true;
+    state.meals.unshift({ name: "Whey isolate, banana & rolled oats", meal: "Dinner · Voice", kcal: 540, p: 52, c: 64, f: 7, fib: 7 });
+    renderMacros();
+    renderTodayRings();
+    document.getElementById("voiceState").textContent = "LOGGED ✓ · TODAY MACROS UPDATED LIVE";
+    document.getElementById("voiceConfirmRow").style.display = "none";
+    document.getElementById("voiceBtnLabel").textContent = "Replay Voice Dictation Demo";
+  }
+}
+
+// ============================================================
+// TRAIN TAB — INTERACTIVE SUB-TABS + DYNAMIC PER-WEEK STATS
+// ============================================================
+const TRAIN_WEEKS = {
+  "-1": {
+    title: "LAST WEEK", planned: "3 OF 4 COMPLETED", pct: 75, sessions: 3, sets: 46, moved: "59.8k lb",
+    days: [
+      { l:"M", n:8,  b:"PUSH", wk:"upper_push", done:true },
+      { l:"T", n:9,  b:"REST" },
+      { l:"W", n:10, b:"LOWR", wk:"lower_strength", done:true },
+      { l:"T", n:11, b:"REST" },
+      { l:"F", n:12, b:"PULL", wk:"pull_hypertrophy", done:true },
+      { l:"S", n:13, b:"REST" },
+      { l:"S", n:14, b:"REST" }
+    ]
+  },
+  "0": {
+    title: "THIS WEEK", planned: "3 OF 4 PLANNED", pct: 75, sessions: 3, sets: 49, moved: "64.2k lb",
+    days: [
+      { l:"M", n:15, b:"PULL", wk:"pull_hypertrophy", done:true },
+      { l:"T", n:16, b:"REST" },
+      { l:"W", n:17, b:"LOWR", wk:"lower_strength", done:true },
+      { l:"T", n:18, b:"REST" },
+      { l:"F", n:19, b:"PUSH", wk:"upper_push", done:true },
+      { l:"S", n:20, b:"LOWR", wk:"lower_hypertrophy", planned:true },
+      { l:"S", n:21, b:"REST" }
+    ]
+  },
+  "1": {
+    title: "NEXT WEEK", planned: "0 OF 4 UPCOMING", pct: 0, sessions: 0, sets: 0, moved: "0 lb",
+    days: [
+      { l:"M", n:22, b:"PUSH", wk:"upper_push", planned:true },
+      { l:"T", n:23, b:"LOWR", wk:"lower_strength", planned:true },
+      { l:"W", n:24, b:"REST" },
+      { l:"T", n:25, b:"PULL", wk:"pull_hypertrophy", planned:true },
+      { l:"F", n:26, b:"REST" },
+      { l:"S", n:27, b:"LOWR", wk:"lower_hypertrophy", planned:true },
+      { l:"S", n:28, b:"REST" }
+    ]
+  }
+};
+
+function setTrainSub(sub) {
+  state.trainSub = sub;
+  ["today","schedule","routines","exercises"].forEach(s => {
+    document.getElementById("trSub-" + s).classList.toggle("active", s === sub);
+  });
+  renderTrain();
+}
+
+function renderTrain() {
+  const body = document.getElementById("trainBody");
+  if (state.trainSub === "schedule") {
+    const sched = [
+      ["MON", "Upper Push", "6 exercises"], ["TUE", "Lower Strength", "5 exercises"],
+      ["WED", "Rest", "Recovery"], ["THU", "Pull Hypertrophy", "6 exercises"],
+      ["FRI", "Rest", "Recovery"], ["SAT", "Lower Hypertrophy", "5 exercises"], ["SUN", "Rest", "Recovery"]
+    ];
+    body.innerHTML = `<div class="app-card"><div class="caps" style="margin-bottom:6px;">WEEKLY RECURRING SPLIT</div>${
+      sched.map(([d, n, s]) => `<div class="meal-item"><div><div class="meal-name"><span style="color:var(--gold);font-size:10px;margin-right:8px;">${d}</span>${n}</div><div class="meal-mac">${s}</div></div></div>`).join("")
+    }</div>`;
+    return;
+  }
+  if (state.trainSub === "routines") {
+    body.innerHTML = `<div class="app-card"><div class="caps" style="margin-bottom:6px;">SAVED ROUTINES</div>${
+      ["upper_push","lower_strength","pull_hypertrophy","lower_hypertrophy"].map(k => {
+        const w = WORKOUTS[k];
+        return `<div class="meal-item" style="cursor:pointer;" onclick="openWorkoutSheet('${k}')"><div><div class="meal-name">${w.title}</div><div class="meal-mac">${w.plannedMeta}</div></div><span style="color:var(--gold);">›</span></div>`;
+      }).join("")
+    }</div>`;
+    return;
+  }
+  if (state.trainSub === "exercises") {
+    const exs = [
+      ["Barbell Incline Bench Press", "Upper Chest · Front Delts · Triceps", "195×5"],
+      ["Barbell Back Squat", "Quads · Glute Max · Lower Back", "275×5"],
+      ["Weighted Pull-Up", "Lats · Mid Back · Biceps", "+45×6"],
+      ["Hip Thrust", "Glute Max · Hamstrings", "295×8"],
+      ["Barbell RDL", "Hamstrings · Glute Max · Lower Back", "245×6"],
+      ["EZ-Bar Bicep Curl", "Biceps · Forearms", "95×8"]
+    ];
+    body.innerHTML = `<div class="app-card"><div class="caps" style="margin-bottom:6px;">302+ OFFLINE EXERCISE CATALOG</div>${
+      exs.map(([n, m, pr]) => `<div class="meal-item"><div><div class="meal-name">${n}</div><div class="meal-mac">${m}</div></div><div class="meal-kcal">${pr}</div></div>`).join("")
+    }</div>`;
+    return;
+  }
+
+  // TODAY SUB-TAB
+  const wk = TRAIN_WEEKS[String(state.trainWeekOffset)];
+  const showTodayPill = state.trainWeekOffset !== 0 || state.trainDayIdx !== 5;
+  const sel = wk.days[state.trainDayIdx];
+  const heroHtml = sel.wk ? (() => {
+    const w = WORKOUTS[sel.wk];
+    const kicker = sel.done ? `COMPLETED · DEC ${sel.n}` : `PLANNED · DEC ${sel.n}`;
+    const sub = sel.done ? w.meta : w.plannedMeta;
+    return `
+      <div class="caps" style="color:var(--gold);">${kicker}</div>
+      <div style="font-size:17.5px;font-weight:700;margin:3px 0 2px;">${w.title}</div>
+      <div style="font-size:11px;color:var(--dim);margin-bottom:10px;">${sub}</div>
+      <button class="voice-btn" style="padding:8.5px;font-size:11.5px;" onclick="openWorkoutSheet('${sel.wk}')">${sel.done ? "View Logged Exercises ›" : "Preview Planned Workout ›"}</button>`;
+  })() : `
+    <div class="caps" style="color:var(--gold);">DEC ${sel.n}</div>
+    <div style="font-size:17.5px;font-weight:700;margin:3px 0 2px;">Rest Day</div>
+    <div style="font-size:11px;color:var(--dim);">Recovery day · tap any training day above to inspect lifts.</div>`;
+
+  body.innerHTML = `
+    <div class="week-nav">
+      <span class="caps">${wk.title}</span>
+      <div class="week-arrows">
+        <button onclick="shiftTrainWeek(-1)">‹ Prev</button>
+        ${showTodayPill ? `<button class="today-pill" onclick="shiftTrainWeek(0, true)">TODAY</button>` : ""}
+        <button onclick="shiftTrainWeek(1)">Next ›</button>
+      </div>
+    </div>
+    <div class="train-strip">${
+      wk.days.map((d, i) => `
+        <button class="t-day ${i === state.trainDayIdx ? "sel" : ""}" onclick="state.trainDayIdx=${i}; renderTrain()">
+          <span class="dl">${d.l}</span><span class="dn">${d.n}</span><span class="db">${d.b}</span>
+        </button>`).join("")
+    }</div>
+    <div class="app-card">${heroHtml}</div>
+    <div class="app-card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <span class="caps">${wk.title}</span>
+        <span class="caps" style="color:var(--gold);">${wk.planned}</span>
+      </div>
+      <div class="bar-track" style="margin:7px 0 0;"><div class="bar-fill" style="width:${wk.pct}%;background:var(--gold);"></div></div>
+      <div class="pulse-stats">
+        <div class="p-stat"><div class="pl">SESSIONS</div><div class="pv">${wk.sessions}</div></div>
+        <div class="p-stat"><div class="pl">SETS</div><div class="pv">${wk.sets}</div></div>
+        <div class="p-stat"><div class="pl">MOVED</div><div class="pv">${wk.moved}</div></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="caps" style="margin-bottom:6px;">RECENT WORKOUTS</div>
+      <div class="meal-item" style="cursor:pointer;" onclick="openWorkoutSheet('upper_push')">
+        <div><div class="meal-name">Upper Push</div><div class="meal-mac">Fri Dec 19 · 18 sets · 54 min</div></div><span style="color:var(--gold);">›</span>
+      </div>
+      <div class="meal-item" style="cursor:pointer;" onclick="openWorkoutSheet('lower_strength')">
+        <div><div class="meal-name">Lower Strength</div><div class="meal-mac">Wed Dec 17 · 14 sets · 58 min</div></div><span style="color:var(--gold);">›</span>
+      </div>
+      <div class="meal-item" style="cursor:pointer;" onclick="openWorkoutSheet('pull_hypertrophy')">
+        <div><div class="meal-name">Pull Hypertrophy</div><div class="meal-mac">Mon Dec 15 · 17 sets · 52 min</div></div><span style="color:var(--gold);">›</span>
+      </div>
+    </div>`;
+}
+
+function shiftTrainWeek(delta, reset = false) {
+  if (reset) { state.trainWeekOffset = 0; state.trainDayIdx = 5; }
+  else { state.trainWeekOffset = Math.max(-1, Math.min(1, state.trainWeekOffset + delta)); }
+  renderTrain();
+}
+
+// ============================================================
+// TRENDS TAB — REAL INTERACTIVE CHARTS ON ALL 3 SUB-TABS
+// ============================================================
+const WEIGHT_PTS = [
+  { d:"Dec 7",  raw:178.4, trend:178.4 }, { d:"Dec 8",  raw:178.1, trend:178.3 },
+  { d:"Dec 9",  raw:178.6, trend:178.3 }, { d:"Dec 10", raw:178.0, trend:178.2 },
+  { d:"Dec 11", raw:178.3, trend:178.1 }, { d:"Dec 12", raw:177.9, trend:178.0 },
+  { d:"Dec 13", raw:178.1, trend:177.9 }, { d:"Dec 14", raw:177.6, trend:177.7 },
+  { d:"Dec 15", raw:177.8, trend:177.6 }, { d:"Dec 16", raw:177.3, trend:177.4 },
+  { d:"Dec 17", raw:177.1, trend:177.1 }, { d:"Dec 18", raw:176.9, trend:176.9 },
+  { d:"Dec 19", raw:176.5, trend:176.6 }, { d:"Dec 20", raw:176.2, trend:176.3 }
+];
+
+const FOOD_BARS = [2320,2410,2280,2390,2460,2350,2310,2380,2420,2290,2340,2380,2410,2360];
+const WK_VOLS = [
+  { w: "Wk 1", k: 54.2 }, { w: "Wk 2", k: 57.8 }, { w: "Wk 3", k: 56.4 },
+  { w: "Wk 4", k: 61.1 }, { w: "Wk 5", k: 59.8 }, { w: "Wk 6", k: 64.2 }
+];
+
+function setTrendTab(t) {
+  state.trendTab = t;
+  document.getElementById("trWeightBtn").classList.toggle("active", t === "weight");
+  document.getElementById("trFoodBtn").classList.toggle("active", t === "food");
+  document.getElementById("trWorkBtn").classList.toggle("active", t === "workouts");
+  renderTrendCard(WEIGHT_PTS.length - 1);
+}
+
+function renderTrendCard(scrubIdx = WEIGHT_PTS.length - 1) {
+  const card = document.getElementById("trendMainCard");
+  const W = 292, H = 128;
+
+  if (state.trendTab === "food") {
+    const goalY = H - 14 - ((2400 - 1800) / 900) * (H - 28);
+    const bars = FOOD_BARS.map((v, i) => {
+      const bw = 13, x = 14 + i * 19.5;
+      const h = Math.max(12, ((v - 1800) / 900) * (H - 28));
+      const y = H - 14 - h;
+      const hit = Math.abs(v - 2400) <= 120;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="${hit ? '#E0B248' : 'rgba(243,240,232,0.28)'}"/>`;
+    }).join("");
+    card.innerHTML = `
+      <div class="caps">14-DAY CALORIE ADHERENCE</div>
+      <div style="font-size:25px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;">2,364 <small style="font-size:11.5px;color:var(--dim);">avg kcal</small></div>
+      <div style="font-size:11px;color:var(--gold);margin-top:1px;">12 / 14 days within target band · 184g avg protein</div>
+      <div class="chart-wrap">
+        <svg viewBox="0 0 ${W} ${H}" class="chart-svg">
+          <line x1="10" y1="${goalY.toFixed(1)}" x2="${W-10}" y2="${goalY.toFixed(1)}" stroke="rgba(224,178,72,0.55)" stroke-dasharray="4 4"/>
+          ${bars}
+        </svg>
+      </div>`;
+    return;
+  }
+
+  if (state.trendTab === "workouts") {
+    const bars = WK_VOLS.map((it, i) => {
+      const bw = 30, x = 18 + i * 44;
+      const h = ((it.k - 42) / 26) * (H - 36);
+      const y = H - 22 - h;
+      const last = i === WK_VOLS.length - 1;
+      return `
+        <rect x="${x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="5" fill="${last ? '#E0B248' : 'rgba(243,240,232,0.24)'}"/>
+        <text x="${x + bw/2}" y="${H - 6}" text-anchor="middle" fill="#8f8a80" font-size="9" font-weight="600">${it.w}</text>
+        <text x="${x + bw/2}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="${last ? '#E0B248' : '#b7b1a6'}" font-size="9" font-weight="700">${it.k}k</text>`;
+    }).join("");
+    card.innerHTML = `
+      <div class="caps">6-WEEK VOLUME PROGRESSION</div>
+      <div style="font-size:25px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;">64.2k <small style="font-size:11.5px;color:var(--dim);">lb this week</small></div>
+      <div style="font-size:11px;color:var(--gold);margin-top:1px;">+18.4% weekly tonnage · +6.4% e1RM trend</div>
+      <div class="chart-wrap"><svg viewBox="0 0 ${W} ${H}" class="chart-svg">${bars}</svg></div>`;
+    return;
+  }
+
+  const p = WEIGHT_PTS[scrubIdx];
+  const delta = (p.trend - WEIGHT_PTS[0].trend).toFixed(1);
+  const minW = 175.8, maxW = 178.9, pad = 14;
+  const xOf = i => pad + (i / (WEIGHT_PTS.length - 1)) * (W - pad * 2);
+  const yOf = v => H - pad - ((v - minW) / (maxW - minW)) * (H - pad * 2);
+  const pathD = WEIGHT_PTS.map((pt, i) => `${i === 0 ? "M" : "L"} ${xOf(i).toFixed(1)} ${yOf(pt.trend).toFixed(1)}`).join(" ");
+  const dots = WEIGHT_PTS.map((pt, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(pt.raw).toFixed(1)}" r="2.3" fill="rgba(243,240,232,0.34)"/>`).join("");
+  const sx = xOf(scrubIdx).toFixed(1), sy = yOf(p.trend).toFixed(1);
+
+  card.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;">
+      <div>
+        <div class="caps">EWMA TREND WEIGHT · ${p.d.toUpperCase()}</div>
+        <div style="font-size:26px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:1px;">${p.trend.toFixed(1)} <small style="font-size:12px;color:var(--dim);">lb</small></div>
+      </div>
+      <div style="text-align:right;">
+        <div class="caps" style="color:var(--ink);">${delta} lb</div>
+        <div style="font-size:10px;color:var(--dim);">Scale ${p.raw.toFixed(1)} lb</div>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <svg viewBox="0 0 ${W} ${H}" class="chart-svg" id="ewmaSvg" onpointermove="scrubChart(event)" onclick="scrubChart(event)">
+        <line x1="${pad}" y1="${yOf(178).toFixed(1)}" x2="${W-pad}" y2="${yOf(178).toFixed(1)}" stroke="rgba(255,255,255,0.06)"/>
+        <line x1="${pad}" y1="${yOf(177).toFixed(1)}" x2="${W-pad}" y2="${yOf(177).toFixed(1)}" stroke="rgba(255,255,255,0.06)"/>
+        <line x1="${pad}" y1="${yOf(176).toFixed(1)}" x2="${W-pad}" y2="${yOf(176).toFixed(1)}" stroke="rgba(255,255,255,0.06)"/>
+        ${dots}
+        <path d="${pathD}" fill="none" stroke="#E0B248" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="${sx}" y1="6" x2="${sx}" y2="${H-6}" stroke="rgba(224,178,72,0.35)" stroke-dasharray="3 3"/>
+        <circle cx="${sx}" cy="${sy}" r="4.5" fill="#E0B248" stroke="#0b0b0d" stroke-width="2"/>
+      </svg>
+    </div>
+    <div style="font-size:9.5px;color:var(--dim);text-align:center;">Hover or drag across the curve to inspect scale vs. EWMA trend</div>`;
+}
+
+function scrubChart(e) {
+  const svg = document.getElementById("ewmaSvg");
+  if (!svg) return;
+  const r = svg.getBoundingClientRect();
+  const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+  renderTrendCard(Math.round(frac * (WEIGHT_PTS.length - 1)));
+}
+
+// ============================================================
+// READ-ONLY CODE & BENCHMARK INSPECTOR
+// ============================================================
+const CODE_TABS = [
+  {
+    bench: "~18ms decode · 0 ModelIO stalls",
+    code: `<span class="cm">// Pre-baked upright 32-byte interleaved LZFSE binary mesh loader</span>
+<span class="kw">let</span> raw = <span class="kw">try</span> (compressed <span class="kw">as</span> <span class="ty">NSData</span>).decompressed(using: .lzfse) <span class="kw">as</span> <span class="ty">Data</span>
+<span class="kw">let</span> vCount   = raw.withUnsafeBytes { <span class="ty">Int</span>($0.loadUnaligned(fromByteOffset: <span class="num">0</span>, as: <span class="ty">UInt32</span>.self)) }
+<span class="kw">let</span> triCount = raw.withUnsafeBytes { <span class="ty">Int</span>($0.loadUnaligned(fromByteOffset: <span class="num">4</span>, as: <span class="ty">UInt32</span>.self)) }
+<span class="kw">let</span> verts    = raw.subdata(in: <span class="num">8</span>..&lt;(<span class="num">8</span> + vCount * <span class="num">32</span>))
+
+<span class="kw">let</span> pos  = <span class="ty">SCNGeometrySource</span>(data: verts, semantic: .vertex,   vectorCount: vCount,
+                              usesFloatComponents: <span class="kw">true</span>, componentsPerVector: <span class="num">3</span>,
+                              bytesPerComponent: <span class="num">4</span>, dataOffset: <span class="num">0</span>,  dataStride: <span class="num">32</span>)
+<span class="kw">let</span> norm = <span class="ty">SCNGeometrySource</span>(data: verts, semantic: .normal,   ..., dataOffset: <span class="num">12</span>, dataStride: <span class="num">32</span>)
+<span class="kw">let</span> uv   = <span class="ty">SCNGeometrySource</span>(data: verts, semantic: .texcoord, ..., dataOffset: <span class="num">24</span>, dataStride: <span class="num">32</span>)`,
+    title: "Why pre-baked LZFSE instead of raw USDZ?",
+    p1: "Runtime ModelIO USDZ loading triggered ~340ms main-thread stalls and 64-byte vertex alignment artifacts on physical iOS hardware.",
+    p2: "Baking upright, centered, smooth-normal geometry offline into LZFSE-compressed 32-byte interleaved buffers cut bundle size to 5.1 MB and decode time to ~18ms with zero temp files.",
+    stat: "<strong>Before:</strong> USDZ + ModelIO (~340ms, stride bugs)<br/><strong>After:</strong> Native LZFSE buffer (~18ms, 120fps lock)"
+  },
+  {
+    bench: "421,531 tris verified · 26/26 pass",
+    code: `<span class="cm">// Permanent CI geometry guard across Male (236k) &amp; Female (185k) meshes</span>
+<span class="kw">for</span> m <span class="kw">in</span> <span class="ty">AtlasMuscle</span>.allCases {
+    <span class="kw">let</span> s = stats[<span class="ty">Int</span>(m.rawValue)]
+    <span class="kw">let</span> asym = abs(s.leftArea - s.rightArea) / max(s.totalArea, <span class="num">1e-6</span>)
+    <span class="ty">XCTAssertLessThan</span>(asym, maxAllowedAsymmetry, <span class="cm">"\\(sex) \\(m) L/R drift"</span>)
+    <span class="ty">XCTAssertLessThan</span>(abs(s.meanX), <span class="num">0.015</span>,       <span class="cm">"Sagittal center check"</span>)
+}
+<span class="ty">XCTAssertEqual</span>(headAndFootBleedTriangles, <span class="num">0</span>)
+<span class="ty">XCTAssertLessThan</span>(stats[lats].maxNY, <span class="num">0.430</span>)      <span class="cm">// Lats never spill onto glutes</span>
+<span class="ty">XCTAssertGreaterThan</span>(stats[lowerBack].minNY, <span class="num">0.340</span>)`,
+    title: "Eliminating anatomical UV bleed with code",
+    p1: "Early UV flood-fill masks produced lopsided lower-back cells (89% asymmetry) and lats spilling onto glutes.",
+    p2: "Replacing heuristic UV snapping with bilaterally mirrored 3D curves and locking all 52 muscles behind a permanent XCTest geometry suite dropped worst L/R asymmetry to 2.76%.",
+    stat: "<strong>Male worst Δ:</strong> 2.76% (Soleus 0.0%, Quads 0.1%)<br/><strong>Head/foot bleed:</strong> 0 / 421,531 triangles"
+  },
+  {
+    bench: "Standalone SPM · Day-14 adaptive",
+    code: `<span class="cm">// EnergyModel SPM: Observed 28-day expenditure from EWMA weight + complete logs</span>
+<span class="kw">let</span> dailyWeights = <span class="ty">TrendWeight</span>.dailyWeights(weighIns.map { .init(date: $0.date, kg: $0.kg) })
+<span class="kw">let</span> trend = <span class="ty">TrendWeight</span>.trend(daily: dailyWeights, through: today)
+
+<span class="kw">let</span> intakes: [<span class="ty">DayIntake</span>] = records.map { rec <span class="kw">in</span>
+    <span class="kw">let</span> status = rec.completeness(calorieGoal: kcalGoal, today: now)
+    <span class="kw">return</span> <span class="ty">DayIntake</span>(day: <span class="ty">Day</span>(rec.date), kcal: rec.totals.likely.kcal, isComplete: status.counts)
+}
+<span class="kw">return try</span> <span class="ty">Expenditure</span>.estimate(intake: intakes, trend: trend,
+                                bodyFatFraction: bfFrac, endingOn: yesterday)`,
+    title: "Two-stage physiological energy solver",
+    p1: "Static macro calculators drift within weeks as NEAT and water retention fluctuate. Plates isolates physiology math inside a pure Swift Package with zero UI dependencies.",
+    p2: "Cold-start uses Katch-McArdle / Mifflin-St Jeor; after 14 complete days it transitions to live observed expenditure solved via EWMA trend slope and Hall-Forbes tissue density.",
+    stat: "<strong>Package:</strong> Pure Swift (EnergyModel SPM)<br/><strong>Data safety:</strong> Incomplete log days auto-excluded"
+  },
+  {
+    bench: "Zero-overwrite · surgical clear",
+    code: `<span class="cm">// Strict ownership guard: sample mode can NEVER overwrite or erase real user data</span>
+<span class="kw">static func</span> canSeed(in context: <span class="ty">ModelContext</span>) -&gt; <span class="ty">Bool</span> {
+    <span class="kw">guard</span> !isActive <span class="kw">else</span> { <span class="kw">return false</span> }
+    <span class="kw">let</span> workouts = (<span class="kw">try</span>? context.fetchCount(<span class="ty">FetchDescriptor</span>&lt;<span class="ty">Workout</span>&gt;())) ?? <span class="num">0</span>
+    <span class="kw">let</span> entries  = (<span class="kw">try</span>? context.fetchCount(<span class="ty">FetchDescriptor</span>&lt;<span class="ty">LogEntry</span>&gt;())) ?? <span class="num">0</span>
+    <span class="kw">let</span> weighIns = (<span class="kw">try</span>? context.fetchCount(<span class="ty">FetchDescriptor</span>&lt;<span class="ty">WeighIn</span>&gt;())) ?? <span class="num">0</span>
+    <span class="kw">return</span> workouts == <span class="num">0</span> &amp;&amp; entries == <span class="num">0</span> &amp;&amp; weighIns == <span class="num">0</span>
+}
+<span class="cm">// Clear deletes strictly tagged sample IDs; real logs logged mid-demo remain intact</span>`,
+    title: "Defense-in-depth for user data",
+    p1: "Recruiters and TestFlight testers need rich data on first open, while real users must never risk data loss.",
+    p2: "Sample records occupy reserved ID namespaces (<code>99_000_001…99_000_099</code>, negative food IDs) verified by in-memory SwiftData XCTests asserting that clearing sample data leaves real workouts and weigh-ins 100% untouched.",
+    stat: "<strong>Guard:</strong> Zero-overwrite precondition + tagged delete<br/><strong>Backup:</strong> AES-GCM client-encrypted Firebase sync"
+  }
+];
+
+function showCodeTab(idx) {
+  CODE_TABS.forEach((_, i) => document.getElementById("ct-" + i).classList.toggle("active", i === idx));
+  const t = CODE_TABS[idx];
+  document.getElementById("codeBench").textContent = t.bench;
+  document.getElementById("codePre").innerHTML = t.code;
+  document.getElementById("codeNotes").innerHTML = `<h4>${t.title}</h4><p>${t.p1}</p><p>${t.p2}</p><div class="bench-pill">${t.stat}</div>`;
+}
+
+// ============================================================
+// SHEETS, NAVIGATION & CONTACT
+// ============================================================
+function switchTab(tab) {
+  state.tab = tab;
+  ["today","fuel","train","trends"].forEach(t => {
+    document.getElementById("pane-" + t).classList.toggle("active", t === tab);
+    document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+  });
+  closePhoneSheet();
+}
+
+function openWorkoutSheet(id) {
+  const w = WORKOUTS[id];
+  if (!w) return;
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">WORKOUT DETAIL</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div style="font-size:18px;font-weight:700;margin-bottom:2px;">${w.title}</div>
+    <div style="font-size:11px;color:var(--dim);margin-bottom:10px;">${w.meta}</div>
+    ${w.exercises.map(([n, s]) => `<div class="ex-row"><span class="ex-name">${n}</span><span class="ex-sets">${s}</span></div>`).join("")}`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function openDaySheet(idx) {
+  const d = window._weekDays[idx];
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">DEC ${d.n} SUMMARY</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div style="font-size:17px;font-weight:700;margin-bottom:8px;">${d.wk}</div>
+    <div class="ex-row"><span class="ex-name">Calories Logged</span><span class="ex-sets">${d.kcal ? d.kcal.toLocaleString() + " kcal" : "Upcoming"}</span></div>
+    <div class="ex-row"><span class="ex-name">Daily Target</span><span class="ex-sets">${d.hit ? "HIT ✓" : (d.today ? "IN PROGRESS" : "—")}</span></div>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function openProfileSheet() {
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">PROFILE · PRIVACY-FIRST</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div style="font-size:15.5px;font-weight:700;margin-bottom:8px;">Rohil Gupta · Plates 1.0</div>
+    <div class="ex-row"><span class="ex-name">Storage</span><span class="ex-sets">Local SwiftData</span></div>
+    <div class="ex-row"><span class="ex-name">Cloud Backup</span><span class="ex-sets">AES-GCM Encrypted</span></div>
+    <div class="ex-row"><span class="ex-name">AI Keys</span><span class="ex-sets">BYOK Keychain Only</span></div>
+    <div class="ex-row"><span class="ex-name">Telemetry / Ads</span><span class="ex-sets">Zero SDKs</span></div>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function closePhoneSheet() { document.getElementById("phoneSheet").classList.remove("open"); }
+
+function copyEmail() {
+  const btn = document.getElementById("copyEmailBtn");
+  navigator.clipboard?.writeText("rohilvg@gmail.com").catch(() => {});
+  btn.textContent = "Copied rohilvg@gmail.com ✓";
+  setTimeout(() => { btn.textContent = "Copy rohilvg@gmail.com"; }, 2200);
+}
+
+// ============================================================
+// QUICK JUMP CHIPS + 24s AUTO-PILOT GUIDED TOUR (WITH LIVE MACRO SYNC!)
+// ============================================================
+function jumpDemo(kind) {
+  stopAutoTour();
+  if (kind === "spin") {
+    switchTab("today");
+    document.getElementById("todayScroll").scrollTop = 0;
+    animateFull360();
+  } else if (kind === "frontDelts") {
+    switchTab("today"); setLens("pr");
+    document.getElementById("todayScroll").scrollTop = 0;
+    selectMuscle("front_delts");
+  } else if (kind === "lats") {
+    switchTab("today"); setLens("pr");
+    document.getElementById("todayScroll").scrollTop = 0;
+    animateSpinTo(18, 9);
+    state.tourTimers.push(setTimeout(() => selectMuscle("lats"), 240));
+  } else if (kind === "voice") {
+    switchTab("fuel");
+    runVoiceDictationDemo();
+  } else if (kind === "train") {
+    switchTab("train"); setTrainSub("today");
+    shiftTrainWeek(-1);
+    state.tourTimers.push(setTimeout(() => shiftTrainWeek(1), 850));
+  } else if (kind === "trends") {
+    switchTab("trends"); setTrendTab("weight");
+  }
+}
+
+function moveCursor(xPct, yPct, tap = false) {
+  const c = document.getElementById("simCursor");
+  c.classList.add("visible");
+  c.style.left = xPct + "%";
+  c.style.top = yPct + "%";
+  if (tap) {
+    setTimeout(() => c.classList.add("tap"), 340);
+    setTimeout(() => c.classList.remove("tap"), 500);
+  }
+}
+
+function setBanner(msg, touring) {
+  document.getElementById("tourText").innerHTML = msg;
+  document.getElementById("tourDot").classList.toggle("touring", touring);
+}
+
+function syncTourButtons(running) {
+  const hb = document.getElementById("heroTourBtn");
+  const nb = document.getElementById("navTourBtn");
+  hb.classList.toggle("running", running);
+  nb.classList.toggle("running", running);
+  document.getElementById("heroTourIcon").textContent = running ? "■" : "▶";
+  document.getElementById("heroTourLabel").textContent = running ? "Stop Guided Tour" : "Watch 24s Guided Tour";
+  nb.textContent = running ? "■ Stop Tour" : "▶ Guided Tour";
+}
+
+function stopAutoTour() {
+  state.tourTimers.forEach(t => clearTimeout(t));
+  state.tourTimers = [];
+  state.tourRunning = false;
+  document.getElementById("simCursor").classList.remove("visible");
+  syncTourButtons(false);
+  setBanner("<strong>Interactive mode</strong> · Drag 3D figure or click any tab", false);
+}
+
+function toggleAutoTour() {
+  if (state.tourRunning) { stopAutoTour(); return; }
+  state.tourRunning = true;
+  syncTourButtons(true);
+  const at = (ms, fn) => state.tourTimers.push(setTimeout(fn, ms));
+
+  // Deterministic clean reset so replaying the Guided Tour works identically every time
+  if (state.demoMealLogged) {
+    state.demoMealLogged = false;
+    state.meals = state.meals.filter(m => m.meal !== "Dinner · Voice");
+    document.getElementById("voiceBox").classList.remove("show");
+    document.getElementById("voiceBtnLabel").textContent = "Dictate a Meal (Live Demo)";
+    renderMacros();
+    renderTodayRings();
+  }
+  switchTab("today"); setLens("pr"); state.frame = 0; state.selectedMuscle = null;
+  document.getElementById("todayScroll").scrollTop = 0; renderAtlas();
+
+  at(100,   () => { setBanner("<strong>Tour 1/6</strong> · 360° SceneKit Vitruvian spin", true); moveCursor(64, 34); animateSpinTo(18, 15); });
+  at(1800,  () => { setBanner("<strong>Tour 2/6</strong> · Tapping Lats illuminates PR &amp; zero-jump dock", true); moveCursor(50, 32, true); });
+  at(2300,  () => selectMuscle("lats"));
+  at(3900,  () => { setBanner("<strong>Tour 2/6</strong> · Flipping to Front &amp; tapping Front Delts", true); moveCursor(88, 9, true); animateSpinTo(0, 9); });
+  at(4750,  () => moveCursor(35, 25, true));
+  at(5250,  () => selectMuscle("front_delts"));
+  at(6800,  () => { setBanner("<strong>Tour 3/6</strong> · Jumping straight from muscle to its logged workout", true); moveCursor(71, 61, true); });
+  at(7300,  () => openWorkoutSheet("upper_push"));
+  at(9600,  () => { closePhoneSheet(); selectMuscle(null); setBanner("<strong>Tour 4/6</strong> · On-device iOS 26 voice meal dictation", true); moveCursor(37, 94, true); });
+  at(10100, () => { switchTab("fuel"); runVoiceDictationDemo(); });
+  at(12300, () => { setBanner("<strong>Tour 4/6</strong> · Logging meal updates Today macros live", true); moveCursor(78, 35, true); });
+  at(12800, () => commitDemoMeal());
+  at(13900, () => { moveCursor(13, 94, true); });
+  at(14400, () => { switchTab("today"); document.getElementById("todayScroll").scrollTo({ top: 230, behavior: "smooth" }); setBanner("<strong>Tour 4/6</strong> · Remaining calories dropped live to 340 left", true); });
+  at(16200, () => { setBanner("<strong>Tour 5/6</strong> · Swipeable Train weeks &amp; dynamic Weekly Pulse", true); moveCursor(63, 94, true); });
+  at(16700, () => { switchTab("train"); setTrainSub("today"); shiftTrainWeek(-1); });
+  at(18300, () => { shiftTrainWeek(1); moveCursor(87, 94, true); });
+  at(18900, () => { switchTab("trends"); setTrendTab("weight"); setBanner("<strong>Tour 6/6</strong> · Scrubbing EWMA trend weight &amp; adaptive TDEE", true); });
+  at(20000, () => { moveCursor(42, 42); renderTrendCard(5); });
+  at(20900, () => { moveCursor(70, 46); renderTrendCard(10); });
+  at(21800, () => { moveCursor(85, 48); renderTrendCard(13); });
+  at(23400, () => { stopAutoTour(); setBanner("<strong>Your turn!</strong> · Drag the 3D figure or click any tab", false); });
+}
+
+document.getElementById("iphoneBezel").addEventListener("pointerdown", () => {
+  if (state.tourRunning) stopAutoTour();
+});
+
+// Boot
+renderAtlas();
+renderMacros();
+renderTodayRings();
+renderTrain();
+renderTrendCard(WEIGHT_PTS.length - 1);
+showCodeTab(0);
+</script>
+</body>
+</html>
