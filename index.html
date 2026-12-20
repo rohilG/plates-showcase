@@ -143,15 +143,32 @@
 
   .try-label {
     font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
-    color: var(--dim); margin-bottom: 8px;
+    color: var(--gold); margin-bottom: 8px;
   }
-  .quick-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 22px; }
-  .q-chip {
-    background: rgba(255,255,255,0.035); border: 1px solid var(--hair);
-    color: #d7d1c5; font-size: 11.5px; font-weight: 500; padding: 6px 11px;
-    border-radius: 9px; cursor: pointer; transition: all 0.15s ease;
+  .workflow-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+  .wf-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; text-align: left; cursor: pointer;
+    background: rgba(255,255,255,0.03); border: 1px solid var(--hair);
+    border-radius: 12px; padding: 9px 12px; color: var(--ink);
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
   }
-  .q-chip:hover { border-color: var(--gold-border); color: var(--ink); background: var(--gold-soft); }
+  .wf-btn:hover { border-color: var(--gold-border); background: var(--gold-soft); transform: translateX(2px); }
+  .wf-btn.playing {
+    border-color: var(--gold); background: rgba(224,178,72,0.14);
+    box-shadow: 0 0 0 1px rgba(224,178,72,0.25) inset;
+  }
+  .wf-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .wf-num {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    background: var(--card); border: 1px solid var(--hair-strong);
+    color: var(--gold); font-size: 10px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  .wf-btn.playing .wf-num { background: var(--gold); color: #0a0a0c; border-color: var(--gold); }
+  .wf-title { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wf-meta { font-size: 10.5px; color: var(--dim); font-weight: 600; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+  .wf-btn.playing .wf-meta { color: var(--gold); }
 
   /* Privacy Trust Strip Right Under Hero */
   .trust-strip {
@@ -595,6 +612,184 @@
   .cal-cell.hit { border-color: var(--gold); color: var(--ink); }
   .cal-cell.today { background: rgba(224,178,72,0.18); border-color: var(--gold); color: var(--gold); font-weight: 700; }
 
+  /* FULL-SCREEN LIVE WORKOUT COVER + MINIMIZED BAR + REST TIMER PILL */
+  .min-wk-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 0 10px 4px; padding: 7px 12px; border-radius: 999px;
+    background: var(--card); border: 1px solid rgba(224,178,72,0.65);
+    cursor: pointer; flex-shrink: 0;
+  }
+  .min-wk-bar.show { display: flex; }
+  .min-wk-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); flex-shrink: 0; animation: pulse 1.2s infinite; }
+  .lw-cover {
+    position: absolute; inset: 34px 0 0 0; z-index: 42;
+    background: var(--phone); display: none; flex-direction: column;
+  }
+  .lw-cover.open { display: flex; }
+  .lw-topbar {
+    display: flex; align-items: center; gap: 8px; padding: 7px 12px 9px;
+    border-bottom: 0.5px solid var(--hair); background: var(--phone); flex-shrink: 0;
+  }
+  .lw-min-btn {
+    width: 32px; height: 32px; border-radius: 50%; background: var(--card);
+    border: 1px solid var(--hair); color: var(--dim); font-size: 13px;
+    display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+  }
+  .lw-min-btn:hover { border-color: var(--gold-border); color: var(--ink); }
+  .lw-finish-btn {
+    background: var(--gold); color: #0a0a0c; border: none; border-radius: 999px;
+    padding: 7px 13px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+    cursor: pointer; flex-shrink: 0;
+  }
+  .lw-scroll {
+    flex: 1; overflow-y: auto; scrollbar-width: none; padding: 10px 11px 76px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .lw-scroll::-webkit-scrollbar { display: none; }
+  .lw-ss-wrap {
+    border-left: 2.5px solid var(--gold); padding-left: 8px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .lw-ss-head { display: flex; justify-content: space-between; align-items: center; }
+  .lw-ex-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 7px; }
+  .lw-ex-title {
+    background: none; border: none; color: var(--ink); font-size: 13px; font-weight: 700;
+    text-align: left; cursor: pointer; padding: 0; display: flex; align-items: center; gap: 5px;
+  }
+  .lw-ex-title:hover { color: var(--gold); }
+  .lw-rest-chip {
+    background: var(--phone); border: 1px solid var(--hair); color: var(--dim);
+    border-radius: 999px; padding: 3px 8px; font-size: 9.5px; font-weight: 700;
+    font-variant-numeric: tabular-nums; cursor: pointer; flex-shrink: 0;
+  }
+  .lw-rest-chip:hover { border-color: var(--gold-border); color: var(--gold); }
+  .lw-grid-hdr {
+    display: grid; grid-template-columns: 24px 54px 1fr 1fr 28px; gap: 5px;
+    font-size: 8.5px; font-weight: 700; letter-spacing: 0.09em; color: var(--dim);
+    padding: 0 1px 4px; text-align: center;
+  }
+  .lw-grid-hdr span:nth-child(2) { text-align: left; }
+  .lw-set-row {
+    display: grid; grid-template-columns: 24px 54px 1fr 1fr 28px; gap: 5px;
+    align-items: center; padding: 3.5px 0;
+  }
+  .lw-set-row.done { opacity: 0.92; }
+  .lw-tag {
+    width: 24px; height: 24px; border-radius: 7px; background: var(--phone);
+    border: 1px solid var(--hair); color: var(--dim); font-size: 10px; font-weight: 700;
+    cursor: pointer; display: grid; place-items: center;
+  }
+  .lw-tag.W { border-style: dashed; color: var(--dim); }
+  .lw-tag.F { border-color: var(--gold); color: var(--gold); background: rgba(224,178,72,0.14); }
+  .lw-tag.D { border-color: var(--hair-strong); color: var(--ink); }
+  .lw-prev {
+    background: none; border: none; color: var(--dim); font-size: 10px;
+    font-variant-numeric: tabular-nums; text-align: left; cursor: pointer; padding: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .lw-prev:hover { color: var(--gold); }
+  .lw-pr-tag {
+    display: inline-block; font-size: 7.5px; font-weight: 800; color: #0a0a0c;
+    background: var(--gold); border-radius: 4px; padding: 1px 3px; margin-left: 3px;
+  }
+  .lw-add-set {
+    width: 100%; margin-top: 6px; padding: 6px; border-radius: 8px;
+    background: var(--phone); border: 1px dashed var(--hair-strong);
+    color: var(--dim); font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; cursor: pointer;
+  }
+  .lw-add-set:hover { border-color: var(--gold-border); color: var(--gold); }
+  .lw-add-ex {
+    width: 100%; padding: 11px; border-radius: 13px;
+    background: rgba(224,178,72,0.13); border: 1px solid rgba(224,178,72,0.5);
+    color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 0.13em; cursor: pointer;
+  }
+  .lw-rest-dock {
+    position: absolute; left: 10px; right: 10px; bottom: 16px; z-index: 44;
+    background: rgba(20,20,24,0.97); border: 1px solid var(--gold-border);
+    border-radius: 16px; padding: 8px 11px; box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+  }
+  .lw-rest-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .lw-rest-time { font-size: 16px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .lw-rest-btns { display: flex; gap: 4px; }
+  .lw-rest-btns button {
+    background: var(--phone); border: 1px solid var(--hair-strong); color: var(--ink);
+    border-radius: 8px; padding: 4px 7px; font-size: 9.5px; font-weight: 700; cursor: pointer;
+  }
+  .lw-rest-btns button.skip { border-color: var(--gold-border); color: var(--gold); }
+  .lw-rest-bar { height: 3px; background: var(--hair); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .lw-rest-bar div { height: 100%; background: var(--gold); transition: width 0.25s linear; }
+
+  /* FULL-SCREEN FOOD CAMERA VIEWFINDER COVER */
+  .cam-cover {
+    position: absolute; inset: 34px 0 0 0; z-index: 46;
+    background: #070709; display: none; flex-direction: column;
+  }
+  .cam-cover.open { display: flex; }
+  .cam-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; background: rgba(7,7,9,0.88);
+  }
+  .cam-viewfinder {
+    position: relative; flex: 1; margin: 4px 10px 8px; border-radius: 22px; overflow: hidden;
+    background: radial-gradient(circle at 50% 48%, #262119 0%, #13110e 58%, #0a0a0c 100%);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .cam-flash {
+    position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+  .cam-flash.boom { opacity: 0.72; }
+  .cam-reticle {
+    position: absolute; inset: 26px; pointer-events: none;
+  }
+  .cam-reticle span {
+    position: absolute; width: 20px; height: 20px; border-color: var(--gold); border-style: solid; border-width: 0;
+  }
+  .cam-reticle .tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; border-radius: 6px 0 0 0; }
+  .cam-reticle .tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; border-radius: 0 6px 0 0; }
+  .cam-reticle .bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; border-radius: 0 0 0 6px; }
+  .cam-reticle .br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; border-radius: 0 0 6px 0; }
+  .cam-scanline {
+    position: absolute; left: 26px; right: 26px; height: 2px; top: 26px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    box-shadow: 0 0 12px var(--gold); opacity: 0; pointer-events: none;
+  }
+  .cam-scanline.scanning { opacity: 1; animation: camScan 1.1s ease-in-out infinite; }
+  @keyframes camScan { 0% { top: 28px; } 50% { top: calc(100% - 30px); } 100% { top: 28px; } }
+  .cam-plate {
+    width: 196px; height: 196px; border-radius: 50%;
+    background: radial-gradient(circle at 38% 34%, #2e2c29, #1b1a18 68%, #101012 100%);
+    border: 2px solid rgba(243,240,232,0.14);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.75);
+    position: relative; display: grid; place-items: center;
+  }
+  .cam-badge-pill {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(11,11,13,0.88); border: 1px solid var(--gold-border);
+    color: var(--gold); font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em;
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .cam-bottom {
+    padding: 8px 14px 18px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .cam-modes { display: flex; gap: 14px; }
+  .cam-modes button {
+    background: none; border: none; color: var(--dim); font-size: 9.5px; font-weight: 700;
+    letter-spacing: 0.12em; cursor: pointer; padding: 3px 6px;
+  }
+  .cam-modes button.active { color: var(--gold); }
+  .cam-shutter {
+    width: 56px; height: 56px; border-radius: 50%; padding: 4px;
+    border: 3px solid var(--ink); background: transparent; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .cam-shutter span {
+    width: 100%; height: 100%; border-radius: 50%; background: var(--gold);
+    transition: transform 0.12s ease;
+  }
+  .cam-shutter:active span { transform: scale(0.88); }
+
   .phone-sheet {
     position: absolute; inset: 0; z-index: 50;
     background: rgba(0,0,0,0.65); display: none; align-items: flex-end;
@@ -703,7 +898,7 @@
       <a class="hide-sm" href="#privacy">Privacy</a>
       <a class="hide-sm" href="#design">Design</a>
       <a class="hide-sm" href="#contact">TestFlight</a>
-      <button class="nav-cta" id="navTourBtn" onclick="toggleAutoTour()">▶ Guided Tour</button>
+      <button class="nav-cta" id="navTourBtn" onclick="playWorkflow('camera')">▶ Watch Workflows</button>
     </div>
   </div>
 </nav>
@@ -910,11 +1105,85 @@
                 </div>
               </div>
 
+              <!-- FULL-SCREEN FOOD CAMERA COVER -->
+              <div class="cam-cover" id="cameraCover">
+                <div class="cam-top">
+                  <button class="lw-min-btn" aria-label="Close camera" onclick="closeCameraCover()">✕</button>
+                  <span class="caps" id="camHeaderLabel" style="color:var(--ink);letter-spacing:0.16em;">FOOD CAMERA</span>
+                  <span class="caps" style="color:var(--gold);">BYOK</span>
+                </div>
+                <div class="cam-viewfinder" id="camViewfinder">
+                  <div class="cam-reticle"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+                  <div class="cam-scanline" id="camScanline"></div>
+                  <div class="cam-plate" aria-hidden="true">
+                    <svg viewBox="0 0 180 180" width="166" height="166">
+                      <circle cx="90" cy="90" r="80" fill="#1e1d1b" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
+                      <!-- Jasmine rice -->
+                      <ellipse cx="64" cy="70" rx="34" ry="26" fill="#ebe6da" opacity="0.92"/>
+                      <ellipse cx="58" cy="64" rx="22" ry="15" fill="#f7f4ec" opacity="0.7"/>
+                      <!-- Grilled chicken slices -->
+                      <g transform="rotate(-14 114 78)">
+                        <rect x="86" y="48" width="52" height="16" rx="8" fill="#c98b4b"/>
+                        <rect x="88" y="68" width="54" height="16" rx="8" fill="#be7e3e"/>
+                        <rect x="84" y="88" width="50" height="16" rx="8" fill="#c68646"/>
+                        <line x1="96" y1="50" x2="104" y2="62" stroke="#6c3d15" stroke-width="2" opacity="0.65"/>
+                        <line x1="112" y1="50" x2="120" y2="62" stroke="#6c3d15" stroke-width="2" opacity="0.65"/>
+                        <line x1="100" y1="70" x2="108" y2="82" stroke="#6c3d15" stroke-width="2" opacity="0.65"/>
+                        <line x1="118" y1="70" x2="126" y2="82" stroke="#6c3d15" stroke-width="2" opacity="0.65"/>
+                      </g>
+                      <!-- Sliced avocado -->
+                      <path d="M44 108 Q64 96 86 112 Q74 138 48 128 Z" fill="#6f9e48"/>
+                      <path d="M52 111 Q66 103 80 114 Q72 130 55 123 Z" fill="#9bc565"/>
+                      <!-- Steamed greens -->
+                      <circle cx="110" cy="126" r="14" fill="#3a6b35"/>
+                      <circle cx="96" cy="132" r="11" fill="#467c3f"/>
+                      <circle cx="122" cy="119" r="10" fill="#4d8546"/>
+                    </svg>
+                  </div>
+                  <div class="cam-badge-pill" id="camStatusPill">FRAME MEAL · TAP SHUTTER</div>
+                  <div class="cam-flash" id="camFlash"></div>
+                </div>
+                <div class="cam-bottom" id="camBottomControls">
+                  <div class="cam-modes">
+                    <button class="active" id="cmPhoto" onclick="setCamMode('photo')">PHOTO</button>
+                    <button id="cmBarcode" onclick="setCamMode('barcode')">BARCODE</button>
+                    <button id="cmLabel" onclick="setCamMode('label')">LABEL</button>
+                  </div>
+                  <button class="cam-shutter" aria-label="Capture meal photo" onclick="snapCameraPhoto()"><span></span></button>
+                </div>
+              </div>
+
+              <!-- FULL-SCREEN LIVE WORKOUT COVER (REAL LIVEWORKOUTVIEW) -->
+              <div class="lw-cover" id="liveWorkoutCover">
+                <div class="lw-topbar">
+                  <button class="lw-min-btn" title="Minimize workout" aria-label="Minimize workout" onclick="minimizeLiveWorkout()">⌄</button>
+                  <div style="min-width:0;flex:1;">
+                    <div id="lwTitle" style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Lower Hypertrophy</div>
+                    <div id="lwClockLine" style="font-size:10.5px;color:var(--gold);font-variant-numeric:tabular-nums;">00:00 · 0 sets · 0 lb</div>
+                  </div>
+                  <button class="lw-finish-btn" onclick="openFinishWorkoutSheet()">FINISH</button>
+                </div>
+                <div class="lw-scroll" id="lwBody"></div>
+                <div class="lw-rest-dock" id="lwRestDock"></div>
+              </div>
+
               <!-- IN-PHONE MODAL SHEET -->
               <div class="phone-sheet" id="phoneSheet" onclick="closePhoneSheet()">
                 <div class="sheet-card" id="sheetCard" onclick="event.stopPropagation()"></div>
               </div>
             </div>
+
+            <!-- MINIMIZED FLOATING WORKOUT BAR (WHEN WORKOUT IS RUNNING) -->
+            <button class="min-wk-bar" id="minWkBar" onclick="resumeLiveWorkout()">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <span class="min-wk-dot"></span>
+                <div style="text-align:left;min-width:0;">
+                  <div id="minWkName" style="font-size:9.5px;font-weight:700;letter-spacing:0.1em;color:var(--ink);">LOWER HYPERTROPHY</div>
+                  <div id="minWkMeta" style="font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums;">00:00 · 0/12</div>
+                </div>
+              </div>
+              <span style="font-size:9.5px;font-weight:700;letter-spacing:0.1em;color:var(--gold);flex-shrink:0;">RESUME ›</span>
+            </button>
 
             <!-- REAL 5-SLOT FLOATING PLATES DOCK + HOME INDICATOR -->
             <div class="ios-tabbar">
@@ -954,22 +1223,48 @@
         <li><strong>Strictly private:</strong> no ads, no accounts, zero tracking.</li>
       </ul>
 
-      <div class="cta-row">
-        <button class="btn-primary" id="heroTourBtn" onclick="toggleAutoTour()">
-          <span id="heroTourIcon">▶</span>
-          <span id="heroTourLabel">Watch 24s Guided Tour</span>
+      <div class="try-label">Watch a real workflow (or tap the phone directly) →</div>
+      <div class="workflow-list" id="workflowList">
+        <button class="wf-btn" id="wf-camera" onclick="playWorkflow('camera')">
+          <span class="wf-left">
+            <span class="wf-num" id="wfn-camera">▶</span>
+            <span class="wf-title">Log a meal with Camera</span>
+          </span>
+          <span class="wf-meta" id="wfm-camera">9s · Photo → Macros</span>
         </button>
-        <a class="btn-ghost" href="#contact">Try on iPhone (TestFlight)</a>
+        <button class="wf-btn" id="wf-workout" onclick="playWorkflow('workout')">
+          <span class="wf-left">
+            <span class="wf-num" id="wfn-workout">▶</span>
+            <span class="wf-title">Run a live workout &amp; rest timer</span>
+          </span>
+          <span class="wf-meta" id="wfm-workout">12s · Sets, PR &amp; Timer</span>
+        </button>
+        <button class="wf-btn" id="wf-schedule" onclick="playWorkflow('schedule')">
+          <span class="wf-left">
+            <span class="wf-num" id="wfn-schedule">▶</span>
+            <span class="wf-title">Edit your weekly workout schedule</span>
+          </span>
+          <span class="wf-meta" id="wfm-schedule">8s · Split Builder</span>
+        </button>
+        <button class="wf-btn" id="wf-atlas" onclick="playWorkflow('atlas')">
+          <span class="wf-left">
+            <span class="wf-num" id="wfn-atlas">▶</span>
+            <span class="wf-title">Spin 3D muscle atlas &amp; open PR</span>
+          </span>
+          <span class="wf-meta" id="wfm-atlas">9s · 26 Muscles</span>
+        </button>
+        <button class="wf-btn" id="wf-library" onclick="playWorkflow('library')">
+          <span class="wf-left">
+            <span class="wf-num" id="wfn-library">▶</span>
+            <span class="wf-title">Search 302 exercises &amp; form cues</span>
+          </span>
+          <span class="wf-meta" id="wfm-library">8s · Offline Library</span>
+        </button>
       </div>
 
-      <div class="try-label">Try the live app on the left →</div>
-      <div class="quick-actions">
-        <button class="q-chip" onclick="jumpDemo('spin')">↻ Full 360° Spin</button>
-        <button class="q-chip" onclick="jumpDemo('frontDelts')">Tap Front Delts PR</button>
-        <button class="q-chip" onclick="jumpDemo('exercises')">Browse 302 Exercises</button>
-        <button class="q-chip" onclick="jumpDemo('search')">+ Search 420 Foods</button>
-        <button class="q-chip" onclick="jumpDemo('workout')">Start Live Workout</button>
-        <button class="q-chip" onclick="jumpDemo('trends')">Scrub Weight Trend</button>
+      <div class="cta-row">
+        <a class="btn-primary" href="#contact">Try on iPhone (TestFlight)</a>
+        <a class="btn-ghost" href="#privacy">How Privacy Works ↓</a>
       </div>
 
       <div class="trust-strip">
@@ -1216,6 +1511,17 @@ const state = {
   trainWeekOffset: 0,
   trainDayIdx: 5,
   trendTab: "weight",
+  schedule: [
+    { day: "MON", wk: "upper_push" },
+    { day: "TUE", wk: "lower_strength" },
+    { day: "WED", wk: null },
+    { day: "THU", wk: "pull_hypertrophy" },
+    { day: "FRI", wk: null },
+    { day: "SAT", wk: "lower_hypertrophy" },
+    { day: "SUN", wk: null }
+  ],
+  activeWorkflow: null,
+  camMode: "photo",
   tourRunning: false,
   tourTimers: []
 };
@@ -1611,13 +1917,11 @@ function setTrainSub(sub) {
 function renderTrain() {
   const body = document.getElementById("trainBody");
   if (state.trainSub === "schedule") {
-    const sched = [
-      ["MON", "Upper Push", "6 exercises"], ["TUE", "Lower Strength", "5 exercises"],
-      ["WED", "Rest", "Recovery"], ["THU", "Pull Hypertrophy", "6 exercises"],
-      ["FRI", "Rest", "Recovery"], ["SAT", "Lower Hypertrophy", "5 exercises"], ["SUN", "Rest", "Recovery"]
-    ];
-    body.innerHTML = `<div class="app-card"><div class="caps" style="margin-bottom:6px;">WEEKLY RECURRING SPLIT</div>${
-      sched.map(([d, n, s]) => `<div class="meal-item"><div><div class="meal-name"><span style="color:var(--gold);font-size:10px;margin-right:8px;">${d}</span>${n}</div><div class="meal-mac">${s}</div></div></div>`).join("")
+    body.innerHTML = `<div class="app-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span class="caps">WEEKLY RECURRING SPLIT</span><span class="caps" style="color:var(--gold);">TAP DAY TO EDIT</span></div>${
+      state.schedule.map((slot, idx) => {
+        const w = slot.wk ? WORKOUTS[slot.wk] : null;
+        return `<button class="ex-lib-row" onclick="openScheduleAssignSheet(${idx})"><div><div class="meal-name"><span style="color:var(--gold);font-size:10px;margin-right:8px;">${slot.day}</span>${w ? w.title : "Rest"}</div><div class="meal-mac">${w ? w.plannedMeta : "Recovery day"}</div></div><span style="color:var(--gold);font-size:12px;">›</span></button>`;
+      }).join("")
     }</div>`;
     return;
   }
@@ -1913,7 +2217,7 @@ function openQuickAddSheet(step = "main") {
       <button class="sheet-done" onclick="closePhoneSheet()">✕</button>
     </div>
     <div class="qa-hero-grid">
-      <button class="qa-hero-btn gold" onclick="openDescribeSheet()">
+      <button class="qa-hero-btn gold" onclick="openCameraCover('photo')">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         CAMERA
       </button>
@@ -2155,75 +2459,389 @@ function openMonthCalendarSheet() {
   document.getElementById("phoneSheet").classList.add("open");
 }
 
+function fmtClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function fmtRestShort(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+function liveWorkoutStats(lw) {
+  let done = 0, total = 0, vol = 0;
+  lw.exercises.forEach(ex => ex.sets.forEach(s => {
+    total++;
+    if (s.done) {
+      done++;
+      vol += (Number(s.wt) || 0) * (Number(s.reps) || 0);
+    }
+  }));
+  return { done, total, vol };
+}
+
+function ensureLiveTick() {
+  if (state.liveWorkoutTimer) clearInterval(state.liveWorkoutTimer);
+  state.liveWorkoutTimer = setInterval(() => {
+    if (!state.liveWorkout) {
+      clearInterval(state.liveWorkoutTimer);
+      state.liveWorkoutTimer = null;
+      return;
+    }
+    state.liveWorkout.secs++;
+    if (state.liveWorkout.restRemaining > 0) {
+      state.liveWorkout.restRemaining--;
+      if (state.liveWorkout.restRemaining === 0) state.liveWorkout.restTotal = 0;
+    }
+    updateLiveClocksOnly();
+  }, 1000);
+}
+
+function updateLiveClocksOnly() {
+  const lw = state.liveWorkout;
+  if (!lw) return;
+  const st = liveWorkoutStats(lw);
+  const clockEl = document.getElementById("lwClockLine");
+  if (clockEl) clockEl.textContent = `${fmtClock(lw.secs)} · ${st.done}/${st.total} sets · ${st.vol.toLocaleString()} lb`;
+
+  const minBar = document.getElementById("minWkBar");
+  if (minBar) {
+    minBar.classList.toggle("show", !lw.presented);
+    const mn = document.getElementById("minWkName");
+    const mm = document.getElementById("minWkMeta");
+    if (mn) mn.textContent = lw.title.toUpperCase();
+    const restBit = lw.restRemaining > 0 ? ` · REST ${fmtRestShort(lw.restRemaining)}` : "";
+    if (mm) mm.textContent = `${fmtClock(lw.secs)} · ${st.done}/${st.total}${restBit}`;
+  }
+
+  renderLiveRestDock();
+}
+
 function startLiveWorkout(wkId) {
+  closePhoneSheet();
   const w = WORKOUTS[wkId] || WORKOUTS.lower_hypertrophy;
+  const defaultRests = [120, 90, 90, 60, 60];
   state.liveWorkout = {
     id: wkId,
     title: w.title,
+    note: "",
     secs: 0,
-    exercises: w.exercises.slice(0, 4).map(([name, setsStr]) => {
+    presented: true,
+    restRemaining: 0,
+    restTotal: 0,
+    restHint: "",
+    exercises: w.exercises.slice(0, 4).map(([name, setsStr], idx) => {
       const m = setsStr.match(/(\d+)[×x](\d+)/);
       const wt = m ? parseInt(m[1], 10) : 135;
       const reps = m ? parseInt(m[2], 10) : 10;
+      const prevTxt = `${wt}×${reps}`;
       return {
         name,
+        restSec: defaultRests[idx] || 90,
+        superset: (idx === 2 || idx === 3) ? "A" : null,
         sets: [
-          { wt, reps, done: false },
-          { wt, reps, done: false },
-          { wt, reps, done: false }
+          { tag: "1", prev: prevTxt, prevWt: wt, wt, reps, done: false },
+          { tag: "2", prev: prevTxt, prevWt: wt, wt, reps, done: false },
+          { tag: "3", prev: prevTxt, prevWt: wt, wt, reps, done: false }
         ]
       };
     })
   };
-  renderLiveWorkoutSheet();
+  ensureLiveTick();
+  renderLiveWorkoutCover();
+}
+
+function minimizeLiveWorkout() {
+  if (!state.liveWorkout) return;
+  state.liveWorkout.presented = false;
+  document.getElementById("liveWorkoutCover").classList.remove("open");
+  updateLiveClocksOnly();
+}
+
+function resumeLiveWorkout() {
+  if (!state.liveWorkout) return;
+  state.liveWorkout.presented = true;
+  renderLiveWorkoutCover();
 }
 
 function toggleLiveSet(exIdx, setIdx) {
-  if (!state.liveWorkout) return;
-  const s = state.liveWorkout.exercises[exIdx].sets[setIdx];
+  const lw = state.liveWorkout;
+  if (!lw) return;
+  const ex = lw.exercises[exIdx];
+  const s = ex.sets[setIdx];
   s.done = !s.done;
-  renderLiveWorkoutSheet();
+  if (s.done) {
+    lw.restRemaining = ex.restSec;
+    lw.restTotal = ex.restSec;
+    lw.restHint = `${ex.name} · Set ${setIdx + 1}`;
+  }
+  renderLiveWorkoutCover();
 }
 
-function finishLiveWorkout() {
+function cycleSetTag(exIdx, setIdx) {
+  const s = state.liveWorkout?.exercises[exIdx]?.sets[setIdx];
+  if (!s) return;
+  const order = [String(setIdx + 1), "W", "D", "F"];
+  const cur = order.indexOf(s.tag);
+  s.tag = order[(cur + 1) % order.length];
+  renderLiveWorkoutCover();
+}
+
+function copyPrevToSet(exIdx, setIdx) {
+  const s = state.liveWorkout?.exercises[exIdx]?.sets[setIdx];
+  if (!s) return;
+  const m = s.prev.match(/(\d+)[×x](\d+)/);
+  if (m) { s.wt = parseInt(m[1], 10); s.reps = parseInt(m[2], 10); }
+  renderLiveWorkoutCover();
+}
+
+function cycleExerciseRest(exIdx) {
+  const ex = state.liveWorkout?.exercises[exIdx];
+  if (!ex) return;
+  const opts = [60, 90, 120, 180];
+  ex.restSec = opts[(opts.indexOf(ex.restSec) + 1) % opts.length];
+  renderLiveWorkoutCover();
+}
+
+function addSetToLiveEx(exIdx) {
+  const ex = state.liveWorkout?.exercises[exIdx];
+  if (!ex) return;
+  const last = ex.sets[ex.sets.length - 1] || { prev: "-", prevWt: 0, wt: 135, reps: 10 };
+  ex.sets.push({
+    tag: String(ex.sets.length + 1),
+    prev: last.prev,
+    prevWt: last.prevWt,
+    wt: last.wt,
+    reps: last.reps,
+    done: false
+  });
+  renderLiveWorkoutCover();
+}
+
+function unlinkLiveSuperset() {
   if (!state.liveWorkout) return;
-  const doneSets = state.liveWorkout.exercises.reduce((a, ex) => a + ex.sets.filter(s => s.done).length, 0);
+  state.liveWorkout.exercises.forEach(ex => { ex.superset = null; });
+  renderLiveWorkoutCover();
+}
+
+function startManualRest(sec) {
+  if (!state.liveWorkout) return;
+  state.liveWorkout.restRemaining = sec;
+  state.liveWorkout.restTotal = sec;
+  state.liveWorkout.restHint = "Manual rest";
+  renderLiveRestDock();
+}
+
+function adjustLiveRest(delta) {
+  const lw = state.liveWorkout;
+  if (!lw) return;
+  lw.restRemaining = Math.max(0, lw.restRemaining + delta);
+  if (lw.restRemaining > lw.restTotal) lw.restTotal = lw.restRemaining;
+  if (lw.restRemaining === 0) lw.restTotal = 0;
+  updateLiveClocksOnly();
+}
+
+function openLiveExerciseCues(exName) {
+  const idx = state.exercises.findIndex(e => e.n.toLowerCase() === exName.toLowerCase() || exName.toLowerCase().includes(e.n.toLowerCase()));
+  if (idx >= 0) { openExerciseDetailSheet(idx); return; }
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">EXERCISE INFO</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div style="font-size:16px;font-weight:700;margin-bottom:6px;">${exName}</div>
+    <div style="font-size:11.5px;color:#b7b1a6;line-height:1.45;">Control the eccentric, pause cleanly at peak tension, and beat previous reps or weight when form stays crisp.</div>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function openLiveAddExercisePicker(query = "") {
+  state.livePickQuery = query;
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">ADD FROM 302 EXERCISES</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <input class="sim-search" id="livePickInp" type="search" placeholder="Search 302 exercises..." value="${query.replace(/"/g, "&quot;")}" oninput="state.livePickQuery=this.value; renderLiveAddExerciseList()" />
+    <div class="ex-lib-list" id="livePickList" style="margin-top:8px;"></div>`;
+  document.getElementById("phoneSheet").classList.add("open");
+  renderLiveAddExerciseList();
+  setTimeout(() => document.getElementById("livePickInp")?.focus(), 100);
+}
+
+function renderLiveAddExerciseList() {
+  const el = document.getElementById("livePickList");
+  if (!el) return;
+  const q = (state.livePickQuery || "").trim().toLowerCase();
+  const hits = (q ? state.exercises.filter(e => e.n.toLowerCase().includes(q) || e.p.toLowerCase().includes(q)) : state.exercises).slice(0, 25);
+  el.innerHTML = hits.map(e => {
+    const idx = state.exercises.indexOf(e);
+    return `
+      <button class="ex-lib-row" onclick="appendExerciseToLive(${idx})">
+        <div style="min-width:0;"><div class="meal-name">${e.n}</div><div class="meal-mac">${e.p} · ${e.eq}</div></div>
+        <span class="dock-wk">+ ADD</span>
+      </button>`;
+  }).join("");
+}
+
+function appendExerciseToLive(idx) {
+  const e = state.exercises[idx];
+  if (!e || !state.liveWorkout) return;
+  state.liveWorkout.exercises.push({
+    name: e.n,
+    restSec: 90,
+    superset: null,
+    sets: [
+      { tag: "1", prev: "135×10", prevWt: 135, wt: 135, reps: 10, done: false },
+      { tag: "2", prev: "135×10", prevWt: 135, wt: 135, reps: 10, done: false },
+      { tag: "3", prev: "135×10", prevWt: 135, wt: 135, reps: 10, done: false }
+    ]
+  });
+  closePhoneSheet();
+  renderLiveWorkoutCover();
+}
+
+function openFinishWorkoutSheet() {
+  const lw = state.liveWorkout;
+  if (!lw) return;
+  const st = liveWorkoutStats(lw);
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">FINISH WORKOUT</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">BACK</button>
+    </div>
+    <div style="font-size:18px;font-weight:700;margin-bottom:8px;">${lw.title}</div>
+    <div class="ex-row"><span class="ex-name">Elapsed Time</span><span class="ex-sets">${fmtClock(lw.secs)}</span></div>
+    <div class="ex-row"><span class="ex-name">Sets Completed</span><span class="ex-sets">${st.done} / ${st.total}</span></div>
+    <div class="ex-row"><span class="ex-name">Volume Moved</span><span class="ex-sets">${st.vol.toLocaleString()} lb</span></div>
+    <button class="voice-btn" style="margin-top:12px;" onclick="confirmFinishLiveWorkout()">Save Workout to History</button>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function confirmFinishLiveWorkout() {
+  const lw = state.liveWorkout;
+  if (!lw) return;
+  const st = liveWorkoutStats(lw);
   const wk = TRAIN_WEEKS["0"];
   wk.days[5].done = true;
   wk.sessions = 4;
   wk.planned = "4 OF 4 COMPLETED";
   wk.pct = 100;
-  wk.sets += Math.max(doneSets, 3);
-  state.liveWorkout = null;
+  wk.sets += Math.max(st.done, 3);
+  discardLiveWorkout();
   closePhoneSheet();
   switchTab("train");
   setTrainSub("today");
 }
 
-function renderLiveWorkoutSheet() {
+function discardLiveWorkout() {
+  state.liveWorkout = null;
+  if (state.liveWorkoutTimer) { clearInterval(state.liveWorkoutTimer); state.liveWorkoutTimer = null; }
+  document.getElementById("liveWorkoutCover").classList.remove("open");
+  document.getElementById("minWkBar").classList.remove("show");
+}
+
+function renderLiveRestDock() {
+  const dock = document.getElementById("lwRestDock");
+  const lw = state.liveWorkout;
+  if (!dock || !lw) return;
+  if (lw.restRemaining > 0) {
+    const pct = lw.restTotal > 0 ? Math.max(2, (lw.restRemaining / lw.restTotal) * 100) : 0;
+    dock.innerHTML = `
+      <div class="lw-rest-top">
+        <div>
+          <div class="caps" style="color:var(--dim);font-size:8px;">REST TIMER · ${lw.restHint.slice(0, 22).toUpperCase()}</div>
+          <div class="lw-rest-time">${fmtRestShort(lw.restRemaining)}</div>
+        </div>
+        <div class="lw-rest-btns">
+          <button onclick="adjustLiveRest(-15)">-15s</button>
+          <button onclick="adjustLiveRest(15)">+15s</button>
+          <button class="skip" onclick="adjustLiveRest(-9999)">SKIP</button>
+        </div>
+      </div>
+      <div class="lw-rest-bar"><div style="width:${pct}%"></div></div>`;
+  } else {
+    dock.innerHTML = `
+      <div class="lw-rest-top">
+        <span class="caps" style="color:var(--dim);">⏱ REST TIMER · AUTO ON SET ✓</span>
+        <div class="lw-rest-btns">
+          <button onclick="startManualRest(60)">1:00</button>
+          <button onclick="startManualRest(90)">1:30</button>
+          <button onclick="startManualRest(120)">2:00</button>
+        </div>
+      </div>`;
+  }
+}
+
+function renderExerciseCardHtml(ex, ei, ssBadge) {
+  return `
+    <div class="app-card">
+      <div class="lw-ex-head">
+        <button class="lw-ex-title" onclick="openLiveExerciseCues('${ex.name.replace(/'/g, "\\'")}')">
+          ${ssBadge ? `<span style="color:var(--gold);font-size:10px;">${ssBadge}</span>` : ""}
+          <span>${ex.name}</span>
+          <span style="color:var(--dim);font-size:10px;">ⓘ</span>
+        </button>
+        <button class="lw-rest-chip" title="Tap to change rest timer" onclick="cycleExerciseRest(${ei})">⏱ ${fmtRestShort(ex.restSec)}</button>
+      </div>
+      <div class="lw-grid-hdr"><span>SET</span><span>PREV</span><span>LB</span><span>REPS</span><span>✓</span></div>
+      ${ex.sets.map((s, si) => {
+        const isPR = s.done && s.wt > s.prevWt;
+        return `
+          <div class="lw-set-row ${s.done ? "done" : ""}">
+            <button class="lw-tag ${s.tag}" title="Tap to cycle Normal/Warmup/Drop/Failure" onclick="cycleSetTag(${ei},${si})">${s.tag}</button>
+            <button class="lw-prev" title="Tap to copy previous" onclick="copyPrevToSet(${ei},${si})">${s.prev}${isPR ? `<span class="lw-pr-tag">PR</span>` : ""}</button>
+            <input class="set-inp" type="number" value="${s.wt}" onchange="state.liveWorkout.exercises[${ei}].sets[${si}].wt=Number(this.value); updateLiveClocksOnly()" />
+            <input class="set-inp" type="number" value="${s.reps}" onchange="state.liveWorkout.exercises[${ei}].sets[${si}].reps=Number(this.value); updateLiveClocksOnly()" />
+            <button class="set-chk ${s.done ? "done" : ""}" onclick="toggleLiveSet(${ei},${si})">✓</button>
+          </div>`;
+      }).join("")}
+      <button class="lw-add-set" onclick="addSetToLiveEx(${ei})">+ ADD SET</button>
+    </div>`;
+}
+
+function renderLiveWorkoutCover() {
   const lw = state.liveWorkout;
   if (!lw) return;
-  const done = lw.exercises.reduce((a, ex) => a + ex.sets.filter(s => s.done).length, 0);
-  const total = lw.exercises.reduce((a, ex) => a + ex.sets.length, 0);
-  document.getElementById("sheetCard").innerHTML = `
-    <div class="sheet-head">
-      <span class="caps" style="color:var(--gold);">LIVE WORKOUT · ${done}/${total} SETS</span>
-      <button class="sheet-done" onclick="closePhoneSheet()">HIDE</button>
-    </div>
-    <div style="font-size:17px;font-weight:700;margin-bottom:8px;">${lw.title}</div>
-    ${lw.exercises.map((ex, ei) => `
-      <div style="margin-bottom:10px;padding-top:8px;border-top:1px solid var(--hair);">
-        <div class="ex-name" style="margin-bottom:5px;">${ex.name}</div>
-        ${ex.sets.map((s, si) => `
-          <div class="set-row">
-            <span class="caps">${si + 1}</span>
-            <input class="set-inp" type="number" value="${s.wt}" onchange="state.liveWorkout.exercises[${ei}].sets[${si}].wt=Number(this.value)" />
-            <input class="set-inp" type="number" value="${s.reps}" onchange="state.liveWorkout.exercises[${ei}].sets[${si}].reps=Number(this.value)" />
-            <button class="set-chk ${s.done ? "done" : ""}" onclick="toggleLiveSet(${ei},${si})">✓</button>
-          </div>`).join("")}
-      </div>`).join("")}
-    <button class="voice-btn" onclick="finishLiveWorkout()">Finish Workout (${done}/${total} sets)</button>`;
-  document.getElementById("phoneSheet").classList.add("open");
+  document.getElementById("lwTitle").textContent = lw.title;
+  document.getElementById("liveWorkoutCover").classList.add("open");
+  document.getElementById("minWkBar").classList.remove("show");
+
+  const blocks = [];
+  let i = 0;
+  while (i < lw.exercises.length) {
+    const ex = lw.exercises[i];
+    if (ex.superset) {
+      const members = [];
+      let j = i;
+      while (j < lw.exercises.length && lw.exercises[j].superset === ex.superset) {
+        members.push({ ex: lw.exercises[j], idx: j });
+        j++;
+      }
+      blocks.push(`
+        <div class="lw-ss-wrap">
+          <div class="lw-ss-head">
+            <span class="caps" style="color:var(--gold);font-size:8.5px;">SUPERSET ${ex.superset} · ALTERNATE</span>
+            <button style="background:none;border:none;color:var(--dim);font-size:8.5px;font-weight:700;letter-spacing:0.1em;cursor:pointer;" onclick="unlinkLiveSuperset()">UNLINK</button>
+          </div>
+          ${members.map((m, mi) => renderExerciseCardHtml(m.ex, m.idx, `${ex.superset}${mi + 1}`)).join("")}
+        </div>`);
+      i = j;
+    } else {
+      blocks.push(renderExerciseCardHtml(ex, i, null));
+      i++;
+    }
+  }
+
+  document.getElementById("lwBody").innerHTML = `
+    <input class="sim-search" placeholder="+ Add workout note..." value="${lw.note.replace(/"/g, "&quot;")}" oninput="state.liveWorkout.note=this.value" />
+    ${blocks.join("")}
+    <button class="lw-add-ex" onclick="openLiveAddExercisePicker()">+ ADD EXERCISE (302 LIFTS)</button>
+    <button style="background:none;border:none;color:var(--dim);font-size:10px;font-weight:700;letter-spacing:0.13em;padding:8px;cursor:pointer;" onclick="discardLiveWorkout()">CANCEL WORKOUT</button>`;
+
+  updateLiveClocksOnly();
 }
 
 function openWorkoutSheet(id) {
@@ -2270,36 +2888,117 @@ function openProfileSheet() {
 
 function closePhoneSheet() { document.getElementById("phoneSheet").classList.remove("open"); }
 
+/* =========================================================
+   REAL FOOD CAMERA VIEWFINDER + SCHEDULE DAY EDITOR
+   ========================================================= */
+function openCameraCover(mode = "photo") {
+  closePhoneSheet();
+  setCamMode(mode);
+  document.getElementById("camScanline").classList.remove("scanning");
+  document.getElementById("camStatusPill").textContent = mode === "barcode" ? "ALIGN BARCODE · TAP SHUTTER" : (mode === "label" ? "FRAME NUTRITION LABEL" : "FRAME MEAL · TAP SHUTTER");
+  document.getElementById("cameraCover").classList.add("open");
+}
+
+function closeCameraCover() {
+  document.getElementById("camScanline").classList.remove("scanning");
+  document.getElementById("cameraCover").classList.remove("open");
+}
+
+function setCamMode(mode) {
+  state.camMode = mode;
+  ["photo","barcode","label"].forEach(m => {
+    const el = document.getElementById("cm" + m[0].toUpperCase() + m.slice(1));
+    if (el) el.classList.toggle("active", m === mode);
+  });
+  const pill = document.getElementById("camStatusPill");
+  if (pill) pill.textContent = mode === "barcode" ? "ALIGN BARCODE · TAP SHUTTER" : (mode === "label" ? "FRAME NUTRITION LABEL" : "FRAME MEAL · TAP SHUTTER");
+}
+
+function snapCameraPhoto() {
+  const fl = document.getElementById("camFlash");
+  const sc = document.getElementById("camScanline");
+  const pill = document.getElementById("camStatusPill");
+  fl.classList.add("boom");
+  setTimeout(() => fl.classList.remove("boom"), 160);
+  sc.classList.add("scanning");
+  pill.textContent = "ANALYZING VIA YOUR KEY...";
+  setTimeout(() => {
+    sc.classList.remove("scanning");
+    openCameraBreakdownSheet();
+  }, 1100);
+}
+
+function openCameraBreakdownSheet() {
+  closeCameraCover();
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">PHOTO BREAKDOWN · USDA</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">CANCEL</button>
+    </div>
+    <div style="font-size:17px;font-weight:700;margin-bottom:2px;">Grilled Chicken, Rice &amp; Avocado Bowl</div>
+    <div style="font-size:11px;color:var(--gold);margin-bottom:10px;font-variant-numeric:tabular-nums;">680 kcal · P 58g · C 56g · F 22g · Fiber 8g</div>
+    <div class="ex-row"><span class="ex-name">Grilled chicken breast · 180g</span><span class="ex-sets">297 kcal · 56g P</span></div>
+    <div class="ex-row"><span class="ex-name">Jasmine rice, cooked · 1 cup</span><span class="ex-sets">205 kcal · 45g C</span></div>
+    <div class="ex-row"><span class="ex-name">Avocado, sliced · 1/2 fruit</span><span class="ex-sets">120 kcal · 11g F</span></div>
+    <div class="ex-row"><span class="ex-name">Steamed greens &amp; olive oil</span><span class="ex-sets">58 kcal · 6g F</span></div>
+    <button class="voice-btn" style="margin-top:12px;" onclick="commitCameraMeal()">Log Meal to Today (680 kcal)</button>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function commitCameraMeal() {
+  addMealToToday({
+    name: "Grilled chicken, rice & avocado bowl",
+    time: "Just now",
+    kcal: 680, p: 58, c: 56, f: 22, fib: 8
+  });
+  closePhoneSheet();
+  switchTab("meals");
+}
+
+function openScheduleAssignSheet(dayIdx) {
+  const slot = state.schedule[dayIdx];
+  if (!slot) return;
+  const opts = [
+    ["upper_push", "Upper Push", "6 exercises · Push"],
+    ["lower_strength", "Lower Strength", "5 exercises · Legs"],
+    ["pull_hypertrophy", "Pull Hypertrophy", "6 exercises · Pull"],
+    ["lower_hypertrophy", "Lower Hypertrophy", "5 exercises · Legs"],
+    [null, "Rest Day", "Recovery"]
+  ];
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">ASSIGN ${slot.day}</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    ${opts.map(([key, title, sub]) => {
+      const active = slot.wk === key;
+      const arg = key ? `'${key}'` : "null";
+      return `<button class="ex-lib-row" onclick="assignScheduleDay(${dayIdx}, ${arg})">
+        <div><div class="meal-name" style="${active ? "color:var(--gold);" : ""}">${title}</div><div class="meal-mac">${sub}</div></div>
+        <span style="color:${active ? "var(--gold)" : "var(--dim)"};font-weight:700;">${active ? "✓" : "SET"}</span>
+      </button>`;
+    }).join("")}`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function assignScheduleDay(dayIdx, wkKey) {
+  if (!state.schedule[dayIdx]) return;
+  state.schedule[dayIdx].wk = wkKey;
+  const shortMap = { upper_push: "PUSH", lower_strength: "LOWR", pull_hypertrophy: "PULL", lower_hypertrophy: "LOWR" };
+  if (TRAIN_WEEKS["1"] && TRAIN_WEEKS["1"].days[dayIdx]) {
+    TRAIN_WEEKS["1"].days[dayIdx].wk = wkKey || undefined;
+    TRAIN_WEEKS["1"].days[dayIdx].b = wkKey ? shortMap[wkKey] : "REST";
+    TRAIN_WEEKS["1"].days[dayIdx].planned = Boolean(wkKey);
+  }
+  closePhoneSheet();
+  renderTrain();
+}
+
 function copyEmail() {
   const btn = document.getElementById("copyEmailBtn");
   navigator.clipboard?.writeText("rohilvg@gmail.com").catch(() => {});
   btn.textContent = "Copied rohilvg@gmail.com ✓";
   setTimeout(() => { btn.textContent = "Copy rohilvg@gmail.com"; }, 2200);
-}
-
-function jumpDemo(kind) {
-  stopAutoTour();
-  if (kind === "spin") {
-    switchTab("today");
-    document.getElementById("todayScroll").scrollTop = 0;
-    animateFull360();
-  } else if (kind === "frontDelts") {
-    switchTab("today"); setLens("pr");
-    document.getElementById("todayScroll").scrollTop = 0;
-    selectMuscle("front_delts");
-  } else if (kind === "exercises") {
-    switchTab("train");
-    state.exQuery = ""; state.exGroup = "All";
-    setTrainSub("exercises");
-  } else if (kind === "search") {
-    switchTab("meals");
-    openFoodSearchSheet();
-  } else if (kind === "workout") {
-    switchTab("train");
-    startLiveWorkout("lower_hypertrophy");
-  } else if (kind === "trends") {
-    switchTab("trends"); setTrendTab("weight");
-  }
 }
 
 function moveCursor(xPct, yPct, tap = false) {
@@ -2308,8 +3007,8 @@ function moveCursor(xPct, yPct, tap = false) {
   c.style.left = xPct + "%";
   c.style.top = yPct + "%";
   if (tap) {
-    setTimeout(() => c.classList.add("tap"), 340);
-    setTimeout(() => c.classList.remove("tap"), 500);
+    setTimeout(() => c.classList.add("tap"), 300);
+    setTimeout(() => c.classList.remove("tap"), 460);
   }
 }
 
@@ -2318,55 +3017,147 @@ function setBanner(msg, touring) {
   document.getElementById("tourDot").classList.toggle("touring", touring);
 }
 
-function syncTourButtons(running) {
-  const hb = document.getElementById("heroTourBtn");
+const WF_META = {
+  camera:   "9s · Photo → Macros",
+  workout:  "12s · Sets, PR & Timer",
+  schedule: "8s · Split Builder",
+  atlas:    "9s · 26 Muscles",
+  library:  "8s · Offline Library"
+};
+
+function syncWorkflowButtons(activeId) {
+  Object.keys(WF_META).forEach(id => {
+    const btn = document.getElementById("wf-" + id);
+    const num = document.getElementById("wfn-" + id);
+    const meta = document.getElementById("wfm-" + id);
+    const playing = id === activeId;
+    if (btn) btn.classList.toggle("playing", playing);
+    if (num) num.textContent = playing ? "■" : "▶";
+    if (meta) meta.textContent = playing ? "PLAYING · CLICK TO STOP" : WF_META[id];
+  });
   const nb = document.getElementById("navTourBtn");
-  hb.classList.toggle("running", running);
-  nb.classList.toggle("running", running);
-  document.getElementById("heroTourIcon").textContent = running ? "■" : "▶";
-  document.getElementById("heroTourLabel").textContent = running ? "Stop Guided Tour" : "Watch 24s Guided Tour";
-  nb.textContent = running ? "■ Stop Tour" : "▶ Guided Tour";
+  if (nb) {
+    nb.classList.toggle("running", Boolean(activeId));
+    nb.textContent = activeId ? "■ Stop Workflow" : "▶ Watch Workflows";
+  }
 }
 
 function stopAutoTour() {
   state.tourTimers.forEach(t => clearTimeout(t));
   state.tourTimers = [];
   state.tourRunning = false;
+  state.activeWorkflow = null;
   document.getElementById("simCursor").classList.remove("visible");
-  syncTourButtons(false);
-  setBanner("<strong>Live demo</strong> · Drag the 3D body or tap any tab", false);
+  syncWorkflowButtons(null);
+  setBanner("<strong>Live demo</strong> · Pick a workflow or tap the phone directly", false);
 }
 
-function toggleAutoTour() {
-  if (state.tourRunning) { stopAutoTour(); return; }
+function playWorkflow(id) {
+  if (state.activeWorkflow === id) { stopAutoTour(); return; }
+  stopAutoTour();
   state.tourRunning = true;
-  syncTourButtons(true);
+  state.activeWorkflow = id;
+  syncWorkflowButtons(id);
   const at = (ms, fn) => state.tourTimers.push(setTimeout(fn, ms));
 
-  switchTab("today"); setLens("pr"); state.frame = 0; state.selectedMuscle = null;
-  document.getElementById("todayScroll").scrollTop = 0; renderAtlas();
+  closePhoneSheet();
+  closeCameraCover();
+  if (state.liveWorkout && id !== "workout") discardLiveWorkout();
 
-  at(100,   () => { setBanner("<strong>Tour 1/6</strong> · Drag to spin the 3D muscle atlas", true); moveCursor(64, 34); animateSpinTo(18, 15); });
-  at(1800,  () => { setBanner("<strong>Tour 2/6</strong> · Tap Lats to inspect PRs cleanly", true); moveCursor(50, 32, true); });
-  at(2300,  () => selectMuscle("lats"));
-  at(3900,  () => { setBanner("<strong>Tour 2/6</strong> · Flip to Front &amp; tap Front Delts", true); moveCursor(88, 9, true); animateSpinTo(0, 9); });
-  at(4750,  () => moveCursor(35, 25, true));
-  at(5250,  () => selectMuscle("front_delts"));
-  at(6800,  () => { setBanner("<strong>Tour 3/6</strong> · Jump straight from a muscle to its workout", true); moveCursor(71, 61, true); });
-  at(7300,  () => openWorkoutSheet("upper_push"));
-  at(9600,  () => { closePhoneSheet(); selectMuscle(null); setBanner("<strong>Tour 4/6</strong> · Tap + Quick Add &amp; search 420 foods", true); moveCursor(50, 93, true); });
-  at(10100, () => openQuickAddSheet("main"));
-  at(11600, () => { moveCursor(40, 76, true); });
-  at(12100, () => openFoodSearchSheet("chicken"));
-  at(14400, () => { closePhoneSheet(); setBanner("<strong>Tour 5/6</strong> · Browse all 302 offline exercises &amp; cues", true); moveCursor(68, 93, true); });
-  at(14900, () => { switchTab("train"); state.exQuery = ""; state.exGroup = "All"; setTrainSub("exercises"); });
-  at(16800, () => { state.exGroup = "Back"; renderTrain(); });
-  at(18300, () => { moveCursor(87, 93, true); });
-  at(18900, () => { switchTab("trends"); setTrendTab("weight"); setBanner("<strong>Tour 6/6</strong> · Scrub daily scale vs. trend weight", true); });
-  at(20000, () => { moveCursor(42, 42); renderTrendCard(5); });
-  at(20900, () => { moveCursor(70, 46); renderTrendCard(10); });
-  at(21800, () => { moveCursor(85, 48); renderTrendCard(13); });
-  at(23400, () => { stopAutoTour(); setBanner("<strong>Your turn!</strong> · Drag the 3D body or tap any tab", false); });
+  if (id === "camera") {
+    // 1. LOG A MEAL WITH CAMERA (FIRST WORKFLOW!)
+    switchTab("today");
+    document.getElementById("todayScroll").scrollTop = 0;
+    at(100,  () => { setBanner("<strong>Camera 1/4</strong> · Tap + Quick Add on the dock", true); moveCursor(50, 92, true); });
+    at(700,  () => openQuickAddSheet("main"));
+    at(1500, () => { setBanner("<strong>Camera 2/4</strong> · Open Food Camera viewfinder", true); moveCursor(29, 64, true); });
+    at(2100, () => openCameraCover("photo"));
+    at(3400, () => { setBanner("<strong>Camera 3/4</strong> · Snap meal photo (direct via your key)", true); moveCursor(50, 90, true); });
+    at(3950, () => snapCameraPhoto());
+    at(5500, () => { setBanner("<strong>Camera 4/4</strong> · Review 4 ingredients &amp; tap Log Meal", true); moveCursor(50, 88, true); });
+    at(6250, () => commitCameraMeal());
+    at(7400, () => { moveCursor(15, 92, true); });
+    at(7950, () => { switchTab("today"); document.getElementById("todayScroll").scrollTo({ top: 240, behavior: "smooth" }); setBanner("<strong>Done!</strong> · Today calories &amp; macros updated live", false); });
+    at(9200, () => stopAutoTour());
+    return;
+  }
+
+  if (id === "workout") {
+    // 2. LIVE WORKOUT WITH TIMERS, PR BADGE & MINIMIZED RESUME BAR
+    switchTab("train"); setTrainSub("today");
+    at(100,   () => { setBanner("<strong>Workout 1/5</strong> · Tap + → Workout to start planned session", true); moveCursor(50, 92, true); });
+    at(650,   () => openQuickAddSheet("main"));
+    at(1350,  () => { moveCursor(71, 64, true); });
+    at(1850,  () => openQuickAddSheet("workout"));
+    at(2600,  () => { moveCursor(50, 62, true); });
+    at(3100,  () => { startLiveWorkout("lower_hypertrophy"); setBanner("<strong>Workout 2/5</strong> · Live clock ticking · check off Set 1", true); });
+    at(4500,  () => { moveCursor(88, 39, true); });
+    at(5000,  () => { toggleLiveSet(0, 0); setBanner("<strong>Workout 3/5</strong> · Auto Rest Timer (2:00) starts on check ✓", true); });
+    at(6600,  () => {
+      state.liveWorkout.exercises[0].sets[1].wt = 470;
+      moveCursor(88, 45, true);
+    });
+    at(7100,  () => { toggleLiveSet(0, 1); setBanner("<strong>Workout 4/5</strong> · Beat previous weight → PR badge flashes!", true); });
+    at(8700,  () => { moveCursor(10, 10, true); });
+    at(9200,  () => { minimizeLiveWorkout(); switchTab("today"); setBanner("<strong>Workout 5/5</strong> · Minimize &amp; timers keep ticking in Resume bar", true); });
+    at(10800, () => { moveCursor(50, 84, true); });
+    at(11300, () => { resumeLiveWorkout(); openFinishWorkoutSheet(); setBanner("<strong>Done!</strong> · Live workout summary ready to save", false); });
+    at(12500, () => stopAutoTour());
+    return;
+  }
+
+  if (id === "schedule") {
+    // 3. EDIT WEEKLY WORKOUT SCHEDULE
+    switchTab("train"); setTrainSub("today");
+    at(100,  () => { setBanner("<strong>Schedule 1/4</strong> · Open Train → Schedule tab", true); moveCursor(39, 17, true); });
+    at(700,  () => setTrainSub("schedule"));
+    at(1800, () => { setBanner("<strong>Schedule 2/4</strong> · Tap Wednesday (Rest) to assign a lift", true); moveCursor(45, 42, true); });
+    at(2400, () => openScheduleAssignSheet(2));
+    at(3900, () => { setBanner("<strong>Schedule 3/4</strong> · Assign Upper Push to Wednesdays", true); moveCursor(48, 63, true); });
+    at(4500, () => assignScheduleDay(2, "upper_push"));
+    at(5900, () => { setBanner("<strong>Schedule 4/4</strong> · Recurring split updated across upcoming weeks", true); moveCursor(16, 17, true); });
+    at(6500, () => { setTrainSub("today"); shiftTrainWeek(1); });
+    at(7900, () => stopAutoTour());
+    return;
+  }
+
+  if (id === "atlas") {
+    // 4. SPIN 3D MUSCLE ATLAS & DRILL INTO PR WORKOUT
+    switchTab("today"); setLens("pr"); state.frame = 0; state.selectedMuscle = null;
+    document.getElementById("todayScroll").scrollTop = 0; renderAtlas();
+    at(100,  () => { setBanner("<strong>Atlas 1/4</strong> · Drag to spin the 360° 3D body", true); moveCursor(64, 34); animateSpinTo(18, 15); });
+    at(1800, () => { setBanner("<strong>Atlas 2/4</strong> · Tap Lats to inspect All-Time PR", true); moveCursor(50, 32, true); });
+    at(2300, () => selectMuscle("lats"));
+    at(3900, () => { setBanner("<strong>Atlas 3/4</strong> · Flip front &amp; tap Front Delts", true); moveCursor(88, 9, true); animateSpinTo(0, 9); });
+    at(4800, () => moveCursor(35, 25, true));
+    at(5300, () => selectMuscle("front_delts"));
+    at(6800, () => { setBanner("<strong>Atlas 4/4</strong> · Open source workout with zero layout jump", true); moveCursor(71, 61, true); });
+    at(7300, () => openWorkoutSheet("upper_push"));
+    at(8900, () => stopAutoTour());
+    return;
+  }
+
+  if (id === "library") {
+    // 5. BROWSE 302 OFFLINE EXERCISES & FORM CUES
+    switchTab("train");
+    at(100,  () => { setBanner("<strong>Library 1/4</strong> · Open Train → 302 offline exercises", true); moveCursor(84, 17, true); });
+    at(700,  () => { state.exQuery = ""; state.exGroup = "All"; setTrainSub("exercises"); });
+    at(2000, () => { setBanner("<strong>Library 2/4</strong> · Filter muscle group → Back (46)", true); moveCursor(38, 30, true); });
+    at(2550, () => { state.exGroup = "Back"; renderTrain(); });
+    at(3900, () => { setBanner("<strong>Library 3/4</strong> · Search 'row' across all 302 lifts", true); moveCursor(45, 24, true); });
+    at(4450, () => {
+      state.exQuery = "row";
+      const inp = document.getElementById("exSearchInput");
+      if (inp) inp.value = "row";
+      renderExerciseResults();
+    });
+    at(5800, () => { setBanner("<strong>Library 4/4</strong> · Tap any exercise for muscles &amp; form cues", true); moveCursor(45, 45, true); });
+    at(6350, () => {
+      const hit = state.exercises.findIndex(e => e.g === "Back" && e.n.toLowerCase().includes("row"));
+      if (hit >= 0) openExerciseDetailSheet(hit);
+    });
+    at(8100, () => stopAutoTour());
+  }
 }
 
 document.getElementById("iphoneBezel").addEventListener("pointerdown", () => {
