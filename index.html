@@ -514,9 +514,10 @@
   .ios-tab {
     background: transparent; border: none; color: var(--dim); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    font-size: 8.5px; font-weight: 700; letter-spacing: 0.05em;
+    font-size: 8.5px; font-weight: 700; letter-spacing: 0.05em; outline: none;
     height: 40px; border-radius: 999px; transition: background 0.14s ease, color 0.14s ease;
   }
+  .ios-tab:focus-visible { outline: 1.5px solid var(--gold); }
   .ios-tab.active { color: var(--gold); background: var(--hair); }
   .ios-tab svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .plus-fab {
@@ -947,7 +948,7 @@
     <div class="sim-col">
       <div class="tour-banner" id="tourBanner">
         <span class="tour-status-dot" id="tourDot"></span>
-        <span id="tourText"><strong>Live demo</strong> · Drag the 3D body or tap any tab</span>
+        <span id="tourText"><strong>Interactive phone</strong> · Tap screen or watch a workflow</span>
       </div>
 
       <div class="iphone-stage-wrap">
@@ -3171,7 +3172,7 @@ function stopAutoTour() {
   if (cover) cover.classList.remove("open");
   if (bar) bar.style.width = "0%";
   syncWorkflowButtons(null);
-  setBanner("<strong>Interactive phone</strong> · Tap any screen or pick a real iOS workflow", false);
+  setBanner("<strong>Interactive phone</strong> · Tap screen or watch a workflow", false);
 }
 
 function playWorkflow(id) {
