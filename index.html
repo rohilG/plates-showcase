@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Plates | Private iOS Lift &amp; Macro Tracker by Rohil Gupta</title>
 <meta name="description" content="Try Plates live in your browser: a private, local-first iOS training and macro tracker with an interactive 360° 3D muscle atlas, zero ads, zero tracking, and bring-your-own AI key." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0d' stroke='%23e0b248' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='36' font-weight='700' fill='%23e0b248'%3EP%3C/text%3E%3C/svg%3E" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/app-icon.png" />
 <meta property="og:title" content="Plates | Private iOS Lift &amp; Macro Tracker" />
 <meta property="og:description" content="Try the live interactive iPhone demo right in your browser. Local-first, zero tracking, bring your own AI key." />
 <meta property="og:type" content="website" />
@@ -17,21 +18,27 @@
 <meta name="twitter:title" content="Plates | Private iOS Lift &amp; Macro Tracker" />
 <meta name="twitter:description" content="Try the live interactive iPhone demo right in your browser. Local-first, zero ads, zero tracking." />
 <meta name="twitter:image" content="https://rohilg.github.io/plates-showcase/assets/og-preview.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #070709;
-    --bg-elev: #0e0e12;
-    --phone: #0b0b0d;
-    --card: #141418;
-    --hair: rgba(255,255,255,0.085);
-    --hair-strong: rgba(255,255,255,0.14);
-    --ink: #f3f0e8;
-    --dim: #8f8a80;
-    --faint: #5b5750;
-    --gold: #e0b248;
-    --gold-soft: rgba(224,178,72,0.13);
-    --gold-border: rgba(224,178,72,0.42);
+    --bg: #080706;
+    --bg-elev: #12100d;
+    /* Exact Plates C-1 Deep Obsidian + Cast Brass tokens (NutrientStyle.swift) */
+    --phone: #100f0d;
+    --card: #1a1815;
+    --hair: #2d2923;
+    --hair-strong: #3d372f;
+    --ink: #f3ede2;
+    --dim: #b8ad98;
+    --faint: #998e7b;
+    --gold: #d4a234;
+    --bar-fill: #d6cbb6;
+    --gold-soft: rgba(212,162,52,0.14);
+    --gold-border: rgba(212,162,52,0.46);
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    --app-font: "Futura", "Jost", "Century Gothic", -apple-system, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,10 +67,9 @@
   }
   .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); }
   .brand-mark {
-    width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
-    background: linear-gradient(145deg, #1b1914, #0f0f12);
-    border: 1px solid var(--gold-border);
-    display: grid; place-items: center; color: var(--gold); font-weight: 700; font-size: 13px;
+    width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+    border: 1px solid var(--hair-strong); overflow: hidden;
+    display: block; object-fit: cover;
   }
   .brand-name { font-size: 13.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
   .brand-sub { font-size: 12px; color: var(--dim); font-weight: 500; }
@@ -221,7 +227,9 @@
   .iphone-screen {
     position: relative; width: 100%; height: 100%; border-radius: 39px;
     background: var(--phone); overflow: hidden; display: flex; flex-direction: column;
+    font-family: var(--app-font);
   }
+  .iphone-screen button, .iphone-screen input { font-family: inherit; }
 
   .ios-status {
     position: relative; z-index: 30; height: 38px; flex-shrink: 0;
@@ -374,7 +382,7 @@
   }
   .slider-flip.logged { border-color: var(--gold-border); color: var(--ink); transform: rotate(180deg); }
   .bar-track { height: 4px; background: var(--hair); border-radius: 99px; overflow: hidden; margin: 7px 0 10px; }
-  .bar-fill { height: 100%; background: var(--ink); border-radius: 99px; transition: width 0.3s ease; }
+  .bar-fill { height: 100%; background: var(--bar-fill); border-radius: 99px; transition: width 0.3s ease; }
   .macro-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
   .m-box { display: flex; flex-direction: column; gap: 4px; }
   .m-top { display: flex; justify-content: space-between; font-size: 9px; color: var(--dim); }
@@ -796,8 +804,8 @@
   }
   .phone-sheet.open { display: flex; }
   .sheet-card {
-    width: 100%; max-height: 80%; background: #121216;
-    border-top: 1px solid var(--gold-border); border-radius: 22px 22px 0 0;
+    width: 100%; max-height: 82%; background: var(--card);
+    border-top: 1px solid var(--hair-strong); border-radius: 26px 26px 0 0;
     padding: 13px 15px 22px; overflow-y: auto;
     animation: slideUp 0.2s cubic-bezier(0.2,0.9,0.3,1);
   }
@@ -889,7 +897,7 @@
 <nav class="topnav">
   <div class="nav-inner">
     <a class="brand" href="#">
-      <span class="brand-mark">P</span>
+      <img class="brand-mark" src="assets/app-icon.png" alt="Plates app icon" />
       <span class="brand-name">Plates</span>
       <span class="brand-sub">by Rohil Gupta</span>
     </a>
@@ -975,12 +983,6 @@
 
                     <img class="atlas-img" id="atlasImg" src="assets/male_turn_00.webp" alt="3D Vitruvian Muscle Atlas" />
                     <div class="hit-layer" id="hitLayer"></div>
-
-                    <div class="sex-mini">
-                      <button class="active" id="sexM" aria-label="Male 3D Model" onclick="event.stopPropagation(); setSex('male')">M</button>
-                      <button id="sexF" aria-label="Female 3D Model" onclick="event.stopPropagation(); setSex('female')">F</button>
-                    </div>
-                    <div class="drag-pill" id="dragPill">DRAG 360°</div>
                   </div>
 
                   <div class="dock" id="muscleDock"></div>
@@ -1053,7 +1055,7 @@
                   <div class="app-card">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                       <span class="caps">LOGGED BY TIME</span>
-                      <button class="dock-wk" onclick="openFoodSearchSheet()">+ SEARCH 420 FOODS</button>
+                      <button class="dock-wk" onclick="openFoodSearchSheet()">+ SEARCH FOODS</button>
                     </div>
                     <div id="mealsLogList"></div>
                   </div>
@@ -1219,7 +1221,7 @@
       <h1>Lift &amp; macro tracking that stays <span class="accent">100% yours.</span></h1>
       <ul class="hero-bullets">
         <li><strong>360° 3D muscle atlas</strong> across 26 muscle groups.</li>
-        <li><strong>302 exercises &amp; open food data</strong> built in offline.</li>
+        <li><strong>300+ exercises &amp; open food data</strong> built in offline.</li>
         <li><strong>Strictly private:</strong> no ads, no accounts, zero tracking.</li>
       </ul>
 
@@ -1256,7 +1258,7 @@
         <button class="wf-btn" id="wf-library" onclick="playWorkflow('library')">
           <span class="wf-left">
             <span class="wf-num" id="wfn-library">▶</span>
-            <span class="wf-title">Search 302 exercises &amp; form cues</span>
+            <span class="wf-title">Search 300+ exercises &amp; form cues</span>
           </span>
           <span class="wf-meta" id="wfm-library">8s · Offline Library</span>
         </button>
@@ -1352,8 +1354,8 @@
         <h3 style="font-size:20px;letter-spacing:-0.02em;">What I focused on</h3>
         <ul class="design-list">
           <li><strong>3D anatomy over tables:</strong> Tap 26 muscles to open PR workouts.</li>
-          <li><strong>302 offline exercises:</strong> Live search, muscle filters, and cues.</li>
-          <li><strong>Open nutrition data:</strong> Clean USDA search, voice, and quick kcal.</li>
+          <li><strong>300+ offline exercises:</strong> Live search, muscle filters, and cues.</li>
+          <li><strong>Open nutrition data:</strong> Clean food search, voice, and quick kcal.</li>
           <li><strong>Instant sample mode:</strong> Try every screen without sign-in.</li>
         </ul>
       </div>
@@ -1591,9 +1593,6 @@ function renderAtlas() {
     img.src = `assets/male_turn_${String(state.frame).padStart(2, "0")}.webp`;
   }
 
-  const deg = state.frame * 10;
-  document.getElementById("dragPill").textContent = state.selectedMuscle ? "TAP TO CLEAR" : (deg === 0 ? "DRAG 360°" : `${deg}°`);
-
   const sideKey = isBack ? "back" : "front";
   if (state.lastHitSide !== sideKey) {
     state.lastHitSide = sideKey;
@@ -1647,8 +1646,6 @@ function setLens(lens) {
 
 function setSex(sex) {
   state.sex = sex;
-  document.getElementById("sexM").classList.toggle("active", sex === "male");
-  document.getElementById("sexF").classList.toggle("active", sex === "female");
   renderAtlas();
 }
 
@@ -1917,12 +1914,31 @@ function setTrainSub(sub) {
 function renderTrain() {
   const body = document.getElementById("trainBody");
   if (state.trainSub === "schedule") {
-    body.innerHTML = `<div class="app-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span class="caps">WEEKLY RECURRING SPLIT</span><span class="caps" style="color:var(--gold);">TAP DAY TO EDIT</span></div>${
-      state.schedule.map((slot, idx) => {
+    body.innerHTML = `<div class="app-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span class="caps">WEEKLY SCHEDULE</span>
+        <button style="background:none;border:none;color:var(--gold);font-size:10.5px;font-weight:600;cursor:pointer;" onclick="openStarterSplitsSheet()">Starter splits ›</button>
+      </div>
+      ${state.schedule.map((slot, idx) => {
         const w = slot.wk ? WORKOUTS[slot.wk] : null;
-        return `<button class="ex-lib-row" onclick="openScheduleAssignSheet(${idx})"><div><div class="meal-name"><span style="color:var(--gold);font-size:10px;margin-right:8px;">${slot.day}</span>${w ? w.title : "Rest"}</div><div class="meal-mac">${w ? w.plannedMeta : "Recovery day"}</div></div><span style="color:var(--gold);font-size:12px;">›</span></button>`;
-      }).join("")
-    }</div>`;
+        const isToday = slot.day === "SAT";
+        return `<button class="ex-lib-row" onclick="openScheduleAssignSheet(${idx})">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span style="display:inline-flex;align-items:center;gap:4px;width:40px;font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:${isToday ? "var(--gold)" : "var(--dim)"};">
+              ${isToday ? `<span style="width:5px;height:5px;border-radius:50%;background:var(--gold);"></span>` : ""}${slot.day}
+            </span>
+            <div>
+              <div class="meal-name" style="color:${w ? "var(--ink)" : "var(--dim)"};">${w ? w.title : "Rest"}</div>
+              ${w ? `<div class="meal-mac">${w.exercises.length} exercises</div>` : ""}
+            </div>
+          </div>
+          <span style="color:var(--faint);font-size:12px;">›</span>
+        </button>`;
+      }).join("")}
+      <button class="ex-lib-row" style="margin-top:2px;" onclick="setTrainSub('routines')">
+        <span style="color:var(--gold);font-size:11.5px;font-weight:600;">+ Create a new routine</span>
+      </button>
+    </div>`;
     return;
   }
   if (state.trainSub === "routines") {
@@ -1936,18 +1952,14 @@ function renderTrain() {
   }
   if (state.trainSub === "exercises") {
     const groups = ["All", "Legs", "Back", "Core", "Arms", "Chest", "Shoulders", "Mobility"];
-    const totalCount = state.exercises.length || 302;
     body.innerHTML = `
-      <input class="sim-search" id="exSearchInput" type="search" placeholder="Search ${totalCount} exercises (e.g. squat, curl, cable)..." value="${state.exQuery.replace(/"/g, "&quot;")}" oninput="state.exQuery=this.value; renderExerciseResults()" />
+      <input class="sim-search" id="exSearchInput" type="search" placeholder="Search 300+ exercises..." value="${state.exQuery.replace(/"/g, "&quot;")}" oninput="state.exQuery=this.value; renderExerciseResults()" />
       <div class="filter-pills">
-        ${groups.map(g => {
-          const cnt = g === "All" ? totalCount : state.exercises.filter(e => e.g === g).length;
-          return `<button class="f-pill ${state.exGroup === g ? "active" : ""}" onclick="state.exGroup='${g}'; renderTrain()">${g}${cnt ? ` (${cnt})` : ""}</button>`;
-        }).join("")}
+        ${groups.map(g => `<button class="f-pill ${state.exGroup === g ? "active" : ""}" onclick="state.exGroup='${g}'; renderTrain()">${g}</button>`).join("")}
       </div>
       <div class="app-card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span class="caps" id="exCountLabel">LOADING ${totalCount} EXERCISES</span>
+          <span class="caps" id="exCountLabel">300+ EXERCISES</span>
           <span class="caps" style="color:var(--gold);">TAP FOR CUES</span>
         </div>
         <div class="ex-lib-list" id="exResultsList"></div>
@@ -2002,6 +2014,21 @@ function renderTrain() {
       </div>
     </div>
     <div class="app-card">
+      <div class="caps" style="margin-bottom:4px;">BUILD YOUR TRAINING</div>
+      <button class="ex-lib-row" onclick="setTrainSub('schedule')">
+        <div><div class="meal-name">Weekly schedule</div><div class="meal-mac">Plan your week or load a starter split</div></div>
+        <span style="color:var(--faint);font-size:12px;">›</span>
+      </button>
+      <button class="ex-lib-row" onclick="setTrainSub('routines')">
+        <div><div class="meal-name">Create your own routine</div><div class="meal-mac">Custom exercises, sets &amp; rest timers</div></div>
+        <span style="color:var(--faint);font-size:12px;">›</span>
+      </button>
+      <button class="ex-lib-row" onclick="setTrainSub('exercises')">
+        <div><div class="meal-name">View exercises</div><div class="meal-mac">Browse 300+ movements or add your own</div></div>
+        <span style="color:var(--faint);font-size:12px;">›</span>
+      </button>
+    </div>
+    <div class="app-card">
       <div class="caps" style="margin-bottom:6px;">RECENT WORKOUTS</div>
       <div class="meal-item" style="cursor:pointer;" onclick="openWorkoutSheet('upper_push')">
         <div><div class="meal-name">Upper Push</div><div class="meal-mac">Fri Dec 19 · 18 sets · 54 min</div></div><span style="color:var(--gold);">›</span>
@@ -2025,7 +2052,7 @@ function renderExerciseResults() {
     if (!q) return true;
     return e.n.toLowerCase().includes(q) || e.p.toLowerCase().includes(q) || e.eq.toLowerCase().includes(q) || e.g.toLowerCase().includes(q);
   });
-  countEl.textContent = `${matches.length} OF ${state.exercises.length} EXERCISES`;
+  countEl.textContent = (!q && state.exGroup === "All") ? "300+ EXERCISES" : `${matches.length} ${matches.length === 1 ? "EXERCISE" : "EXERCISES"}`;
   listEl.innerHTML = matches.length ? matches.map(e => {
     const idx = state.exercises.indexOf(e);
     const pr = EXERCISE_PRS[e.n];
@@ -2269,7 +2296,7 @@ function openFoodSearchSheet(prefill = "") {
         <div><div class="sa-t">Quick kcal</div><div class="sa-s">Calories &amp; macros</div></div>
       </button>
     </div>
-    <input class="sim-search" id="foodSearchInput" type="search" placeholder="Search 420 foods (banana, chicken, salmon)..." value="${prefill.replace(/"/g, "&quot;")}" oninput="state.foodQuery=this.value; renderFoodSearchResults()" />
+    <input class="sim-search" id="foodSearchInput" type="search" placeholder="Search foods (banana, chicken, salmon)..." value="${prefill.replace(/"/g, "&quot;")}" oninput="state.foodQuery=this.value; renderFoodSearchResults()" />
     <div class="ex-lib-list" id="foodSearchResults" style="margin-top:8px;"></div>`;
   document.getElementById("phoneSheet").classList.add("open");
   renderFoodSearchResults();
@@ -2661,10 +2688,10 @@ function openLiveAddExercisePicker(query = "") {
   state.livePickQuery = query;
   document.getElementById("sheetCard").innerHTML = `
     <div class="sheet-head">
-      <span class="caps" style="color:var(--gold);">ADD FROM 302 EXERCISES</span>
+      <span class="caps" style="color:var(--gold);">ADD EXERCISE (300+ LIFTS)</span>
       <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
     </div>
-    <input class="sim-search" id="livePickInp" type="search" placeholder="Search 302 exercises..." value="${query.replace(/"/g, "&quot;")}" oninput="state.livePickQuery=this.value; renderLiveAddExerciseList()" />
+    <input class="sim-search" id="livePickInp" type="search" placeholder="Search 300+ exercises..." value="${query.replace(/"/g, "&quot;")}" oninput="state.livePickQuery=this.value; renderLiveAddExerciseList()" />
     <div class="ex-lib-list" id="livePickList" style="margin-top:8px;"></div>`;
   document.getElementById("phoneSheet").classList.add("open");
   renderLiveAddExerciseList();
@@ -2838,7 +2865,7 @@ function renderLiveWorkoutCover() {
   document.getElementById("lwBody").innerHTML = `
     <input class="sim-search" placeholder="+ Add workout note..." value="${lw.note.replace(/"/g, "&quot;")}" oninput="state.liveWorkout.note=this.value" />
     ${blocks.join("")}
-    <button class="lw-add-ex" onclick="openLiveAddExercisePicker()">+ ADD EXERCISE (302 LIFTS)</button>
+    <button class="lw-add-ex" onclick="openLiveAddExercisePicker()">+ ADD EXERCISE</button>
     <button style="background:none;border:none;color:var(--dim);font-size:10px;font-weight:700;letter-spacing:0.13em;padding:8px;cursor:pointer;" onclick="discardLiveWorkout()">CANCEL WORKOUT</button>`;
 
   updateLiveClocksOnly();
@@ -2875,10 +2902,23 @@ function openDaySheet(idx) {
 function openProfileSheet() {
   document.getElementById("sheetCard").innerHTML = `
     <div class="sheet-head">
-      <span class="caps" style="color:var(--gold);">PRIVACY SUMMARY</span>
+      <span class="caps" style="color:var(--gold);">PROFILE &amp; PRIVACY</span>
       <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
     </div>
-    <div style="font-size:15.5px;font-weight:700;margin-bottom:8px;">Plates 1.0</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <img src="assets/app-icon.png" alt="Plates icon" style="width:36px;height:36px;border-radius:9px;border:1px solid var(--hair-strong);" />
+      <div>
+        <div style="font-size:15.5px;font-weight:700;">Plates 1.0</div>
+        <div style="font-size:10px;color:var(--dim);">Private · Local-first iOS</div>
+      </div>
+    </div>
+    <div class="ex-row">
+      <span class="ex-name">3D Atlas Figure</span>
+      <div style="display:flex;gap:5px;">
+        <button class="f-pill ${state.sex === "male" ? "active" : ""}" onclick="setSex('male'); openProfileSheet()">Male</button>
+        <button class="f-pill ${state.sex === "female" ? "active" : ""}" onclick="setSex('female'); openProfileSheet()">Female</button>
+      </div>
+    </div>
     <div class="ex-row"><span class="ex-name">Storage</span><span class="ex-sets">On-device first</span></div>
     <div class="ex-row"><span class="ex-name">Cloud Backup</span><span class="ex-sets">Optional &amp; encrypted</span></div>
     <div class="ex-row"><span class="ex-name">AI Keys</span><span class="ex-sets">Bring your own (Keychain)</span></div>
@@ -2932,7 +2972,7 @@ function openCameraBreakdownSheet() {
   closeCameraCover();
   document.getElementById("sheetCard").innerHTML = `
     <div class="sheet-head">
-      <span class="caps" style="color:var(--gold);">PHOTO BREAKDOWN · USDA</span>
+      <span class="caps" style="color:var(--gold);">PHOTO BREAKDOWN</span>
       <button class="sheet-done" onclick="closePhoneSheet()">CANCEL</button>
     </div>
     <div style="font-size:17px;font-weight:700;margin-bottom:2px;">Grilled Chicken, Rice &amp; Avocado Bowl</div>
@@ -2953,6 +2993,34 @@ function commitCameraMeal() {
   });
   closePhoneSheet();
   switchTab("meals");
+}
+
+function openStarterSplitsSheet() {
+  const splits = [
+    { name: "Upper / Lower (4d)", desc: "Mon Push · Tue Lower · Thu Pull · Sat Lower", map: ["upper_push","lower_strength",null,"pull_hypertrophy",null,"lower_hypertrophy",null] },
+    { name: "Push / Pull / Legs (6d)", desc: "Balanced 6-day hypertrophy rotation", map: ["upper_push","pull_hypertrophy","lower_strength","upper_push","pull_hypertrophy","lower_hypertrophy",null] },
+    { name: "Full Body (3d)", desc: "Mon · Wed · Fri strength & conditioning", map: ["lower_strength",null,"upper_push",null,"pull_hypertrophy",null,null] }
+  ];
+  window._starterSplits = splits;
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">STARTER SPLITS</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    ${splits.map((sp, i) => `
+      <button class="ex-lib-row" onclick="applyStarterSplit(${i})">
+        <div><div class="meal-name">${sp.name}</div><div class="meal-mac">${sp.desc}</div></div>
+        <span class="dock-wk">APPLY</span>
+      </button>`).join("")}`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function applyStarterSplit(i) {
+  const sp = window._starterSplits?.[i];
+  if (!sp) return;
+  sp.map.forEach((wk, d) => assignScheduleDay(d, wk));
+  closePhoneSheet();
+  renderTrain();
 }
 
 function openScheduleAssignSheet(dayIdx) {
@@ -3138,13 +3206,13 @@ function playWorkflow(id) {
   }
 
   if (id === "library") {
-    // 5. BROWSE 302 OFFLINE EXERCISES & FORM CUES
+    // 5. BROWSE 300+ OFFLINE EXERCISES & FORM CUES
     switchTab("train");
-    at(100,  () => { setBanner("<strong>Library 1/4</strong> · Open Train → 302 offline exercises", true); moveCursor(84, 17, true); });
+    at(100,  () => { setBanner("<strong>Library 1/4</strong> · Open Train → 300+ offline exercises", true); moveCursor(84, 17, true); });
     at(700,  () => { state.exQuery = ""; state.exGroup = "All"; setTrainSub("exercises"); });
-    at(2000, () => { setBanner("<strong>Library 2/4</strong> · Filter muscle group → Back (46)", true); moveCursor(38, 30, true); });
+    at(2000, () => { setBanner("<strong>Library 2/4</strong> · Filter muscle group → Back", true); moveCursor(34, 30, true); });
     at(2550, () => { state.exGroup = "Back"; renderTrain(); });
-    at(3900, () => { setBanner("<strong>Library 3/4</strong> · Search 'row' across all 302 lifts", true); moveCursor(45, 24, true); });
+    at(3900, () => { setBanner("<strong>Library 3/4</strong> · Search 'row' across 300+ lifts", true); moveCursor(45, 24, true); });
     at(4450, () => {
       state.exQuery = "row";
       const inp = document.getElementById("exSearchInput");
