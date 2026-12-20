@@ -622,7 +622,7 @@
   .min-wk-bar.show { display: flex; }
   .min-wk-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); flex-shrink: 0; animation: pulse 1.2s infinite; }
   .lw-cover {
-    position: absolute; inset: 34px 0 0 0; z-index: 42;
+    position: absolute; inset: 0; z-index: 42;
     background: var(--phone); display: none; flex-direction: column;
   }
   .lw-cover.open { display: flex; }
@@ -721,7 +721,7 @@
 
   /* FULL-SCREEN FOOD CAMERA VIEWFINDER COVER */
   .cam-cover {
-    position: absolute; inset: 34px 0 0 0; z-index: 46;
+    position: absolute; inset: 0; z-index: 46;
     background: #070709; display: none; flex-direction: column;
   }
   .cam-cover.open { display: flex; }
@@ -2751,8 +2751,8 @@ function renderLiveRestDock() {
     const pct = lw.restTotal > 0 ? Math.max(2, (lw.restRemaining / lw.restTotal) * 100) : 0;
     dock.innerHTML = `
       <div class="lw-rest-top">
-        <div>
-          <div class="caps" style="color:var(--dim);font-size:8px;">REST TIMER · ${lw.restHint.slice(0, 22).toUpperCase()}</div>
+        <div style="min-width:0;flex:1;">
+          <div class="caps" style="color:var(--dim);font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">REST · ${lw.restHint.toUpperCase()}</div>
           <div class="lw-rest-time">${fmtRestShort(lw.restRemaining)}</div>
         </div>
         <div class="lw-rest-btns">
