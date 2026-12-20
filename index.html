@@ -1267,35 +1267,35 @@
 
       <div class="try-label">Watch real iOS workflows (or tap the phone directly) →</div>
       <div class="workflow-list" id="workflowList">
-        <button class="wf-btn" id="wf-camera" onclick="playWorkflow('camera')">
+        <button class="wf-btn" id="wf-camera" onmouseenter="preloadWorkflow('camera')" onclick="playWorkflow('camera')">
           <span class="wf-left">
             <span class="wf-num" id="wfn-camera">▶</span>
             <span class="wf-title">Log a meal with Camera</span>
           </span>
           <span class="wf-meta" id="wfm-camera">Real iOS · Photo → Macros</span>
         </button>
-        <button class="wf-btn" id="wf-workout" onclick="playWorkflow('workout')">
+        <button class="wf-btn" id="wf-workout" onmouseenter="preloadWorkflow('workout')" onclick="playWorkflow('workout')">
           <span class="wf-left">
             <span class="wf-num" id="wfn-workout">▶</span>
             <span class="wf-title">Run a live workout &amp; rest timer</span>
           </span>
           <span class="wf-meta" id="wfm-workout">Real iOS · Sets, PR &amp; Timer</span>
         </button>
-        <button class="wf-btn" id="wf-schedule" onclick="playWorkflow('schedule')">
+        <button class="wf-btn" id="wf-schedule" onmouseenter="preloadWorkflow('schedule')" onclick="playWorkflow('schedule')">
           <span class="wf-left">
             <span class="wf-num" id="wfn-schedule">▶</span>
             <span class="wf-title">Edit your weekly workout schedule</span>
           </span>
           <span class="wf-meta" id="wfm-schedule">Real iOS · Split Builder</span>
         </button>
-        <button class="wf-btn" id="wf-atlas" onclick="playWorkflow('atlas')">
+        <button class="wf-btn" id="wf-atlas" onmouseenter="preloadWorkflow('atlas')" onclick="playWorkflow('atlas')">
           <span class="wf-left">
             <span class="wf-num" id="wfn-atlas">▶</span>
             <span class="wf-title">Spin 3D muscle atlas &amp; open PR</span>
           </span>
           <span class="wf-meta" id="wfm-atlas">Real iOS · 26 Muscles</span>
         </button>
-        <button class="wf-btn" id="wf-library" onclick="playWorkflow('library')">
+        <button class="wf-btn" id="wf-library" onmouseenter="preloadWorkflow('library')" onclick="playWorkflow('library')">
           <span class="wf-left">
             <span class="wf-num" id="wfn-library">▶</span>
             <span class="wf-title">Search 300+ exercises &amp; form cues</span>
@@ -3175,6 +3175,17 @@ function stopAutoTour() {
   setBanner("<strong>Interactive phone</strong> · Tap screen or watch a workflow", false);
 }
 
+const _prefetchedVideos = new Set();
+function preloadWorkflow(id) {
+  if (_prefetchedVideos.has(id)) return;
+  _prefetchedVideos.add(id);
+  const link = document.createElement("link");
+  link.rel = "preload";
+  link.as = "video";
+  link.href = `assets/videos/wf_${id}.mp4?v=snappy`;
+  document.head.appendChild(link);
+}
+
 function playWorkflow(id) {
   if (state.activeWorkflow === id) { stopAutoTour(); return; }
   stopAutoTour();
@@ -3191,8 +3202,8 @@ function playWorkflow(id) {
   if (!cover || !vid) return;
 
   setBanner(`<strong>Real iOS Recording</strong> · ${WF_TITLES[id] || id}`, true);
-  vid.poster = `assets/videos/wf_${id}_poster.webp`;
-  vid.src = `assets/videos/wf_${id}.mp4?v=hq`;
+  vid.poster = `assets/videos/wf_${id}_poster.webp?v=snappy`;
+  vid.src = `assets/videos/wf_${id}.mp4?v=snappy`;
   vid.currentTime = 0;
   cover.classList.add("open");
   vid.ontimeupdate = () => {
