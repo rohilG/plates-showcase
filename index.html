@@ -111,15 +111,15 @@
   }
   .hero-copy h1 .accent { color: var(--gold); }
   .hero-bullets {
-    list-style: none; display: flex; flex-direction: column; gap: 9px;
-    max-width: 520px; margin-bottom: 22px;
+    list-style: none; display: flex; flex-direction: column; gap: 8px;
+    max-width: 560px; margin-bottom: 22px;
   }
   .hero-bullets li {
-    font-size: 14.5px; line-height: 1.45; color: #b7b1a6;
-    padding-left: 16px; position: relative;
+    font-size: 14px; line-height: 1.4; color: #b7b1a6;
+    padding-left: 15px; position: relative;
   }
   .hero-bullets li::before {
-    content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px;
+    content: ""; position: absolute; left: 0; top: 7px; width: 5.5px; height: 5.5px;
     border-radius: 50%; background: var(--gold);
   }
   .hero-bullets strong { color: var(--ink); font-weight: 700; }
@@ -474,23 +474,126 @@
   .chart-wrap { position: relative; margin-top: 8px; }
   .chart-svg { width: 100%; height: 142px; display: block; cursor: crosshair; }
 
+  /* REAL 5-SLOT FLOATING PLATES DOCK (TODAY · MEALS · (+) · TRAIN · TRENDS) */
   .ios-tabbar {
-    position: relative; height: 62px; flex-shrink: 0; border-top: 1px solid var(--hair);
-    background: rgba(14,14,17,0.96);
-    display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px 6px 16px;
+    position: relative; flex-shrink: 0; border-top: 0.5px solid rgba(255,255,255,0.08);
+    background: var(--phone); padding: 6px 10px 18px;
+  }
+  .dock-capsule {
+    display: grid; grid-template-columns: 1fr 1fr 44px 1fr 1fr; align-items: center; gap: 2px;
+    background: var(--card); border: 1px solid var(--hair); border-radius: 999px; padding: 3px;
   }
   .ios-tab {
     background: transparent; border: none; color: var(--dim); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    font-size: 9.5px; font-weight: 600;
+    font-size: 8.5px; font-weight: 700; letter-spacing: 0.05em;
+    height: 40px; border-radius: 999px; transition: background 0.14s ease, color 0.14s ease;
   }
-  .ios-tab.active { color: var(--gold); }
-  .ios-tab svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ios-tab.active { color: var(--gold); background: var(--hair); }
+  .ios-tab svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .plus-fab {
+    width: 40px; height: 40px; margin: 0 auto; border-radius: 50%; border: none;
+    background: var(--gold); color: #0a0a0c; cursor: pointer;
+    display: grid; place-items: center; font-size: 22px; font-weight: 700; line-height: 1;
+    transition: transform 0.14s ease;
+  }
+  .plus-fab:hover { transform: scale(1.06); }
   .home-indicator {
     position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%);
     width: 118px; height: 4px; border-radius: 999px; background: rgba(243,240,232,0.34);
     pointer-events: none;
   }
+
+  /* REAL APP CONTROLS INSIDE SIMULATOR (SEARCH, FILTERS, QUICK ADD, LIVE WORKOUT) */
+  .sim-search {
+    width: 100%; background: var(--phone); border: 1px solid var(--hair-strong);
+    border-radius: 11px; padding: 8px 10px; color: var(--ink); font-size: 12px;
+    font-family: inherit; outline: none;
+  }
+  .sim-search:focus { border-color: var(--gold-border); }
+  .sim-search::placeholder { color: var(--dim); }
+  .filter-pills {
+    display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding: 2px 0;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+  .f-pill {
+    flex-shrink: 0; background: var(--card); border: 1px solid var(--hair);
+    color: var(--dim); border-radius: 999px; padding: 4px 9px;
+    font-size: 9.5px; font-weight: 700; cursor: pointer;
+  }
+  .f-pill.active { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
+  .ex-lib-list { display: flex; flex-direction: column; }
+  .ex-lib-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 0; border-top: 1px solid var(--hair); cursor: pointer;
+    background: transparent; border-left: none; border-right: none; border-bottom: none;
+    text-align: left; width: 100%; color: inherit;
+  }
+  .ex-lib-row:first-child { border-top: none; padding-top: 2px; }
+  .ex-lib-row:hover .meal-name { color: var(--gold); }
+  .qa-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .qa-hero-btn {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    border-radius: 14px; padding: 13px 10px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; cursor: pointer;
+  }
+  .qa-hero-btn.gold { background: var(--gold); color: #0a0a0c; border: none; }
+  .qa-hero-btn.outline { background: var(--phone); color: var(--ink); border: 1px solid var(--hair-strong); }
+  .qa-circles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .qa-circ-btn {
+    background: transparent; border: none; color: var(--ink); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .qa-circ-ico {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--phone);
+    border: 1px solid var(--hair-strong); display: grid; place-items: center; color: var(--ink);
+  }
+  .qa-circ-btn:hover .qa-circ-ico { border-color: var(--gold-border); color: var(--gold); }
+  .qa-circ-lbl { font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--dim); }
+  .search-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .sa-card {
+    display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 13px;
+    background: var(--phone); cursor: pointer; text-align: left; color: var(--ink);
+  }
+  .sa-card.gold { border: 1.25px solid rgba(224,178,72,0.65); }
+  .sa-card.ink { border: 1.25px solid rgba(243,240,232,0.32); }
+  .sa-ico {
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .sa-card.gold .sa-ico { background: rgba(224,178,72,0.14); color: var(--gold); }
+  .sa-card.ink .sa-ico { background: rgba(255,255,255,0.06); color: var(--ink); }
+  .sa-t { font-size: 12px; font-weight: 700; }
+  .sa-s { font-size: 9.5px; color: var(--dim); margin-top: 1px; }
+  .set-row {
+    display: grid; grid-template-columns: 28px 1fr 1fr 30px; gap: 6px; align-items: center;
+    padding: 5px 0; font-size: 11px;
+  }
+  .set-inp {
+    width: 100%; background: var(--phone); border: 1px solid var(--hair); border-radius: 7px;
+    padding: 5px 6px; color: var(--ink); font-size: 11.5px; font-weight: 600;
+    text-align: center; font-variant-numeric: tabular-nums;
+  }
+  .set-chk {
+    width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--hair-strong);
+    background: var(--phone); color: var(--dim); cursor: pointer; display: grid; place-items: center;
+    font-size: 12px; font-weight: 700;
+  }
+  .set-chk.done { background: var(--gold); border-color: var(--gold); color: #0a0a0c; }
+  .meal-acts { display: flex; align-items: center; gap: 5px; }
+  .mini-ico-btn {
+    width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--hair);
+    background: var(--phone); color: var(--dim); cursor: pointer; font-size: 10px;
+    display: grid; place-items: center;
+  }
+  .mini-ico-btn:hover { border-color: var(--gold-border); color: var(--gold); }
+  .cal-month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+  .cal-cell {
+    aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--hair);
+    display: grid; place-items: center; font-size: 10.5px; font-variant-numeric: tabular-nums;
+    color: var(--dim); background: transparent; cursor: pointer;
+  }
+  .cal-cell.hit { border-color: var(--gold); color: var(--ink); }
+  .cal-cell.today { background: rgba(224,178,72,0.18); border-color: var(--gold); color: var(--gold); font-weight: 700; }
 
   .phone-sheet {
     position: absolute; inset: 0; z-index: 50;
@@ -709,7 +812,7 @@
                     <div>
                       <div class="cal-head">
                         <span class="caps">THIS WEEK</span>
-                        <span class="caps" style="color:var(--gold);">TAP ANY DAY</span>
+                        <button style="background:none;border:none;color:var(--gold);font-size:9px;font-weight:700;letter-spacing:0.12em;cursor:pointer;" onclick="openMonthCalendarSheet()">DEC 2026 ›</button>
                       </div>
                       <div class="ring-row" id="todayRings"></div>
                     </div>
@@ -728,32 +831,36 @@
                 </div>
               </div>
 
-              <!-- TAB 2: FUEL -->
-              <div class="tab-pane" id="pane-fuel">
+              <!-- TAB 2: MEALS (REAL MEALSBOARD) -->
+              <div class="tab-pane" id="pane-meals">
                 <div class="pane-head">
-                  <h3>Fuel</h3>
-                  <div class="sub" id="fuelSub">1,520 kcal logged · 140g protein</div>
+                  <h3>Meals</h3>
+                  <div class="sub" id="mealsSub">3 meals logged · 1,520 kcal</div>
                 </div>
                 <div class="pane-scroll">
                   <div class="app-card">
-                    <div class="caps" style="margin-bottom:7px;">ON-DEVICE VOICE · OPEN NUTRITION DATA</div>
-                    <button class="voice-btn" id="voiceLogBtn" onclick="runVoiceDictationDemo()">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/></svg>
-                      <span id="voiceBtnLabel">Dictate a Meal (Live Demo)</span>
-                    </button>
-                    <div class="voice-transcript" id="voiceBox">
-                      <div style="font-size:9.5px;color:var(--gold);font-weight:700;letter-spacing:0.1em;margin-bottom:4px;" id="voiceState">LISTENING ON-DEVICE</div>
-                      <div id="voiceText" style="line-height:1.42;"></div>
-                      <div id="voiceConfirmRow" style="display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--hair);justify-content:space-between;align-items:center;">
-                        <span style="font-size:10.5px;color:var(--dim);">540 kcal · P 52g · C 64g · F 7g</span>
-                        <button class="dock-wk" id="voiceCommitBtn" onclick="commitDemoMeal()">LOG MEAL</button>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                      <button class="mini-ico-btn" aria-label="Previous day" onclick="shiftMealDay(-1)">‹</button>
+                      <span class="caps" id="mealsDayHeading" style="color:var(--ink);">SAT DEC 20</span>
+                      <div style="display:flex;align-items:center;gap:5px;">
+                        <button class="f-pill active" id="mealsTodayBtn" style="display:none;padding:2px 7px;font-size:8.5px;" onclick="shiftMealDay(0, true)">↩ TODAY</button>
+                        <button class="mini-ico-btn" aria-label="Next day" id="mealsNextDayBtn" onclick="shiftMealDay(1)">›</button>
                       </div>
                     </div>
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+                      <div id="mealsBigKcal" style="font-size:21px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;">880 <small style="font-size:11px;color:var(--dim);font-weight:500;">kcal left</small></div>
+                      <button class="slider-flip" id="mealsFlipBtn" aria-label="Toggle Left or Logged" onclick="toggleFuelMode()">⇄</button>
+                    </div>
+                    <div class="bar-track" style="margin:4px 0 8px;"><div class="bar-fill" id="mealsCalBar" style="width:37%;"></div></div>
+                    <div class="macro-row" id="mealsMacroRow"></div>
                   </div>
 
                   <div class="app-card">
-                    <div class="caps" style="margin-bottom:5px;">TODAY'S LOG</div>
-                    <div id="fuelMealsList"></div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                      <span class="caps">LOGGED BY TIME</span>
+                      <button class="dock-wk" onclick="openFoodSearchSheet()">+ SEARCH 420 FOODS</button>
+                    </div>
+                    <div id="mealsLogList"></div>
                   </div>
                 </div>
               </div>
@@ -809,24 +916,27 @@
               </div>
             </div>
 
-            <!-- iOS TAB BAR + HOME INDICATOR -->
+            <!-- REAL 5-SLOT FLOATING PLATES DOCK + HOME INDICATOR -->
             <div class="ios-tabbar">
-              <button class="ios-tab active" id="tab-today" onclick="switchTab('today')">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span>Today</span>
-              </button>
-              <button class="ios-tab" id="tab-fuel" onclick="switchTab('fuel')">
-                <svg viewBox="0 0 24 24"><path d="M7 3v7a3 3 0 0 0 6 0V3M10 3v18M17 3v18M17 3c2 2 2 6 0 9"/></svg>
-                <span>Fuel</span>
-              </button>
-              <button class="ios-tab" id="tab-train" onclick="switchTab('train')">
-                <svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>
-                <span>Train</span>
-              </button>
-              <button class="ios-tab" id="tab-trends" onclick="switchTab('trends')">
-                <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
-                <span>Trends</span>
-              </button>
+              <div class="dock-capsule">
+                <button class="ios-tab active" id="tab-today" onclick="switchTab('today')">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>TODAY</span>
+                </button>
+                <button class="ios-tab" id="tab-meals" onclick="switchTab('meals')">
+                  <svg viewBox="0 0 24 24"><path d="M7 3v7a3 3 0 0 0 6 0V3M10 3v18M17 3v18M17 3c2 2 2 6 0 9"/></svg>
+                  <span>MEALS</span>
+                </button>
+                <button class="plus-fab" id="tab-plus" aria-label="Quick Add" title="Quick Add" onclick="openQuickAddSheet()">+</button>
+                <button class="ios-tab" id="tab-train" onclick="switchTab('train')">
+                  <svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>
+                  <span>TRAIN</span>
+                </button>
+                <button class="ios-tab" id="tab-trends" onclick="switchTab('trends')">
+                  <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+                  <span>TRENDS</span>
+                </button>
+              </div>
               <div class="home-indicator"></div>
             </div>
           </div>
@@ -834,14 +944,14 @@
       </div>
     </div>
 
-    <!-- CLEAN, DIRECT HERO COPY -->
+    <!-- CLEAN, DIRECT ONE-LINER HERO COPY -->
     <div class="hero-copy">
       <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Private by design · Native iOS</div>
       <h1>Lift &amp; macro tracking that stays <span class="accent">100% yours.</span></h1>
       <ul class="hero-bullets">
-        <li><strong>360° 3D muscle atlas:</strong> Spin the figure, tap any of 26 muscles, and jump straight to its PR workout.</li>
-        <li><strong>All-in-one calm log:</strong> Workouts, food logging with open nutrition data, and weight trends in one app.</li>
-        <li><strong>Strictly private:</strong> No account required, no ads, no subscriptions, and zero tracking.</li>
+        <li><strong>360° 3D muscle atlas</strong> across 26 muscle groups.</li>
+        <li><strong>302 exercises &amp; open food data</strong> built in offline.</li>
+        <li><strong>Strictly private:</strong> no ads, no accounts, zero tracking.</li>
       </ul>
 
       <div class="cta-row">
@@ -852,28 +962,28 @@
         <a class="btn-ghost" href="#contact">Try on iPhone (TestFlight)</a>
       </div>
 
-      <div class="try-label">Try a flow in the simulator →</div>
+      <div class="try-label">Try the live app on the left →</div>
       <div class="quick-actions">
         <button class="q-chip" onclick="jumpDemo('spin')">↻ Full 360° Spin</button>
         <button class="q-chip" onclick="jumpDemo('frontDelts')">Tap Front Delts PR</button>
-        <button class="q-chip" onclick="jumpDemo('lats')">Flip Back → Tap Lats</button>
-        <button class="q-chip" onclick="jumpDemo('voice')">Voice-Log a Meal</button>
-        <button class="q-chip" onclick="jumpDemo('train')">Swipe Train Weeks</button>
+        <button class="q-chip" onclick="jumpDemo('exercises')">Browse 302 Exercises</button>
+        <button class="q-chip" onclick="jumpDemo('search')">+ Search 420 Foods</button>
+        <button class="q-chip" onclick="jumpDemo('workout')">Start Live Workout</button>
         <button class="q-chip" onclick="jumpDemo('trends')">Scrub Weight Trend</button>
       </div>
 
       <div class="trust-strip">
         <div class="trust-item">
           <strong>On-device first</strong>
-          <span>Your meals, lifts, and weight live on your iPhone, not our servers.</span>
+          <span>Stored locally on iPhone.</span>
         </div>
         <div class="trust-item">
           <strong>Zero tracking</strong>
-          <span>No ads, no analytics SDKs, no selling your health data.</span>
+          <span>No ads or analytics SDKs.</span>
         </div>
         <div class="trust-item">
           <strong>Bring your own AI</strong>
-          <span>Use your own Claude, OpenAI, or Gemini key with zero middleman.</span>
+          <span>Direct key, no proxy.</span>
         </div>
       </div>
     </div>
@@ -891,17 +1001,17 @@
         <span class="p-tag">01 / LOCAL STORAGE</span>
         <h3>No account required</h3>
         <ul class="card-bullets">
-          <li><strong>Local by default:</strong> Every workout, meal, and weigh-in stays on your iPhone.</li>
-          <li><strong>On-device Apple Health:</strong> Syncs weight and workouts without touching a server.</li>
+          <li><strong>Local first:</strong> Workouts, meals, and weight stay on iPhone.</li>
+          <li><strong>On-device Health:</strong> Apple Health syncs without servers.</li>
         </ul>
       </div>
 
       <div class="privacy-card highlight">
         <span class="p-tag">02 / ZERO TELEMETRY</span>
-        <h3>Zero ads. Zero analytics SDKs.</h3>
+        <h3>Zero ads. Zero analytics.</h3>
         <ul class="card-bullets">
-          <li><strong>Zero tracking:</strong> No ad networks, no analytics SDKs, no data brokers.</li>
-          <li><strong>Zero subscriptions:</strong> Health logs are never monetized or locked behind paywalls.</li>
+          <li><strong>Zero tracking:</strong> No ad networks or data brokers.</li>
+          <li><strong>Zero paywalls:</strong> Your health logs are never monetized.</li>
         </ul>
       </div>
 
@@ -909,17 +1019,17 @@
         <span class="p-tag">03 / DIRECT AI (BYOK)</span>
         <h3>Bring your own AI key</h3>
         <ul class="card-bullets">
-          <li><strong>Zero middleman:</strong> Connect your own Anthropic, OpenAI, or Gemini key in iOS Keychain.</li>
-          <li><strong>Completely optional:</strong> Meal photo and voice parsing go straight from your phone to your provider.</li>
+          <li><strong>Zero middleman:</strong> Claude, OpenAI, or Gemini key in Keychain.</li>
+          <li><strong>100% optional:</strong> Requests go straight to your provider.</li>
         </ul>
       </div>
 
       <div class="privacy-card">
-        <span class="p-tag">04 / FULL EXIT CONTROL</span>
-        <h3>Optional encrypted backup &amp; 1-tap delete</h3>
+        <span class="p-tag">04 / EXIT CONTROL</span>
+        <h3>Optional backup &amp; 1-tap delete</h3>
         <ul class="card-bullets">
-          <li><strong>Optional Sign in with Apple:</strong> Enable encrypted backup only if you want device restore.</li>
-          <li><strong>Leave cleanly anytime:</strong> Export full JSON history or delete your cloud account in one tap.</li>
+          <li><strong>Optional sync:</strong> Sign in with Apple only for cloud restore.</li>
+          <li><strong>Clean exit:</strong> Full JSON export or 1-tap cloud deletion.</li>
         </ul>
       </div>
     </div>
@@ -946,10 +1056,10 @@
       <div style="display:flex;flex-direction:column;gap:12px;">
         <h3 style="font-size:20px;letter-spacing:-0.02em;">What I focused on</h3>
         <ul class="design-list">
-          <li><strong>Visual anatomy over spreadsheets:</strong> Spin Male or Female 3D figures across 26 muscles, tap for PRs, and open the source workout with zero layout jump.</li>
-          <li><strong>Open nutrition data:</strong> Built on public USDA and Open Food Facts with clean search, voice dictation, and quick calorie entry.</li>
-          <li><strong>One-tap remaining vs. logged:</strong> Flip every calorie and macro bar between what is left today and what is logged.</li>
-          <li><strong>Instant sample mode:</strong> TestFlight opens with one-tap "Try with Sample Data" so anyone can explore in seconds.</li>
+          <li><strong>3D anatomy over tables:</strong> Tap 26 muscles to open PR workouts.</li>
+          <li><strong>302 offline exercises:</strong> Live search, muscle filters, and cues.</li>
+          <li><strong>Open nutrition data:</strong> Clean USDA search, voice, and quick kcal.</li>
+          <li><strong>Instant sample mode:</strong> Try every screen without sign-in.</li>
         </ul>
       </div>
     </div>
@@ -962,8 +1072,8 @@
         <div class="caps" style="color:var(--gold);margin-bottom:6px;">TRY ON IPHONE</div>
         <h2>Test Plates on your own iPhone via TestFlight.</h2>
         <ul class="card-bullets" style="margin-top:10px;">
-          <li><strong>One-tap "Try with Sample Data":</strong> Explore every screen on launch with zero sign-in.</li>
-          <li><strong>Direct invite:</strong> Email Rohil for TestFlight access or to talk product &amp; design.</li>
+          <li><strong>Sample data built in:</strong> Try every screen on launch, zero sign-in.</li>
+          <li><strong>Direct invite:</strong> Email Rohil for TestFlight access.</li>
         </ul>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
@@ -975,7 +1085,7 @@
   </section>
 
   <footer>
-    <div>Designed &amp; directed by <strong>Rohil Gupta</strong> · Plates 1.0</div>
+    <div>Designed by <strong>Rohil Gupta</strong> · Plates 1.0</div>
     <div style="display:flex;gap:18px;">
       <a href="mailto:rohilvg@gmail.com">rohilvg@gmail.com</a>
       <a href="https://github.com/rohilG" target="_blank" rel="noopener">GitHub</a>
@@ -1069,12 +1179,37 @@ const state = {
   lastHitSide: null,
   selectedMuscle: null,
   showLeft: true,
-  meals: [
-    { name: "Greek yogurt, berries & granola", meal: "Breakfast", kcal: 460, p: 42, c: 52, f: 9, fib: 8 },
-    { name: "Grilled chicken & jasmine rice bowl", meal: "Lunch", kcal: 740, p: 64, c: 78, f: 18, fib: 9 },
-    { name: "Whey isolate & banana shake", meal: "Snack", kcal: 320, p: 34, c: 38, f: 3, fib: 4 }
+  mealDayOffset: 0,
+  mealsByDay: {
+    "0": [
+      { id: 1, name: "Greek yogurt, berries & granola", time: "8:15 AM", kcal: 460, p: 42, c: 52, f: 9, fib: 8 },
+      { id: 2, name: "Grilled chicken & jasmine rice bowl", time: "12:40 PM", kcal: 740, p: 64, c: 78, f: 18, fib: 9 },
+      { id: 3, name: "Whey isolate & banana shake", time: "4:10 PM", kcal: 320, p: 34, c: 38, f: 3, fib: 4 }
+    ],
+    "-1": [
+      { id: 11, name: "Eggs, sourdough & avocado", time: "8:30 AM", kcal: 610, p: 36, c: 44, f: 31, fib: 9 },
+      { id: 12, name: "Ground beef & sweet potato bowl", time: "1:15 PM", kcal: 840, p: 62, c: 74, f: 29, fib: 10 },
+      { id: 13, name: "Atlantic salmon, rice & broccoli", time: "7:20 PM", kcal: 910, p: 78, c: 82, f: 26, fib: 11 }
+    ],
+    "-2": [
+      { id: 21, name: "Rolled oats, whey & blueberries", time: "7:50 AM", kcal: 540, p: 46, c: 68, f: 8, fib: 10 },
+      { id: 22, name: "Turkey breast & quinoa bowl", time: "1:05 PM", kcal: 780, p: 68, c: 76, f: 18, fib: 9 },
+      { id: 23, name: "Chicken thigh pasta & spinach", time: "7:40 PM", kcal: 970, p: 72, c: 98, f: 28, fib: 8 }
+    ]
+  },
+  savedMeals: [
+    { name: "Grilled chicken & jasmine rice bowl", kcal: 740, p: 64, c: 78, f: 18, fib: 9 },
+    { name: "Whey isolate & banana shake", kcal: 320, p: 34, c: 38, f: 3, fib: 4 },
+    { name: "Greek yogurt, berries & granola", kcal: 460, p: 42, c: 52, f: 9, fib: 8 },
+    { name: "Rolled oats, whey & blueberries", kcal: 540, p: 46, c: 68, f: 8, fib: 10 }
   ],
-  demoMealLogged: false,
+  exercises: [],
+  foods: [],
+  exQuery: "",
+  exGroup: "All",
+  foodQuery: "",
+  liveWorkout: null,
+  liveWorkoutTimer: null,
   voiceTimer: null,
   spinTimer: null,
   trainSub: "today",
@@ -1085,9 +1220,41 @@ const state = {
   tourTimers: []
 };
 
+const EXERCISE_PRS = {
+  "Incline Bench Press": "195 × 5",
+  "Barbell Bench Press": "225 × 5",
+  "Back Squat": "275 × 5",
+  "Barbell Back Squat": "275 × 5",
+  "Romanian Deadlift": "245 × 6",
+  "Pull-up": "+45 × 6",
+  "Weighted Pull-up": "+45 × 6",
+  "Hip Thrust": "295 × 8",
+  "Barbell Row": "195 × 8",
+  "Cable Crunch": "85 × 14",
+  "Standing Calf Raise": "180 × 12",
+  "Lateral Raise": "30 × 12",
+  "Barbell Shrug": "245 × 10",
+  "EZ-Bar Curl": "95 × 8"
+};
+
 const GOALS = { kcal: 2400, p: 185, c: 245, f: 72, fib: 30 };
 
+async function loadRealCatalogs() {
+  try {
+    const [exRes, fdRes] = await Promise.all([
+      fetch("assets/exercises.json"),
+      fetch("assets/foods.json")
+    ]);
+    if (exRes.ok) state.exercises = await exRes.json();
+    if (fdRes.ok) state.foods = await fdRes.json();
+    if (state.trainSub === "exercises") renderTrain();
+  } catch (err) {
+    console.warn("Catalog load warning:", err);
+  }
+}
+
 window.addEventListener("load", () => {
+  loadRealCatalogs();
   const urls = [];
   for (let i = 1; i < 36; i++) urls.push(`assets/male_turn_${String(i).padStart(2, "0")}.webp`);
   for (let i = 0; i < 18; i++) urls.push(`assets/female_turn_${String(i).padStart(2, "0")}.webp`);
@@ -1261,45 +1428,113 @@ function animateFull360() {
   });
 })();
 
-function getTotals() {
-  return state.meals.reduce((a, m) => ({
-    kcal: a.kcal + m.kcal, p: a.p + m.p, c: a.c + m.c, f: a.f + m.f, fib: a.fib + m.fib
+function getMeals(dayOffset = 0) {
+  return state.mealsByDay[String(dayOffset)] || [];
+}
+
+function getTotals(dayOffset = 0) {
+  return getMeals(dayOffset).reduce((a, m) => ({
+    kcal: a.kcal + m.kcal, p: a.p + m.p, c: a.c + m.c, f: a.f + m.f, fib: a.fib + (m.fib || 0)
   }), { kcal: 0, p: 0, c: 0, f: 0, fib: 0 });
 }
 
-function renderMacros() {
-  const t = getTotals();
-  const left = state.showLeft;
-  document.getElementById("calLabel").textContent = left ? "CALORIES LEFT" : "CALORIES LOGGED";
-  const dispKcal = left ? Math.max(0, GOALS.kcal - t.kcal) : t.kcal;
-  document.getElementById("calVal").innerHTML = `${dispKcal.toLocaleString()} <small>/ ${GOALS.kcal.toLocaleString()}</small>`;
-  const paceEl = document.getElementById("paceTag");
-  const isTarget = GOALS.kcal - t.kcal <= 400 && t.kcal <= GOALS.kcal;
-  paceEl.textContent = t.kcal > GOALS.kcal ? "OVER" : (isTarget ? "ON TARGET" : "ON PACE");
-  paceEl.classList.toggle("gold", isTarget || t.kcal > GOALS.kcal);
-  const pct = left ? Math.max(4, Math.min(100, ((GOALS.kcal - t.kcal) / GOALS.kcal) * 100)) : Math.min(100, (t.kcal / GOALS.kcal) * 100);
-  document.getElementById("calBar").style.width = `${pct}%`;
-  document.getElementById("fuelFlipBtn").classList.toggle("logged", !left);
+function nowTimeStr() {
+  return "6:25 PM";
+}
 
+function addMealToToday(entry) {
+  state.mealsByDay["0"].unshift({
+    id: Date.now() + Math.random(),
+    name: entry.name,
+    time: entry.time || nowTimeStr(),
+    kcal: Math.round(entry.kcal),
+    p: Math.round(entry.p),
+    c: Math.round(entry.c),
+    f: Math.round(entry.f),
+    fib: Math.round(entry.fib || 2)
+  });
+  state.mealDayOffset = 0;
+  renderMacros();
+  renderTodayRings();
+}
+
+function repeatMeal(id) {
+  const m = getMeals(state.mealDayOffset).find(x => x.id === id);
+  if (!m) return;
+  addMealToToday({ ...m, time: "Just now" });
+}
+
+function deleteMeal(id) {
+  const key = String(state.mealDayOffset);
+  state.mealsByDay[key] = (state.mealsByDay[key] || []).filter(x => x.id !== id);
+  renderMacros();
+  renderTodayRings();
+}
+
+function shiftMealDay(delta, reset = false) {
+  if (reset) state.mealDayOffset = 0;
+  else state.mealDayOffset = Math.max(-2, Math.min(0, state.mealDayOffset + delta));
+  renderMacros();
+}
+
+function buildMacroBoxes(t, left) {
   const items = [
     ["PRO", t.p, GOALS.p], ["CARB", t.c, GOALS.c], ["FAT", t.f, GOALS.f], ["FIBER", t.fib, GOALS.fib]
   ];
-  document.getElementById("macroRow").innerHTML = items.map(([lbl, val, g]) => {
+  return items.map(([lbl, val, g]) => {
     const over = val > g;
     const shown = left ? (over ? `+${val - g}g` : `${g - val}g`) : `${val}g`;
     const w = left ? (over ? 100 : Math.max(6, ((g - val) / g) * 100)) : Math.min(100, (val / g) * 100);
     return `<div class="m-box"><div class="m-top"><span>${lbl}</span><strong class="${over && left ? 'over' : ''}">${shown}</strong></div><div class="m-track"><div class="${over ? 'over' : ''}" style="width:${w}%"></div></div></div>`;
   }).join("");
+}
 
-  document.getElementById("fuelSub").textContent = `${t.kcal.toLocaleString()} kcal logged · ${t.p}g protein`;
-  document.getElementById("fuelMealsList").innerHTML = state.meals.map(m => `
+function renderMacros() {
+  const t0 = getTotals(0);
+  const left = state.showLeft;
+
+  // Today tab synced bar
+  document.getElementById("calLabel").textContent = left ? "CALORIES LEFT" : "CALORIES LOGGED";
+  const dispKcal = left ? Math.max(0, GOALS.kcal - t0.kcal) : t0.kcal;
+  document.getElementById("calVal").innerHTML = `${dispKcal.toLocaleString()} <small>/ ${GOALS.kcal.toLocaleString()}</small>`;
+  const paceEl = document.getElementById("paceTag");
+  const isTarget = GOALS.kcal - t0.kcal <= 400 && t0.kcal <= GOALS.kcal;
+  paceEl.textContent = t0.kcal > GOALS.kcal ? "OVER" : (isTarget ? "ON TARGET" : "ON PACE");
+  paceEl.classList.toggle("gold", isTarget || t0.kcal > GOALS.kcal);
+  const pct = left ? Math.max(4, Math.min(100, ((GOALS.kcal - t0.kcal) / GOALS.kcal) * 100)) : Math.min(100, (t0.kcal / GOALS.kcal) * 100);
+  document.getElementById("calBar").style.width = `${pct}%`;
+  document.getElementById("fuelFlipBtn").classList.toggle("logged", !left);
+  document.getElementById("macroRow").innerHTML = buildMacroBoxes(t0, left);
+
+  // Meals tab synced to selected day offset
+  const dayLabels = { "0": "SAT DEC 20", "-1": "FRI DEC 19", "-2": "THU DEC 18" };
+  const tm = getTotals(state.mealDayOffset);
+  const list = getMeals(state.mealDayOffset);
+  document.getElementById("mealsDayHeading").textContent = dayLabels[String(state.mealDayOffset)] || "TODAY";
+  document.getElementById("mealsTodayBtn").style.display = state.mealDayOffset === 0 ? "none" : "inline-block";
+  document.getElementById("mealsNextDayBtn").style.opacity = state.mealDayOffset === 0 ? "0.35" : "1";
+  document.getElementById("mealsSub").textContent = `${list.length} ${list.length === 1 ? "meal" : "meals"} logged · ${tm.kcal.toLocaleString()} kcal`;
+  const mDisp = left ? Math.abs(GOALS.kcal - tm.kcal) : tm.kcal;
+  const mOver = tm.kcal > GOALS.kcal;
+  const mUnit = left ? (mOver ? "kcal over" : "kcal left") : `/ ${GOALS.kcal.toLocaleString()} kcal`;
+  document.getElementById("mealsBigKcal").innerHTML = `${mDisp.toLocaleString()} <small style="font-size:11px;color:var(--dim);font-weight:500;">${mUnit}</small>`;
+  const mpct = left ? Math.max(4, Math.min(100, ((GOALS.kcal - tm.kcal) / GOALS.kcal) * 100)) : Math.min(100, (tm.kcal / GOALS.kcal) * 100);
+  document.getElementById("mealsCalBar").style.width = `${mpct}%`;
+  document.getElementById("mealsFlipBtn").classList.toggle("logged", !left);
+  document.getElementById("mealsMacroRow").innerHTML = buildMacroBoxes(tm, left);
+
+  document.getElementById("mealsLogList").innerHTML = list.length ? list.map(m => `
     <div class="meal-item">
-      <div>
+      <div style="min-width:0;">
         <div class="meal-name">${m.name}</div>
-        <div class="meal-mac">${m.meal} · P ${m.p}g · C ${m.c}g · F ${m.f}g</div>
+        <div class="meal-mac">${m.time} · P ${m.p}g · C ${m.c}g · F ${m.f}g</div>
       </div>
-      <div class="meal-kcal">${m.kcal} kcal</div>
-    </div>`).join("");
+      <div class="meal-acts">
+        <span class="meal-kcal">${m.kcal}</span>
+        <button class="mini-ico-btn" title="Repeat to Today" onclick="repeatMeal(${m.id})">↻</button>
+        <button class="mini-ico-btn" title="Delete" onclick="deleteMeal(${m.id})">×</button>
+      </div>
+    </div>`).join("") : `<div style="font-size:11.5px;color:var(--dim);padding:10px 0;">No meals logged for this day.</div>`;
 }
 
 function toggleFuelMode() { state.showLeft = !state.showLeft; renderMacros(); }
@@ -1309,9 +1544,9 @@ function renderTodayRings() {
     { l: "M", n: 15, hit: true, tr: true, kcal: 2340, wk: "Pull Hypertrophy" },
     { l: "T", n: 16, hit: true, tr: false, kcal: 2380, wk: "Rest Day" },
     { l: "W", n: 17, hit: true, tr: true, kcal: 2410, wk: "Lower Strength" },
-    { l: "T", n: 18, hit: true, tr: false, kcal: 2290, wk: "Rest Day" },
-    { l: "F", n: 19, hit: true, tr: true, kcal: 2360, wk: "Upper Push" },
-    { l: "S", n: 20, hit: false, tr: false, today: true, kcal: getTotals().kcal, wk: "Planned · Lower Hypertrophy" },
+    { l: "T", n: 18, hit: true, tr: false, kcal: getTotals(-2).kcal, wk: "Rest Day" },
+    { l: "F", n: 19, hit: true, tr: true, kcal: getTotals(-1).kcal, wk: "Upper Push" },
+    { l: "S", n: 20, hit: getTotals(0).kcal >= 2100, tr: false, today: true, kcal: getTotals(0).kcal, wk: "Planned · Lower Hypertrophy" },
     { l: "S", n: 21, hit: false, tr: false, kcal: 0, wk: "Rest Day" }
   ];
   const dbIcon = `<svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 7v10M18 7v10M6 12h12"/></svg>`;
@@ -1324,43 +1559,6 @@ function renderTodayRings() {
       </span>
     </button>`).join("");
   window._weekDays = days;
-}
-
-function runVoiceDictationDemo() {
-  if (state.voiceTimer) { clearInterval(state.voiceTimer); state.voiceTimer = null; }
-  const box = document.getElementById("voiceBox");
-  const st = document.getElementById("voiceState");
-  const txt = document.getElementById("voiceText");
-  const row = document.getElementById("voiceConfirmRow");
-  const btn = document.getElementById("voiceCommitBtn");
-  box.classList.add("show");
-  row.style.display = "none";
-  st.textContent = "ON-DEVICE VOICE · STREAMING";
-  txt.textContent = "";
-  const words = "Two scoops whey isolate, a banana, and a bowl of rolled oats with cinnamon.".split(" ");
-  let i = 0;
-  state.voiceTimer = setInterval(() => {
-    txt.textContent += (i > 0 ? " " : "") + words[i];
-    i++;
-    if (i >= words.length) {
-      clearInterval(state.voiceTimer); state.voiceTimer = null;
-      st.textContent = "PARSED · PUBLIC USDA NUTRITION DATA";
-      btn.textContent = state.demoMealLogged ? "ALREADY LOGGED ✓" : "LOG MEAL";
-      row.style.display = "flex";
-    }
-  }, 75);
-}
-
-function commitDemoMeal() {
-  if (!state.demoMealLogged) {
-    state.demoMealLogged = true;
-    state.meals.unshift({ name: "Whey isolate, banana & rolled oats", meal: "Dinner · Voice", kcal: 540, p: 52, c: 64, f: 7, fib: 7 });
-    renderMacros();
-    renderTodayRings();
-    document.getElementById("voiceState").textContent = "LOGGED ✓ · TODAY MACROS UPDATED LIVE";
-    document.getElementById("voiceConfirmRow").style.display = "none";
-    document.getElementById("voiceBtnLabel").textContent = "Replay Voice Dictation Demo";
-  }
 }
 
 const TRAIN_WEEKS = {
@@ -1433,17 +1631,24 @@ function renderTrain() {
     return;
   }
   if (state.trainSub === "exercises") {
-    const exs = [
-      ["Barbell Incline Bench Press", "Upper Chest · Front Delts · Triceps", "195×5"],
-      ["Barbell Back Squat", "Quads · Glute Max · Lower Back", "275×5"],
-      ["Weighted Pull-Up", "Lats · Mid Back · Biceps", "+45×6"],
-      ["Hip Thrust", "Glute Max · Hamstrings", "295×8"],
-      ["Barbell RDL", "Hamstrings · Glute Max · Lower Back", "245×6"],
-      ["EZ-Bar Bicep Curl", "Biceps · Forearms", "95×8"]
-    ];
-    body.innerHTML = `<div class="app-card"><div class="caps" style="margin-bottom:6px;">OFFLINE EXERCISE LIBRARY</div>${
-      exs.map(([n, m, pr]) => `<div class="meal-item"><div><div class="meal-name">${n}</div><div class="meal-mac">${m}</div></div><div class="meal-kcal">${pr}</div></div>`).join("")
-    }</div>`;
+    const groups = ["All", "Legs", "Back", "Core", "Arms", "Chest", "Shoulders", "Mobility"];
+    const totalCount = state.exercises.length || 302;
+    body.innerHTML = `
+      <input class="sim-search" id="exSearchInput" type="search" placeholder="Search ${totalCount} exercises (e.g. squat, curl, cable)..." value="${state.exQuery.replace(/"/g, "&quot;")}" oninput="state.exQuery=this.value; renderExerciseResults()" />
+      <div class="filter-pills">
+        ${groups.map(g => {
+          const cnt = g === "All" ? totalCount : state.exercises.filter(e => e.g === g).length;
+          return `<button class="f-pill ${state.exGroup === g ? "active" : ""}" onclick="state.exGroup='${g}'; renderTrain()">${g}${cnt ? ` (${cnt})` : ""}</button>`;
+        }).join("")}
+      </div>
+      <div class="app-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="caps" id="exCountLabel">LOADING ${totalCount} EXERCISES</span>
+          <span class="caps" style="color:var(--gold);">TAP FOR CUES</span>
+        </div>
+        <div class="ex-lib-list" id="exResultsList"></div>
+      </div>`;
+    renderExerciseResults();
     return;
   }
 
@@ -1458,7 +1663,7 @@ function renderTrain() {
       <div class="caps" style="color:var(--gold);">${kicker}</div>
       <div style="font-size:17.5px;font-weight:700;margin:3px 0 2px;">${w.title}</div>
       <div style="font-size:11px;color:var(--dim);margin-bottom:10px;">${sub}</div>
-      <button class="voice-btn" style="padding:8.5px;font-size:11.5px;" onclick="openWorkoutSheet('${sel.wk}')">${sel.done ? "View Logged Exercises ›" : "Preview Planned Workout ›"}</button>`;
+      <button class="voice-btn" style="padding:8.5px;font-size:11.5px;" onclick="${sel.done ? `openWorkoutSheet('${sel.wk}')` : `startLiveWorkout('${sel.wk}')`}">${sel.done ? "View Logged Exercises ›" : "Start Workout ›"}</button>`;
   })() : `
     <div class="caps" style="color:var(--gold);">DEC ${sel.n}</div>
     <div style="font-size:17.5px;font-weight:700;margin:3px 0 2px;">Rest Day</div>
@@ -1504,6 +1709,52 @@ function renderTrain() {
         <div><div class="meal-name">Pull Hypertrophy</div><div class="meal-mac">Mon Dec 15 · 17 sets · 52 min</div></div><span style="color:var(--gold);">›</span>
       </div>
     </div>`;
+}
+
+function renderExerciseResults() {
+  const listEl = document.getElementById("exResultsList");
+  const countEl = document.getElementById("exCountLabel");
+  if (!listEl || !countEl) return;
+  const q = state.exQuery.trim().toLowerCase();
+  const matches = state.exercises.filter(e => {
+    if (state.exGroup !== "All" && e.g !== state.exGroup) return false;
+    if (!q) return true;
+    return e.n.toLowerCase().includes(q) || e.p.toLowerCase().includes(q) || e.eq.toLowerCase().includes(q) || e.g.toLowerCase().includes(q);
+  });
+  countEl.textContent = `${matches.length} OF ${state.exercises.length} EXERCISES`;
+  listEl.innerHTML = matches.length ? matches.map(e => {
+    const idx = state.exercises.indexOf(e);
+    const pr = EXERCISE_PRS[e.n];
+    return `
+      <button class="ex-lib-row" onclick="openExerciseDetailSheet(${idx})">
+        <div style="min-width:0;">
+          <div class="meal-name">${e.n}</div>
+          <div class="meal-mac">${e.p} · ${e.eq}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          ${pr ? `<span class="meal-kcal">${pr}</span>` : `<span style="color:var(--dim);font-size:12px;">›</span>`}
+        </div>
+      </button>`;
+  }).join("") : `<div style="font-size:11.5px;color:var(--dim);padding:8px 0;">No exercises match "${state.exQuery}".</div>`;
+}
+
+function openExerciseDetailSheet(idx) {
+  const e = state.exercises[idx];
+  if (!e) return;
+  const pr = EXERCISE_PRS[e.n];
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">${e.g.toUpperCase()} · ${e.eq.toUpperCase()}</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div style="font-size:17.5px;font-weight:700;margin-bottom:4px;">${e.n}</div>
+    <div style="font-size:11px;color:var(--dim);margin-bottom:10px;">
+      Primary: <strong style="color:var(--ink);">${e.p}</strong>${e.s && e.s.length ? ` · Secondary: ${e.s.join(", ")}` : ""}
+    </div>
+    ${pr ? `<div class="ex-row"><span class="ex-name">All-Time PR</span><span class="ex-sets">${pr}</span></div>` : ""}
+    <div class="caps" style="margin:10px 0 6px;color:var(--gold);">FORM CUES</div>
+    ${(e.c || []).map(c => `<div style="font-size:11.5px;color:#b7b1a6;line-height:1.45;padding:4px 0 4px 10px;border-left:2px solid var(--gold-border);margin-bottom:5px;">${c}</div>`).join("")}`;
+  document.getElementById("phoneSheet").classList.add("open");
 }
 
 function shiftTrainWeek(delta, reset = false) {
@@ -1625,11 +1876,354 @@ function scrubChart(e) {
 
 function switchTab(tab) {
   state.tab = tab;
-  ["today","fuel","train","trends"].forEach(t => {
+  ["today","meals","train","trends"].forEach(t => {
     document.getElementById("pane-" + t).classList.toggle("active", t === tab);
     document.getElementById("tab-" + t).classList.toggle("active", t === tab);
   });
   closePhoneSheet();
+}
+
+/* =========================================================
+   REAL (+) QUICK ADD SHEET (LOGCHOOSER), FOOD SEARCH,
+   DESCRIBE, QUICK KCAL, WEIGHT, MONTH CALENDAR, LIVE WORKOUT
+   ========================================================= */
+function openQuickAddSheet(step = "main") {
+  const card = document.getElementById("sheetCard");
+  if (step === "workout") {
+    card.innerHTML = `
+      <div class="sheet-head">
+        <button class="sheet-done" onclick="openQuickAddSheet('main')">‹ BACK</button>
+        <span class="caps">START WORKOUT</span>
+        <button class="sheet-done" onclick="closePhoneSheet()">✕</button>
+      </div>
+      <button class="voice-btn" style="margin-bottom:8px;justify-content:space-between;padding:12px 14px;" onclick="startLiveWorkout('lower_hypertrophy')">
+        <span>Planned · Lower Hypertrophy</span><span>START ›</span>
+      </button>
+      <div class="ex-row" style="cursor:pointer;" onclick="startLiveWorkout('upper_push')"><span class="ex-name">Upper Push</span><span class="ex-sets">6 exercises ›</span></div>
+      <div class="ex-row" style="cursor:pointer;" onclick="startLiveWorkout('pull_hypertrophy')"><span class="ex-name">Pull Hypertrophy</span><span class="ex-sets">6 exercises ›</span></div>
+      <div class="ex-row" style="cursor:pointer;" onclick="startLiveWorkout('lower_strength')"><span class="ex-name">Lower Strength</span><span class="ex-sets">5 exercises ›</span></div>`;
+    document.getElementById("phoneSheet").classList.add("open");
+    return;
+  }
+
+  card.innerHTML = `
+    <div class="sheet-head">
+      <span style="width:28px;"></span>
+      <span class="caps" style="color:var(--ink);font-size:11px;letter-spacing:0.18em;">QUICK ADD</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">✕</button>
+    </div>
+    <div class="qa-hero-grid">
+      <button class="qa-hero-btn gold" onclick="openDescribeSheet()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        CAMERA
+      </button>
+      <button class="qa-hero-btn outline" onclick="openQuickAddSheet('workout')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>
+        WORKOUT
+      </button>
+    </div>
+    <div class="qa-circles">
+      <button class="qa-circ-btn" onclick="openBarcodeSheet()">
+        <span class="qa-circ-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg></span>
+        <span class="qa-circ-lbl">BARCODE</span>
+      </button>
+      <button class="qa-circ-btn" onclick="openFoodSearchSheet()">
+        <span class="qa-circ-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+        <span class="qa-circ-lbl">SEARCH</span>
+      </button>
+      <button class="qa-circ-btn" onclick="openSavedMealsSheet()">
+        <span class="qa-circ-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg></span>
+        <span class="qa-circ-lbl">SAVED</span>
+      </button>
+      <button class="qa-circ-btn" onclick="openLogWeightSheet()">
+        <span class="qa-circ-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M12 10l2-2"/></svg></span>
+        <span class="qa-circ-lbl">WEIGHT</span>
+      </button>
+    </div>
+    <button class="today-wk-row" style="width:100%;margin-bottom:8px;" onclick="openQuickKcalSheet()">
+      <span class="caps" style="color:var(--ink);">QUICK ADD CALORIES / MACROS</span>
+      <span style="color:var(--gold);font-weight:700;">›</span>
+    </button>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function openFoodSearchSheet(prefill = "") {
+  state.foodQuery = prefill;
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <button class="sheet-done" onclick="openQuickAddSheet('main')">‹ BACK</button>
+      <span class="caps" style="color:var(--ink);">SEARCH FOODS</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div class="search-action-grid">
+      <button class="sa-card gold" onclick="openDescribeSheet()">
+        <span class="sa-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <div><div class="sa-t">Describe</div><div class="sa-s">Type or speak</div></div>
+      </button>
+      <button class="sa-card ink" onclick="openQuickKcalSheet()">
+        <span class="sa-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+        <div><div class="sa-t">Quick kcal</div><div class="sa-s">Calories &amp; macros</div></div>
+      </button>
+    </div>
+    <input class="sim-search" id="foodSearchInput" type="search" placeholder="Search 420 foods (banana, chicken, salmon)..." value="${prefill.replace(/"/g, "&quot;")}" oninput="state.foodQuery=this.value; renderFoodSearchResults()" />
+    <div class="ex-lib-list" id="foodSearchResults" style="margin-top:8px;"></div>`;
+  document.getElementById("phoneSheet").classList.add("open");
+  renderFoodSearchResults();
+  setTimeout(() => document.getElementById("foodSearchInput")?.focus(), 120);
+}
+
+function renderFoodSearchResults() {
+  const box = document.getElementById("foodSearchResults");
+  if (!box) return;
+  const q = state.foodQuery.trim().toLowerCase();
+  const src = state.foods.length ? state.foods : [
+    { n: "Banana", k: 89, p: 1.1, c: 22.8, f: 0.3, u: "1 medium", g: 118 },
+    { n: "Blueberries", k: 57, p: 0.7, c: 14.5, f: 0.3, u: "1 cup", g: 148 },
+    { n: "Chicken breast, grilled", k: 165, p: 31, c: 0, f: 3.6, u: "6 oz", g: 170 }
+  ];
+  const hits = (q ? src.filter(f => f.n.toLowerCase().includes(q)) : src).slice(0, 30);
+  box.innerHTML = hits.length ? hits.map(f => {
+    const idx = src.indexOf(f);
+    const mult = f.g / 100;
+    const kcal = Math.round(f.k * mult);
+    const p = Math.round(f.p * mult);
+    const c = Math.round(f.c * mult);
+    const fat = Math.round(f.f * mult);
+    return `
+      <button class="ex-lib-row" onclick="logSearchedFood(${idx})">
+        <div style="min-width:0;">
+          <div class="meal-name">${f.n}</div>
+          <div class="meal-mac">${kcal} kcal · ${f.u} (${f.g}g) · P ${p}g · C ${c}g · F ${fat}g</div>
+        </div>
+        <span class="dock-wk">+ LOG</span>
+      </button>`;
+  }).join("") : `<div style="font-size:11.5px;color:var(--dim);padding:8px 0;">No exact match. Tap Describe above to parse "${state.foodQuery}".</div>`;
+}
+
+function logSearchedFood(idx) {
+  const f = state.foods[idx];
+  if (!f) return;
+  const mult = f.g / 100;
+  addMealToToday({
+    name: `${f.n} (${f.u})`,
+    time: "Just now",
+    kcal: Math.round(f.k * mult),
+    p: Math.round(f.p * mult),
+    c: Math.round(f.c * mult),
+    f: Math.round(f.f * mult),
+    fib: 2
+  });
+  closePhoneSheet();
+  switchTab("meals");
+}
+
+function openDescribeSheet() {
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <button class="sheet-done" onclick="openFoodSearchSheet()">‹ BACK</button>
+      <span class="caps" style="color:var(--gold);">DESCRIBE MEAL</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <input class="sim-search" id="descInput" value="Two scoops whey isolate, a banana, and rolled oats" />
+    <div style="font-size:10.5px;color:var(--dim);margin:7px 0 10px;">Uses your own AI key in Keychain (zero proxy server).</div>
+    <button class="voice-btn" onclick="commitDescribedMeal()">Parse &amp; Log (540 kcal · P 52g)</button>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function commitDescribedMeal() {
+  const txt = document.getElementById("descInput")?.value?.trim() || "Whey isolate, banana & rolled oats";
+  addMealToToday({ name: txt.slice(0, 44), time: "Just now", kcal: 540, p: 52, c: 64, f: 7, fib: 7 });
+  closePhoneSheet();
+  switchTab("meals");
+}
+
+function openQuickKcalSheet() {
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <button class="sheet-done" onclick="openQuickAddSheet('main')">‹ BACK</button>
+      <span class="caps" style="color:var(--ink);">QUICK KCAL</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+      <div><div class="caps" style="margin-bottom:4px;">CALORIES</div><input class="sim-search" id="qkCal" type="number" value="350" /></div>
+      <div><div class="caps" style="margin-bottom:4px;">PROTEIN (G)</div><input class="sim-search" id="qkPro" type="number" value="35" /></div>
+      <div><div class="caps" style="margin-bottom:4px;">CARBS (G)</div><input class="sim-search" id="qkCarb" type="number" value="28" /></div>
+      <div><div class="caps" style="margin-bottom:4px;">FAT (G)</div><input class="sim-search" id="qkFat" type="number" value="10" /></div>
+    </div>
+    <button class="voice-btn" onclick="commitQuickKcal()">Add to Today's Log</button>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function commitQuickKcal() {
+  const kcal = Math.max(10, parseInt(document.getElementById("qkCal")?.value || "350", 10));
+  const p = Math.max(0, parseInt(document.getElementById("qkPro")?.value || "35", 10));
+  const c = Math.max(0, parseInt(document.getElementById("qkCarb")?.value || "28", 10));
+  const f = Math.max(0, parseInt(document.getElementById("qkFat")?.value || "10", 10));
+  addMealToToday({ name: "Quick add", time: "Just now", kcal, p, c, f, fib: 0 });
+  closePhoneSheet();
+  switchTab("meals");
+}
+
+function openSavedMealsSheet() {
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <button class="sheet-done" onclick="openQuickAddSheet('main')">‹ BACK</button>
+      <span class="caps" style="color:var(--gold);">SAVED MEALS</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    ${state.savedMeals.map((m, i) => `
+      <div class="ex-row">
+        <div>
+          <div class="ex-name">${m.name}</div>
+          <div class="meal-mac">${m.kcal} kcal · P ${m.p}g · C ${m.c}g · F ${m.f}g</div>
+        </div>
+        <button class="dock-wk" onclick="logSavedMeal(${i})">+ LOG</button>
+      </div>`).join("")}`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function logSavedMeal(i) {
+  const m = state.savedMeals[i];
+  if (!m) return;
+  addMealToToday({ ...m, time: "Just now" });
+  closePhoneSheet();
+  switchTab("meals");
+}
+
+function openBarcodeSheet() {
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <button class="sheet-done" onclick="openQuickAddSheet('main')">‹ BACK</button>
+      <span class="caps" style="color:var(--gold);">BARCODE SCAN</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div class="app-card" style="background:var(--phone);margin-bottom:10px;">
+      <div class="caps" style="color:var(--gold);margin-bottom:3px;">SCANNED · 081162002145</div>
+      <div style="font-size:14px;font-weight:700;">Fairlife Core Power Elite 42g</div>
+      <div class="meal-mac" style="margin-top:3px;">230 kcal · P 42g · C 7g · F 3.5g</div>
+    </div>
+    <button class="voice-btn" onclick="addMealToToday({name:'Fairlife Core Power Elite 42g',time:'Just now',kcal:230,p:42,c:7,f:4,fib:0});closePhoneSheet();switchTab('meals')">Log Scanned Bottle</button>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function openLogWeightSheet() {
+  const last = WEIGHT_PTS[WEIGHT_PTS.length - 1].raw;
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <button class="sheet-done" onclick="openQuickAddSheet('main')">‹ BACK</button>
+      <span class="caps" style="color:var(--gold);">LOG WEIGHT</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="caps" style="margin-bottom:4px;">SCALE WEIGHT (LB)</div>
+      <input class="sim-search" id="wtInp" type="number" step="0.1" value="${last.toFixed(1)}" />
+    </div>
+    <button class="voice-btn" onclick="commitWeightLog()">Save Weigh-In</button>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function commitWeightLog() {
+  const v = parseFloat(document.getElementById("wtInp")?.value || "176.2");
+  if (!isNaN(v) && v > 50 && v < 500) {
+    const prevTrend = WEIGHT_PTS[WEIGHT_PTS.length - 1].trend;
+    WEIGHT_PTS[WEIGHT_PTS.length - 1].raw = v;
+    WEIGHT_PTS[WEIGHT_PTS.length - 1].trend = Number((prevTrend * 0.8 + v * 0.2).toFixed(1));
+  }
+  closePhoneSheet();
+  switchTab("trends");
+  setTrendTab("weight");
+}
+
+function openMonthCalendarSheet() {
+  const daysInDec = 31;
+  const hitDays = new Set([1,2,3,5,6,8,9,10,12,13,15,16,17,18,19]);
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <button class="f-pill active" onclick="closePhoneSheet()">↩ TODAY</button>
+      <span class="caps" style="color:var(--ink);">DECEMBER 2026</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">DONE</button>
+    </div>
+    <div class="cal-month-grid">
+      ${["S","M","T","W","T","F","S"].map(d => `<div style="text-align:center;font-size:9px;color:var(--dim);font-weight:700;">${d}</div>`).join("")}
+      <div></div><div></div>
+      ${Array.from({length: daysInDec}, (_, i) => {
+        const d = i + 1;
+        const cls = d === 20 ? "today" : (hitDays.has(d) ? "hit" : "");
+        return `<button class="cal-cell ${cls}" onclick="closePhoneSheet()">${d}</button>`;
+      }).join("")}
+    </div>`;
+  document.getElementById("phoneSheet").classList.add("open");
+}
+
+function startLiveWorkout(wkId) {
+  const w = WORKOUTS[wkId] || WORKOUTS.lower_hypertrophy;
+  state.liveWorkout = {
+    id: wkId,
+    title: w.title,
+    secs: 0,
+    exercises: w.exercises.slice(0, 4).map(([name, setsStr]) => {
+      const m = setsStr.match(/(\d+)[×x](\d+)/);
+      const wt = m ? parseInt(m[1], 10) : 135;
+      const reps = m ? parseInt(m[2], 10) : 10;
+      return {
+        name,
+        sets: [
+          { wt, reps, done: false },
+          { wt, reps, done: false },
+          { wt, reps, done: false }
+        ]
+      };
+    })
+  };
+  renderLiveWorkoutSheet();
+}
+
+function toggleLiveSet(exIdx, setIdx) {
+  if (!state.liveWorkout) return;
+  const s = state.liveWorkout.exercises[exIdx].sets[setIdx];
+  s.done = !s.done;
+  renderLiveWorkoutSheet();
+}
+
+function finishLiveWorkout() {
+  if (!state.liveWorkout) return;
+  const doneSets = state.liveWorkout.exercises.reduce((a, ex) => a + ex.sets.filter(s => s.done).length, 0);
+  const wk = TRAIN_WEEKS["0"];
+  wk.days[5].done = true;
+  wk.sessions = 4;
+  wk.planned = "4 OF 4 COMPLETED";
+  wk.pct = 100;
+  wk.sets += Math.max(doneSets, 3);
+  state.liveWorkout = null;
+  closePhoneSheet();
+  switchTab("train");
+  setTrainSub("today");
+}
+
+function renderLiveWorkoutSheet() {
+  const lw = state.liveWorkout;
+  if (!lw) return;
+  const done = lw.exercises.reduce((a, ex) => a + ex.sets.filter(s => s.done).length, 0);
+  const total = lw.exercises.reduce((a, ex) => a + ex.sets.length, 0);
+  document.getElementById("sheetCard").innerHTML = `
+    <div class="sheet-head">
+      <span class="caps" style="color:var(--gold);">LIVE WORKOUT · ${done}/${total} SETS</span>
+      <button class="sheet-done" onclick="closePhoneSheet()">HIDE</button>
+    </div>
+    <div style="font-size:17px;font-weight:700;margin-bottom:8px;">${lw.title}</div>
+    ${lw.exercises.map((ex, ei) => `
+      <div style="margin-bottom:10px;padding-top:8px;border-top:1px solid var(--hair);">
+        <div class="ex-name" style="margin-bottom:5px;">${ex.name}</div>
+        ${ex.sets.map((s, si) => `
+          <div class="set-row">
+            <span class="caps">${si + 1}</span>
+            <input class="set-inp" type="number" value="${s.wt}" onchange="state.liveWorkout.exercises[${ei}].sets[${si}].wt=Number(this.value)" />
+            <input class="set-inp" type="number" value="${s.reps}" onchange="state.liveWorkout.exercises[${ei}].sets[${si}].reps=Number(this.value)" />
+            <button class="set-chk ${s.done ? "done" : ""}" onclick="toggleLiveSet(${ei},${si})">✓</button>
+          </div>`).join("")}
+      </div>`).join("")}
+    <button class="voice-btn" onclick="finishLiveWorkout()">Finish Workout (${done}/${total} sets)</button>`;
+  document.getElementById("phoneSheet").classList.add("open");
 }
 
 function openWorkoutSheet(id) {
@@ -1642,7 +2236,8 @@ function openWorkoutSheet(id) {
     </div>
     <div style="font-size:18px;font-weight:700;margin-bottom:2px;">${w.title}</div>
     <div style="font-size:11px;color:var(--dim);margin-bottom:10px;">${w.meta}</div>
-    ${w.exercises.map(([n, s]) => `<div class="ex-row"><span class="ex-name">${n}</span><span class="ex-sets">${s}</span></div>`).join("")}`;
+    ${w.exercises.map(([n, s]) => `<div class="ex-row"><span class="ex-name">${n}</span><span class="ex-sets">${s}</span></div>`).join("")}
+    <button class="voice-btn" style="margin-top:12px;" onclick="startLiveWorkout('${id}')">Run This Workout Live ›</button>`;
   document.getElementById("phoneSheet").classList.add("open");
 }
 
@@ -1692,18 +2287,16 @@ function jumpDemo(kind) {
     switchTab("today"); setLens("pr");
     document.getElementById("todayScroll").scrollTop = 0;
     selectMuscle("front_delts");
-  } else if (kind === "lats") {
-    switchTab("today"); setLens("pr");
-    document.getElementById("todayScroll").scrollTop = 0;
-    animateSpinTo(18, 9);
-    state.tourTimers.push(setTimeout(() => selectMuscle("lats"), 240));
-  } else if (kind === "voice") {
-    switchTab("fuel");
-    runVoiceDictationDemo();
-  } else if (kind === "train") {
-    switchTab("train"); setTrainSub("today");
-    shiftTrainWeek(-1);
-    state.tourTimers.push(setTimeout(() => shiftTrainWeek(1), 850));
+  } else if (kind === "exercises") {
+    switchTab("train");
+    state.exQuery = ""; state.exGroup = "All";
+    setTrainSub("exercises");
+  } else if (kind === "search") {
+    switchTab("meals");
+    openFoodSearchSheet();
+  } else if (kind === "workout") {
+    switchTab("train");
+    startLiveWorkout("lower_hypertrophy");
   } else if (kind === "trends") {
     switchTab("trends"); setTrendTab("weight");
   }
@@ -1750,14 +2343,6 @@ function toggleAutoTour() {
   syncTourButtons(true);
   const at = (ms, fn) => state.tourTimers.push(setTimeout(fn, ms));
 
-  if (state.demoMealLogged) {
-    state.demoMealLogged = false;
-    state.meals = state.meals.filter(m => m.meal !== "Dinner · Voice");
-    document.getElementById("voiceBox").classList.remove("show");
-    document.getElementById("voiceBtnLabel").textContent = "Dictate a Meal (Live Demo)";
-    renderMacros();
-    renderTodayRings();
-  }
   switchTab("today"); setLens("pr"); state.frame = 0; state.selectedMuscle = null;
   document.getElementById("todayScroll").scrollTop = 0; renderAtlas();
 
@@ -1769,15 +2354,14 @@ function toggleAutoTour() {
   at(5250,  () => selectMuscle("front_delts"));
   at(6800,  () => { setBanner("<strong>Tour 3/6</strong> · Jump straight from a muscle to its workout", true); moveCursor(71, 61, true); });
   at(7300,  () => openWorkoutSheet("upper_push"));
-  at(9600,  () => { closePhoneSheet(); selectMuscle(null); setBanner("<strong>Tour 4/6</strong> · On-device voice meal logging", true); moveCursor(37, 94, true); });
-  at(10100, () => { switchTab("fuel"); runVoiceDictationDemo(); });
-  at(12300, () => { setBanner("<strong>Tour 4/6</strong> · Logging meal updates Today macros live", true); moveCursor(78, 35, true); });
-  at(12800, () => commitDemoMeal());
-  at(13900, () => { moveCursor(13, 94, true); });
-  at(14400, () => { switchTab("today"); document.getElementById("todayScroll").scrollTo({ top: 230, behavior: "smooth" }); setBanner("<strong>Tour 4/6</strong> · Remaining calories updated live to 340 left", true); });
-  at(16200, () => { setBanner("<strong>Tour 5/6</strong> · Swipeable Train weeks &amp; weekly pulse", true); moveCursor(63, 94, true); });
-  at(16700, () => { switchTab("train"); setTrainSub("today"); shiftTrainWeek(-1); });
-  at(18300, () => { shiftTrainWeek(1); moveCursor(87, 94, true); });
+  at(9600,  () => { closePhoneSheet(); selectMuscle(null); setBanner("<strong>Tour 4/6</strong> · Tap + Quick Add &amp; search 420 foods", true); moveCursor(50, 93, true); });
+  at(10100, () => openQuickAddSheet("main"));
+  at(11600, () => { moveCursor(40, 76, true); });
+  at(12100, () => openFoodSearchSheet("chicken"));
+  at(14400, () => { closePhoneSheet(); setBanner("<strong>Tour 5/6</strong> · Browse all 302 offline exercises &amp; cues", true); moveCursor(68, 93, true); });
+  at(14900, () => { switchTab("train"); state.exQuery = ""; state.exGroup = "All"; setTrainSub("exercises"); });
+  at(16800, () => { state.exGroup = "Back"; renderTrain(); });
+  at(18300, () => { moveCursor(87, 93, true); });
   at(18900, () => { switchTab("trends"); setTrendTab("weight"); setBanner("<strong>Tour 6/6</strong> · Scrub daily scale vs. trend weight", true); });
   at(20000, () => { moveCursor(42, 42); renderTrendCard(5); });
   at(20900, () => { moveCursor(70, 46); renderTrendCard(10); });
