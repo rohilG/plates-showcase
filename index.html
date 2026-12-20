@@ -3191,7 +3191,8 @@ function playWorkflow(id) {
   if (!cover || !vid) return;
 
   setBanner(`<strong>Real iOS Recording</strong> · ${WF_TITLES[id] || id}`, true);
-  vid.src = `assets/videos/wf_${id}.mp4`;
+  vid.poster = `assets/videos/wf_${id}_poster.webp`;
+  vid.src = `assets/videos/wf_${id}.mp4?v=hq`;
   vid.currentTime = 0;
   cover.classList.add("open");
   vid.ontimeupdate = () => {
