@@ -107,13 +107,22 @@
 
   .hero-copy h1 {
     font-size: clamp(30px, 4vw, 48px); font-weight: 700; line-height: 1.07;
-    letter-spacing: -0.03em; margin-bottom: 12px;
+    letter-spacing: -0.03em; margin-bottom: 16px;
   }
   .hero-copy h1 .accent { color: var(--gold); }
-  .hero-lead {
-    font-size: 15.5px; line-height: 1.58; color: #b7b1a6; max-width: 520px; margin-bottom: 20px;
+  .hero-bullets {
+    list-style: none; display: flex; flex-direction: column; gap: 9px;
+    max-width: 520px; margin-bottom: 22px;
   }
-  .hero-lead strong { color: var(--ink); font-weight: 600; }
+  .hero-bullets li {
+    font-size: 14.5px; line-height: 1.45; color: #b7b1a6;
+    padding-left: 16px; position: relative;
+  }
+  .hero-bullets li::before {
+    content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--gold);
+  }
+  .hero-bullets strong { color: var(--ink); font-weight: 700; }
 
   .cta-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
   .btn-primary {
@@ -527,8 +536,17 @@
   }
   .privacy-card.highlight { border-color: var(--gold-border); background: linear-gradient(145deg, #14120e, #0e0e12); }
   .p-tag { font-family: var(--mono); font-size: 10.5px; color: var(--gold); letter-spacing: 0.05em; }
-  .privacy-card h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; }
-  .privacy-card p { font-size: 13.5px; color: #b1aba0; line-height: 1.56; }
+  .privacy-card h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 2px; }
+  .card-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .card-bullets li {
+    font-size: 13px; color: #b1aba0; line-height: 1.45;
+    padding-left: 13px; position: relative;
+  }
+  .card-bullets li::before {
+    content: ""; position: absolute; left: 0; top: 7px; width: 4.5px; height: 4.5px;
+    border-radius: 50%; background: var(--gold);
+  }
+  .card-bullets strong { color: var(--ink); font-weight: 600; }
 
   .dual-proof {
     display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center;
@@ -820,9 +838,11 @@
     <div class="hero-copy">
       <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Private by design · Native iOS</div>
       <h1>Lift &amp; macro tracking that stays <span class="accent">100% yours.</span></h1>
-      <p class="hero-lead">
-        <strong>Plates</strong> brings workouts, a 360° 3D muscle atlas, food logging, and weight trends into one calm iPhone app. No subscriptions, no ads, no accounts required, and zero tracking. Click around the live demo on the left to try it yourself.
-      </p>
+      <ul class="hero-bullets">
+        <li><strong>360° 3D muscle atlas:</strong> Spin the figure, tap any of 26 muscles, and jump straight to its PR workout.</li>
+        <li><strong>All-in-one calm log:</strong> Workouts, food logging with open nutrition data, and weight trends in one app.</li>
+        <li><strong>Strictly private:</strong> No account required, no ads, no subscriptions, and zero tracking.</li>
+      </ul>
 
       <div class="cta-row">
         <button class="btn-primary" id="heroTourBtn" onclick="toggleAutoTour()">
@@ -864,34 +884,43 @@
     <div class="sec-head">
       <div class="kicker">PRIVACY FIRST</div>
       <h2>Your body and health data should never be a product.</h2>
-      <p>
-        Most fitness apps lock your data behind subscriptions, pack in tracking SDKs, and route your meal photos through their own servers. Plates was designed from day one around strict user ownership.
-      </p>
     </div>
 
     <div class="privacy-grid">
       <div class="privacy-card highlight">
         <span class="p-tag">01 / LOCAL STORAGE</span>
         <h3>No account required</h3>
-        <p>Open Plates and start logging right away. Every workout, meal, and weigh-in stays locally on your iPhone. Apple Health syncs weight and workouts strictly on-device.</p>
+        <ul class="card-bullets">
+          <li><strong>Local by default:</strong> Every workout, meal, and weigh-in stays on your iPhone.</li>
+          <li><strong>On-device Apple Health:</strong> Syncs weight and workouts without touching a server.</li>
+        </ul>
       </div>
 
       <div class="privacy-card highlight">
         <span class="p-tag">02 / ZERO TELEMETRY</span>
         <h3>Zero ads. Zero analytics SDKs.</h3>
-        <p>No behavioral tracking, no ad networks, no third-party data brokers, and no dark-pattern paywalls. Your training and nutrition logs are never monetized or shared.</p>
+        <ul class="card-bullets">
+          <li><strong>Zero tracking:</strong> No ad networks, no analytics SDKs, no data brokers.</li>
+          <li><strong>Zero subscriptions:</strong> Health logs are never monetized or locked behind paywalls.</li>
+        </ul>
       </div>
 
       <div class="privacy-card">
-        <span class="p-tag">03 / OPEN &amp; DIRECT AI (BYOK)</span>
-        <h3>Bring your own AI key, zero middleman</h3>
-        <p>Meal photo and voice breakdown are completely optional. Connect your own Anthropic, OpenAI, or Gemini key stored in iOS Keychain. Requests go straight from your phone to your chosen provider, never through a proxy server.</p>
+        <span class="p-tag">03 / DIRECT AI (BYOK)</span>
+        <h3>Bring your own AI key</h3>
+        <ul class="card-bullets">
+          <li><strong>Zero middleman:</strong> Connect your own Anthropic, OpenAI, or Gemini key in iOS Keychain.</li>
+          <li><strong>Completely optional:</strong> Meal photo and voice parsing go straight from your phone to your provider.</li>
+        </ul>
       </div>
 
       <div class="privacy-card">
         <span class="p-tag">04 / FULL EXIT CONTROL</span>
-        <h3>Optional encrypted backup &amp; 1-tap deletion</h3>
-        <p>Sign in with Apple only if you want an encrypted cloud backup to restore onto a new iPhone. Export a full JSON copy of your history anytime, or permanently delete your cloud account in one tap.</p>
+        <h3>Optional encrypted backup &amp; 1-tap delete</h3>
+        <ul class="card-bullets">
+          <li><strong>Optional Sign in with Apple:</strong> Enable encrypted backup only if you want device restore.</li>
+          <li><strong>Leave cleanly anytime:</strong> Export full JSON history or delete your cloud account in one tap.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -901,9 +930,6 @@
     <div class="sec-head">
       <div class="kicker">PRODUCT &amp; DESIGN</div>
       <h2>Designed for speed, clarity, and visual restraint.</h2>
-      <p>
-        Every screen was shaped around fast daily logging and clear visual feedback instead of noisy dashboards.
-      </p>
     </div>
 
     <div class="dual-proof">
@@ -920,10 +946,10 @@
       <div style="display:flex;flex-direction:column;gap:12px;">
         <h3 style="font-size:20px;letter-spacing:-0.02em;">What I focused on</h3>
         <ul class="design-list">
-          <li><strong>Visual anatomy over spreadsheets:</strong> Spin a 3D Vitruvian figure (Male or Female) to see all 26 muscle groups, tap any muscle for its PR, and jump straight into that workout with zero page shift.</li>
-          <li><strong>Open nutrition data:</strong> Built on public USDA and Open Food Facts data with clean search results, fast voice dictation, and quick calorie entry.</li>
-          <li><strong>One-tap remaining vs. logged:</strong> Flip every calorie and macro bar cleanly between what is left today and what you have logged so far.</li>
-          <li><strong>Instant sample mode:</strong> TestFlight launches with a one-tap "Try with Sample Data" button so anyone can explore the full app in seconds without entering personal data.</li>
+          <li><strong>Visual anatomy over spreadsheets:</strong> Spin Male or Female 3D figures across 26 muscles, tap for PRs, and open the source workout with zero layout jump.</li>
+          <li><strong>Open nutrition data:</strong> Built on public USDA and Open Food Facts with clean search, voice dictation, and quick calorie entry.</li>
+          <li><strong>One-tap remaining vs. logged:</strong> Flip every calorie and macro bar between what is left today and what is logged.</li>
+          <li><strong>Instant sample mode:</strong> TestFlight opens with one-tap "Try with Sample Data" so anyone can explore in seconds.</li>
         </ul>
       </div>
     </div>
@@ -935,9 +961,10 @@
       <div>
         <div class="caps" style="color:var(--gold);margin-bottom:6px;">TRY ON IPHONE</div>
         <h2>Test Plates on your own iPhone via TestFlight.</h2>
-        <p>
-          Includes a one-tap <strong>"Try with Sample Data"</strong> mode on launch with zero sign-in required. Reach out if you want a TestFlight invite or want to chat about the product and design process.
-        </p>
+        <ul class="card-bullets" style="margin-top:10px;">
+          <li><strong>One-tap "Try with Sample Data":</strong> Explore every screen on launch with zero sign-in.</li>
+          <li><strong>Direct invite:</strong> Email Rohil for TestFlight access or to talk product &amp; design.</li>
+        </ul>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
         <a class="btn-primary" href="mailto:rohilvg@gmail.com?subject=Plates%20TestFlight%20Access">Email Rohil (TestFlight)</a>
