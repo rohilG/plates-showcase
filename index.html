@@ -193,14 +193,34 @@
      LIVE INTERACTIVE iPHONE 17 PRO SIMULATOR (FRONT & CENTER!)
      ========================================================= */
   .sim-col { display: flex; flex-direction: column; align-items: center; gap: 9px; width: 100%; min-width: 0; }
+  .sim-topbar {
+    width: 100%; max-width: 356px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
   .tour-banner {
-    width: 100%; max-width: 356px; min-height: 30px;
-    display: flex; align-items: center; gap: 8px;
-    padding: 5px 11px; border-radius: 11px;
-    background: rgba(20,20,24,0.92); border: 1px solid var(--hair);
+    flex: 1; min-width: 0; height: 32px;
+    display: flex; align-items: center; gap: 7px;
+    padding: 0 11px; border-radius: 999px;
+    background: var(--bg-elev); border: 1px solid var(--hair);
     font-size: 11px; color: var(--dim);
   }
+  .tour-banner > span:last-child {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .tour-banner strong { color: var(--gold); font-weight: 600; }
+  .sex-switch {
+    flex-shrink: 0; height: 32px;
+    display: inline-flex; align-items: center; padding: 3px; gap: 2px;
+    background: var(--bg-elev); border: 1px solid var(--hair); border-radius: 999px;
+  }
+  .sex-switch button {
+    height: 24px; padding: 0 10px; border: none; border-radius: 999px;
+    background: transparent; color: var(--dim); font-size: 11px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .sex-switch button.active {
+    background: var(--gold); color: #100f0d; font-weight: 700;
+  }
   .tour-status-dot {
     width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
     box-shadow: 0 0 8px rgba(74,222,128,0.6); flex-shrink: 0;
@@ -232,7 +252,7 @@
   .iphone-screen button, .iphone-screen input { font-family: inherit; }
 
   .ios-status {
-    position: relative; z-index: 30; height: 38px; flex-shrink: 0;
+    position: relative; z-index: 70; height: 38px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: space-between;
     padding: 8px 22px 0; font-size: 11.5px; font-weight: 700; color: var(--ink);
     background: var(--phone);
@@ -260,8 +280,9 @@
 
   /* TODAY TAB */
   .today-header {
+    position: relative; z-index: 10; background: var(--phone);
     display: flex; align-items: center; justify-content: space-between;
-    padding: 4px 13px 3px; flex-shrink: 0;
+    padding: 5px 13px 7px; flex-shrink: 0;
   }
   .avatar-btn {
     width: 32px; height: 32px; border-radius: 50%; background: var(--card);
@@ -285,7 +306,12 @@
   }
   .flip-circle.back { border-color: var(--gold-border); color: var(--gold); }
 
-  .today-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; padding-bottom: 14px; }
+  .today-scroll {
+    flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
+    padding-bottom: 22px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 3%, #000 94%, transparent 100%);
+  }
   .today-scroll::-webkit-scrollbar { display: none; }
 
   .hero-meta-row {
@@ -364,7 +390,7 @@
     background: linear-gradient(90deg, transparent, rgba(224,178,72,0.24), transparent);
   }
 
-  .today-data { padding: 0 15px; display: flex; flex-direction: column; gap: 14px; }
+  .today-data { padding: 0 16px 8px; display: flex; flex-direction: column; gap: 16px; }
   .fuel-head { display: flex; justify-content: space-between; align-items: flex-end; }
   .caps { font-size: 9px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--dim); }
   .big-cal { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin-top: 1px; }
@@ -742,18 +768,15 @@
   }
   .wf-video-cover.open { display: flex; }
   .wf-video-el {
-    width: 100%; height: 100%; object-fit: cover; display: block;
+    width: 100%; height: 100%; object-fit: contain; display: block;
     background: var(--phone);
   }
-  .wf-video-pill {
-    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 68;
-    background: rgba(16,15,13,0.9); backdrop-filter: blur(10px);
-    border: 1px solid var(--gold-border); color: var(--ink);
-    border-radius: 999px; padding: 6px 13px; font-size: 10px; font-weight: 700;
-    letter-spacing: 0.08em; cursor: pointer; white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+  .exit-vid-btn {
+    display: none; height: 32px; padding: 0 11px; border-radius: 999px; flex-shrink: 0;
+    background: var(--gold); color: #100f0d; border: none;
+    font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
-  .wf-video-pill:hover { background: var(--gold); color: #0a0a0c; }
+  .exit-vid-btn.show { display: inline-flex; align-items: center; }
   .wf-video-progress {
     position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
     background: rgba(255,255,255,0.12); z-index: 69;
@@ -855,28 +878,30 @@
   /* =========================================================
      PRIVACY FIRST & PRODUCT DESIGN SECTIONS (ZERO FLUFF)
      ========================================================= */
-  .section { padding: 52px 0; border-top: 1px solid var(--hair); }
-  .sec-head { max-width: 660px; margin-bottom: 24px; }
+  .section { padding: 64px 0; border-top: 1px solid var(--hair); }
+  .sec-head { max-width: 680px; margin-bottom: 28px; }
   .sec-head .kicker {
     font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 7px;
+    color: var(--gold); margin-bottom: 8px;
   }
-  .sec-head h2 { font-size: clamp(23px, 3vw, 32px); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 8px; }
-  .sec-head p { font-size: 14.5px; color: var(--dim); line-height: 1.58; }
+  .sec-head h2 { font-size: clamp(24px, 3vw, 33px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
 
-  .privacy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .privacy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   @media (max-width: 760px) { .privacy-grid { grid-template-columns: 1fr; } }
   .privacy-card {
-    background: var(--bg-elev); border: 1px solid var(--hair); border-radius: 16px; padding: 20px 22px;
-    display: flex; flex-direction: column; gap: 8px;
+    background: var(--bg-elev); border: 1px solid var(--hair); border-radius: 18px; padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.18s ease, transform 0.18s ease;
   }
-  .privacy-card.highlight { border-color: var(--gold-border); background: linear-gradient(145deg, #14120e, #0e0e12); }
-  .p-tag { font-family: var(--mono); font-size: 10.5px; color: var(--gold); letter-spacing: 0.05em; }
-  .privacy-card h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 2px; }
-  .card-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .privacy-card:hover { border-color: var(--hair-strong); transform: translateY(-1px); }
+  .privacy-card.highlight { border-color: var(--gold-border); background: linear-gradient(150deg, #17140f, #100f0d); }
+  .privacy-card.highlight:hover { border-color: var(--gold); }
+  .p-tag { font-family: var(--mono); font-size: 10.5px; color: var(--gold); letter-spacing: 0.06em; }
+  .privacy-card h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 2px; }
+  .card-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .card-bullets li {
-    font-size: 13px; color: #b1aba0; line-height: 1.45;
-    padding-left: 13px; position: relative;
+    font-size: 13.5px; color: #b7b1a6; line-height: 1.45;
+    padding-left: 14px; position: relative;
   }
   .card-bullets li::before {
     content: ""; position: absolute; left: 0; top: 7px; width: 4.5px; height: 4.5px;
@@ -885,17 +910,19 @@
   .card-bullets strong { color: var(--ink); font-weight: 600; }
 
   .dual-proof {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center;
-    background: var(--bg-elev); border: 1px solid var(--hair); border-radius: 20px; padding: 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
+    background: var(--bg-elev); border: 1px solid var(--hair); border-radius: 22px; padding: 28px;
   }
-  @media (max-width: 820px) { .dual-proof { grid-template-columns: 1fr; padding: 18px; } }
-  .dual-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 820px) { .dual-proof { grid-template-columns: 1fr; padding: 20px; } }
+  .dual-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .dual-frame {
-    background: #09090b; border: 1px solid var(--hair); border-radius: 15px;
-    padding: 14px 8px 11px; text-align: center;
+    background: var(--phone); border: 1px solid var(--hair); border-radius: 16px;
+    padding: 16px 10px 12px; text-align: center; cursor: pointer;
+    transition: border-color 0.16s ease, transform 0.16s ease;
   }
-  .dual-frame img { height: 220px; max-width: 100%; width: auto; object-fit: contain; }
-  .dual-cap { font-size: 10.5px; font-weight: 600; color: var(--dim); margin-top: 7px; }
+  .dual-frame:hover { border-color: var(--gold-border); transform: translateY(-2px); }
+  .dual-frame img { height: 224px; max-width: 100%; width: auto; object-fit: contain; }
+  .dual-cap { font-size: 11px; font-weight: 600; color: var(--dim); margin-top: 8px; }
 
   .design-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
   .design-list li { font-size: 13.5px; color: #b7b1a6; line-height: 1.5; padding-left: 14px; position: relative; }
@@ -946,9 +973,16 @@
   <section class="demo-hero" id="demo">
     <!-- INTERACTIVE iPHONE 17 PRO SIMULATOR FIRST -->
     <div class="sim-col">
-      <div class="tour-banner" id="tourBanner">
-        <span class="tour-status-dot" id="tourDot"></span>
-        <span id="tourText"><strong>Interactive phone</strong> · Tap screen or watch a workflow</span>
+      <div class="sim-topbar">
+        <div class="tour-banner" id="tourBanner">
+          <span class="tour-status-dot" id="tourDot"></span>
+          <span id="tourText"><strong>Live</strong> · Tap phone or watch</span>
+        </div>
+        <div class="sex-switch" id="topSexSwitch" role="group" aria-label="3D Atlas figure">
+          <button class="active" id="topSexM" onclick="switchAtlasSex('male')">Male</button>
+          <button id="topSexF" onclick="switchAtlasSex('female')">Female</button>
+        </div>
+        <button class="exit-vid-btn" id="exitVidBtn" onclick="stopAutoTour()">← Interactive</button>
       </div>
 
       <div class="iphone-stage-wrap">
@@ -1247,7 +1281,6 @@
             <!-- REAL 60FPS iOS APP WORKFLOW VIDEO PLAYER (100% PIXEL-FOR-PIXEL REAL APP) -->
             <div class="wf-video-cover" id="workflowVideoCover">
               <video class="wf-video-el" id="wfVideoEl" playsinline muted autoplay loop></video>
-              <button class="wf-video-pill" onclick="stopAutoTour()">← Interactive Phone</button>
               <div class="wf-video-progress"><div id="wfVideoBar"></div></div>
             </div>
           </div>
@@ -1381,13 +1414,13 @@
 
     <div class="dual-proof">
       <div class="dual-stage">
-        <div class="dual-frame">
+        <div class="dual-frame" onclick="previewSexInDemo('male')" title="Preview Male 3D Atlas in live demo">
           <img src="assets/male_tap_front_delts.webp" alt="Male 3D Vitruvian muscle atlas" />
-          <div class="dual-cap">Male 3D Atlas (26 muscles)</div>
+          <div class="dual-cap">Male 3D Atlas · Try ›</div>
         </div>
-        <div class="dual-frame">
+        <div class="dual-frame" onclick="previewSexInDemo('female')" title="Preview Female 3D Atlas in live demo">
           <img src="assets/female_tap_front_delts.webp" alt="Female 3D Vitruvian muscle atlas" />
-          <div class="dual-cap">Female 3D Atlas (26 muscles)</div>
+          <div class="dual-cap">Female 3D Atlas · Try ›</div>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;">
@@ -1686,7 +1719,21 @@ function setLens(lens) {
 
 function setSex(sex) {
   state.sex = sex;
+  document.getElementById("topSexM")?.classList.toggle("active", sex === "male");
+  document.getElementById("topSexF")?.classList.toggle("active", sex === "female");
   renderAtlas();
+}
+
+function switchAtlasSex(sex) {
+  if (state.tourRunning) stopAutoTour();
+  switchTab("today");
+  document.getElementById("todayScroll").scrollTop = 0;
+  setSex(sex);
+}
+
+function previewSexInDemo(sex) {
+  switchAtlasSex(sex);
+  document.getElementById("demo")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function flipAtlas() {
@@ -3157,6 +3204,10 @@ function syncWorkflowButtons(activeId) {
     nb.classList.toggle("running", Boolean(activeId));
     nb.textContent = activeId ? "■ Back to Interactive" : "▶ Watch Workflows";
   }
+  const ex = document.getElementById("exitVidBtn");
+  const sw = document.getElementById("topSexSwitch");
+  if (ex) ex.classList.toggle("show", Boolean(activeId));
+  if (sw) sw.style.display = activeId ? "none" : "inline-flex";
 }
 
 function stopAutoTour() {
@@ -3172,7 +3223,7 @@ function stopAutoTour() {
   if (cover) cover.classList.remove("open");
   if (bar) bar.style.width = "0%";
   syncWorkflowButtons(null);
-  setBanner("<strong>Interactive phone</strong> · Tap screen or watch a workflow", false);
+  setBanner("<strong>Live</strong> · Tap phone or watch", false);
 }
 
 const _prefetchedVideos = new Set();
@@ -3182,7 +3233,7 @@ function preloadWorkflow(id) {
   const link = document.createElement("link");
   link.rel = "preload";
   link.as = "video";
-  link.href = `assets/videos/wf_${id}.mp4?v=snappy`;
+  link.href = `assets/videos/wf_${id}.mp4?v=cfr60`;
   document.head.appendChild(link);
 }
 
@@ -3201,9 +3252,9 @@ function playWorkflow(id) {
   const bar = document.getElementById("wfVideoBar");
   if (!cover || !vid) return;
 
-  setBanner(`<strong>Real iOS Recording</strong> · ${WF_TITLES[id] || id}`, true);
-  vid.poster = `assets/videos/wf_${id}_poster.webp?v=snappy`;
-  vid.src = `assets/videos/wf_${id}.mp4?v=snappy`;
+  setBanner(`<strong>Real iOS</strong> · ${WF_TITLES[id] || id}`, true);
+  vid.poster = `assets/videos/wf_${id}_poster.webp?v=cfr60`;
+  vid.src = `assets/videos/wf_${id}.mp4?v=cfr60`;
   vid.currentTime = 0;
   cover.classList.add("open");
   vid.ontimeupdate = () => {
